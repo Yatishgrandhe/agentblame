@@ -1,0 +1,712 @@
+{
+  "status": "rejected: the held-out gate failed, so the change was reverted from src/",
+  "variant": "token rule (tokenRuleOn): token similarity floor 0.85, at least 4 tokens per line, single substitution only for lines under 8 tokens",
+  "specifiedFloor075Development": {
+    "note": "Development run with the specified floor of 0.75. Recorded from its console output; its JSON was overwritten by the 0.85 run.",
+    "S5": {
+      "precision": 0.9844,
+      "recall": 1,
+      "kindAccuracy": 0.986,
+      "humanAsAI": 0.142,
+      "humanAsAICI": [
+        0.081,
+        0.209
+      ]
+    },
+    "overall": {
+      "precision": 0.998,
+      "precisionCI": [
+        0.997,
+        0.999
+      ],
+      "recall": 1,
+      "kindAccuracy": 0.999,
+      "humanAsAI": 0.0036,
+      "humanAsAICI": [
+        0.0019,
+        0.0054
+      ]
+    }
+  },
+  "dev": {
+    "split": "dev",
+    "label": "Development",
+    "generated": "2026-11-26T16:06:20.372Z",
+    "seeds": 20,
+    "seedFormula": "0 + 1000 * (scenario + 1) + k + 1, k = 0..19",
+    "ci": {
+      "level": 0.95,
+      "method": "percentile bootstrap, resampling seeds with replacement within each scenario",
+      "resamples": 1000,
+      "prngSeed": 20260601
+    },
+    "scenarios": [
+      {
+        "id": "S1",
+        "name": "New file",
+        "description": "An agent writes a new 40 to 120 line file in one session. Nothing is edited afterward.",
+        "lines": 1264,
+        "precision": 1,
+        "precisionCI": [
+          1,
+          1
+        ],
+        "recall": 1,
+        "recallCI": [
+          1,
+          1
+        ],
+        "kindAccuracy": 1,
+        "kindAccuracyCI": [
+          1,
+          1
+        ],
+        "humanAsAI": null,
+        "humanAsAICI": null,
+        "unknownShare": 0
+      },
+      {
+        "id": "S2",
+        "name": "Edit inside human code",
+        "description": "A person wrote the file two days before the session. The agent then replaces or inserts 3 to 12 lines in two or three places.",
+        "lines": 1586,
+        "precision": 1,
+        "precisionCI": [
+          1,
+          1
+        ],
+        "recall": 1,
+        "recallCI": [
+          1,
+          1
+        ],
+        "kindAccuracy": 1,
+        "kindAccuracyCI": [
+          1,
+          1
+        ],
+        "humanAsAI": 0,
+        "humanAsAICI": [
+          0,
+          0
+        ],
+        "unknownShare": 0
+      },
+      {
+        "id": "S3",
+        "name": "Whole-file rewrite",
+        "description": "The agent rewrites a person's file with a single Write call, changing about 30% of its non-blank lines. The transcript has the full structured diff.",
+        "lines": 1666,
+        "precision": 1,
+        "precisionCI": [
+          1,
+          1
+        ],
+        "recall": 1,
+        "recallCI": [
+          1,
+          1
+        ],
+        "kindAccuracy": 1,
+        "kindAccuracyCI": [
+          1,
+          1
+        ],
+        "humanAsAI": 0,
+        "humanAsAICI": [
+          0,
+          0
+        ],
+        "unknownShare": 0
+      },
+      {
+        "id": "S4",
+        "name": "Old transcript format",
+        "description": "Same as the whole-file rewrite, but the transcript has no structured diff, so attribution must use the tool input and git history.",
+        "lines": 1631,
+        "precision": 1,
+        "precisionCI": [
+          1,
+          1
+        ],
+        "recall": 1,
+        "recallCI": [
+          1,
+          1
+        ],
+        "kindAccuracy": 1,
+        "kindAccuracyCI": [
+          1,
+          1
+        ],
+        "humanAsAI": 0,
+        "humanAsAICI": [
+          0,
+          0
+        ],
+        "unknownShare": 0
+      },
+      {
+        "id": "S5",
+        "name": "Human edits after the agent",
+        "description": "The agent writes a file. A person then lightly edits 30% of those lines and fully rewrites 10% of them.",
+        "lines": 1469,
+        "precision": 0.9952,
+        "precisionCI": [
+          0.9909,
+          0.9992
+        ],
+        "recall": 0.9493,
+        "recallCI": [
+          0.9389,
+          0.9605
+        ],
+        "kindAccuracy": 0.9503,
+        "kindAccuracyCI": [
+          0.9403,
+          0.9611
+        ],
+        "humanAsAI": 0.0405,
+        "humanAsAICI": [
+          0.0072,
+          0.0784
+        ],
+        "unknownShare": 0
+      },
+      {
+        "id": "S6",
+        "name": "Formatter run",
+        "description": "The agent writes a file. Then a formatter re-indents it, swaps quote styles and toggles semicolons on every line. Formatting alone does not change who wrote a line.",
+        "lines": 1337,
+        "precision": 1,
+        "precisionCI": [
+          1,
+          1
+        ],
+        "recall": 1,
+        "recallCI": [
+          1,
+          1
+        ],
+        "kindAccuracy": 1,
+        "kindAccuracyCI": [
+          1,
+          1
+        ],
+        "humanAsAI": null,
+        "humanAsAICI": null,
+        "unknownShare": 0
+      },
+      {
+        "id": "S7",
+        "name": "Squashed history",
+        "description": "Three agent sessions make three commits. The history is then squashed into one commit dated later. A two-day-old human base file is included.",
+        "lines": 2679,
+        "precision": 1,
+        "precisionCI": [
+          1,
+          1
+        ],
+        "recall": 1,
+        "recallCI": [
+          1,
+          1
+        ],
+        "kindAccuracy": 1,
+        "kindAccuracyCI": [
+          1,
+          1
+        ],
+        "humanAsAI": 0,
+        "humanAsAICI": [
+          0,
+          0
+        ],
+        "unknownShare": 0
+      },
+      {
+        "id": "S8",
+        "name": "Moved code",
+        "description": "The agent writes a file. A person moves an 8 to 15 line block into a new file and adds a few lines of their own. The moved lines keep their original author.",
+        "lines": 1611,
+        "precision": 1,
+        "precisionCI": [
+          1,
+          1
+        ],
+        "recall": 1,
+        "recallCI": [
+          1,
+          1
+        ],
+        "kindAccuracy": 1,
+        "kindAccuracyCI": [
+          1,
+          1
+        ],
+        "humanAsAI": 0,
+        "humanAsAICI": [
+          0,
+          0
+        ],
+        "unknownShare": 0
+      },
+      {
+        "id": "S9",
+        "name": "Look-alike lines",
+        "description": "Human files written before the session contain lines identical to lines the agent later writes in a different file, plus common lines such as return result. Human lines must stay human.",
+        "lines": 3141,
+        "precision": 1,
+        "precisionCI": [
+          1,
+          1
+        ],
+        "recall": 1,
+        "recallCI": [
+          1,
+          1
+        ],
+        "kindAccuracy": 1,
+        "kindAccuracyCI": [
+          1,
+          1
+        ],
+        "humanAsAI": 0,
+        "humanAsAICI": [
+          0,
+          0
+        ],
+        "unknownShare": 0
+      },
+      {
+        "id": "S10",
+        "name": "Shell-created file",
+        "description": "The agent creates a new 40 to 120 line file with a Bash heredoc (`cat > path <<'EOF'`) instead of the Write tool. The tool result is a plain success with no structured diff, so the file has to be found from the command text. Nothing is edited afterward.",
+        "lines": 1317,
+        "precision": 1,
+        "precisionCI": [
+          1,
+          1
+        ],
+        "recall": 1,
+        "recallCI": [
+          1,
+          1
+        ],
+        "kindAccuracy": 1,
+        "kindAccuracyCI": [
+          1,
+          1
+        ],
+        "humanAsAI": null,
+        "humanAsAICI": null,
+        "unknownShare": 0
+      }
+    ],
+    "overall": {
+      "lines": 17701,
+      "precision": 0.9995,
+      "precisionCI": [
+        0.999,
+        0.9999
+      ],
+      "recall": 0.9943,
+      "recallCI": [
+        0.9928,
+        0.9959
+      ],
+      "kindAccuracy": 0.9959,
+      "kindAccuracyCI": [
+        0.9946,
+        0.9971
+      ],
+      "humanAsAI": 0.001,
+      "humanAsAICI": [
+        0.0002,
+        0.0021
+      ],
+      "unknownShare": 0
+    },
+    "sensitivity": {
+      "scenarios": [
+        {
+          "id": "S1",
+          "name": "New file",
+          "kindAccuracy": 1,
+          "humanAsAI": null,
+          "unknownShare": 0
+        },
+        {
+          "id": "S2",
+          "name": "Edit inside human code",
+          "kindAccuracy": 0.1866,
+          "humanAsAI": 0,
+          "unknownShare": 0.8134
+        },
+        {
+          "id": "S3",
+          "name": "Whole-file rewrite",
+          "kindAccuracy": 0.3001,
+          "humanAsAI": 0,
+          "unknownShare": 0.6999
+        },
+        {
+          "id": "S4",
+          "name": "Old transcript format",
+          "kindAccuracy": 0.3004,
+          "humanAsAI": 0,
+          "unknownShare": 0.6996
+        },
+        {
+          "id": "S5",
+          "name": "Human edits after the agent",
+          "kindAccuracy": 0.9503,
+          "humanAsAI": 0.0405,
+          "unknownShare": 0
+        },
+        {
+          "id": "S6",
+          "name": "Formatter run",
+          "kindAccuracy": 1,
+          "humanAsAI": null,
+          "unknownShare": 0
+        },
+        {
+          "id": "S7",
+          "name": "Squashed history",
+          "kindAccuracy": 0.8433,
+          "humanAsAI": 0,
+          "unknownShare": 0.1567
+        },
+        {
+          "id": "S8",
+          "name": "Moved code",
+          "kindAccuracy": 1,
+          "humanAsAI": 0,
+          "unknownShare": 0
+        },
+        {
+          "id": "S9",
+          "name": "Look-alike lines",
+          "kindAccuracy": 0.5132,
+          "humanAsAI": 0,
+          "unknownShare": 0.4868
+        },
+        {
+          "id": "S10",
+          "name": "Shell-created file",
+          "kindAccuracy": 1,
+          "humanAsAI": null,
+          "unknownShare": 0
+        }
+      ],
+      "overall": {
+        "kindAccuracy": 0.6827,
+        "humanAsAI": 0.001,
+        "unknownShare": 0.3131
+      }
+    },
+    "runtimeSeconds": 153
+  },
+  "heldout": {
+    "split": "heldout",
+    "label": "Held-out",
+    "generated": "2026-11-26T16:09:36.831Z",
+    "seeds": 20,
+    "seedFormula": "1000000 + 1000 * (scenario + 1) + k + 1, k = 0..19",
+    "ci": {
+      "level": 0.95,
+      "method": "percentile bootstrap, resampling seeds with replacement within each scenario",
+      "resamples": 1000,
+      "prngSeed": 20260601
+    },
+    "scenarios": [
+      {
+        "id": "S1",
+        "name": "New file",
+        "description": "An agent writes a new 40 to 120 line file in one session. Nothing is edited afterward.",
+        "lines": 1282,
+        "precision": 1,
+        "precisionCI": [
+          1,
+          1
+        ],
+        "recall": 1,
+        "recallCI": [
+          1,
+          1
+        ],
+        "kindAccuracy": 1,
+        "kindAccuracyCI": [
+          1,
+          1
+        ],
+        "humanAsAI": null,
+        "humanAsAICI": null,
+        "unknownShare": 0
+      },
+      {
+        "id": "S2",
+        "name": "Edit inside human code",
+        "description": "A person wrote the file two days before the session. The agent then replaces or inserts 3 to 12 lines in two or three places.",
+        "lines": 1758,
+        "precision": 1,
+        "precisionCI": [
+          1,
+          1
+        ],
+        "recall": 1,
+        "recallCI": [
+          1,
+          1
+        ],
+        "kindAccuracy": 1,
+        "kindAccuracyCI": [
+          1,
+          1
+        ],
+        "humanAsAI": 0,
+        "humanAsAICI": [
+          0,
+          0
+        ],
+        "unknownShare": 0
+      },
+      {
+        "id": "S3",
+        "name": "Whole-file rewrite",
+        "description": "The agent rewrites a person's file with a single Write call, changing about 30% of its non-blank lines. The transcript has the full structured diff.",
+        "lines": 1581,
+        "precision": 1,
+        "precisionCI": [
+          1,
+          1
+        ],
+        "recall": 1,
+        "recallCI": [
+          1,
+          1
+        ],
+        "kindAccuracy": 1,
+        "kindAccuracyCI": [
+          1,
+          1
+        ],
+        "humanAsAI": 0,
+        "humanAsAICI": [
+          0,
+          0
+        ],
+        "unknownShare": 0
+      },
+      {
+        "id": "S4",
+        "name": "Old transcript format",
+        "description": "Same as the whole-file rewrite, but the transcript has no structured diff, so attribution must use the tool input and git history.",
+        "lines": 1458,
+        "precision": 1,
+        "precisionCI": [
+          1,
+          1
+        ],
+        "recall": 1,
+        "recallCI": [
+          1,
+          1
+        ],
+        "kindAccuracy": 1,
+        "kindAccuracyCI": [
+          1,
+          1
+        ],
+        "humanAsAI": 0,
+        "humanAsAICI": [
+          0,
+          0
+        ],
+        "unknownShare": 0
+      },
+      {
+        "id": "S5",
+        "name": "Human edits after the agent",
+        "description": "The agent writes a file. A person then lightly edits 30% of those lines and fully rewrites 10% of them.",
+        "lines": 1425,
+        "precision": 0.9967,
+        "precisionCI": [
+          0.994,
+          0.9992
+        ],
+        "recall": 0.9446,
+        "recallCI": [
+          0.9332,
+          0.9556
+        ],
+        "kindAccuracy": 0.9474,
+        "kindAccuracyCI": [
+          0.9361,
+          0.9581
+        ],
+        "humanAsAI": 0.028,
+        "humanAsAICI": [
+          0.0071,
+          0.0513
+        ],
+        "unknownShare": 0
+      },
+      {
+        "id": "S6",
+        "name": "Formatter run",
+        "description": "The agent writes a file. Then a formatter re-indents it, swaps quote styles and toggles semicolons on every line. Formatting alone does not change who wrote a line.",
+        "lines": 1333,
+        "precision": 1,
+        "precisionCI": [
+          1,
+          1
+        ],
+        "recall": 1,
+        "recallCI": [
+          1,
+          1
+        ],
+        "kindAccuracy": 1,
+        "kindAccuracyCI": [
+          1,
+          1
+        ],
+        "humanAsAI": null,
+        "humanAsAICI": null,
+        "unknownShare": 0
+      },
+      {
+        "id": "S7",
+        "name": "Squashed history",
+        "description": "Three agent sessions make three commits. The history is then squashed into one commit dated later. A two-day-old human base file is included.",
+        "lines": 2768,
+        "precision": 1,
+        "precisionCI": [
+          1,
+          1
+        ],
+        "recall": 1,
+        "recallCI": [
+          1,
+          1
+        ],
+        "kindAccuracy": 1,
+        "kindAccuracyCI": [
+          1,
+          1
+        ],
+        "humanAsAI": 0,
+        "humanAsAICI": [
+          0,
+          0
+        ],
+        "unknownShare": 0
+      },
+      {
+        "id": "S8",
+        "name": "Moved code",
+        "description": "The agent writes a file. A person moves an 8 to 15 line block into a new file and adds a few lines of their own. The moved lines keep their original author.",
+        "lines": 1708,
+        "precision": 1,
+        "precisionCI": [
+          1,
+          1
+        ],
+        "recall": 1,
+        "recallCI": [
+          1,
+          1
+        ],
+        "kindAccuracy": 1,
+        "kindAccuracyCI": [
+          1,
+          1
+        ],
+        "humanAsAI": 0,
+        "humanAsAICI": [
+          0,
+          0
+        ],
+        "unknownShare": 0
+      },
+      {
+        "id": "S9",
+        "name": "Look-alike lines",
+        "description": "Human files written before the session contain lines identical to lines the agent later writes in a different file, plus common lines such as return result. Human lines must stay human.",
+        "lines": 3159,
+        "precision": 1,
+        "precisionCI": [
+          1,
+          1
+        ],
+        "recall": 1,
+        "recallCI": [
+          1,
+          1
+        ],
+        "kindAccuracy": 1,
+        "kindAccuracyCI": [
+          1,
+          1
+        ],
+        "humanAsAI": 0,
+        "humanAsAICI": [
+          0,
+          0
+        ],
+        "unknownShare": 0
+      },
+      {
+        "id": "S10",
+        "name": "Shell-created file",
+        "description": "The agent creates a new 40 to 120 line file with a Bash heredoc (`cat > path <<'EOF'`) instead of the Write tool. The tool result is a plain success with no structured diff, so the file has to be found from the command text. Nothing is edited afterward.",
+        "lines": 1382,
+        "precision": 1,
+        "precisionCI": [
+          1,
+          1
+        ],
+        "recall": 1,
+        "recallCI": [
+          1,
+          1
+        ],
+        "kindAccuracy": 1,
+        "kindAccuracyCI": [
+          1,
+          1
+        ],
+        "humanAsAI": null,
+        "humanAsAICI": null,
+        "unknownShare": 0
+      }
+    ],
+    "overall": {
+      "lines": 17854,
+      "precision": 0.9997,
+      "precisionCI": [
+        0.9994,
+        0.9999
+      ],
+      "recall": 0.9941,
+      "recallCI": [
+        0.9927,
+        0.9955
+      ],
+      "kindAccuracy": 0.9958,
+      "kindAccuracyCI": [
+        0.9948,
+        0.9968
+      ],
+      "humanAsAI": 0.0007,
+      "humanAsAICI": [
+        0.0002,
+        0.0013
+      ],
+      "unknownShare": 0
+    },
+    "runtimeSeconds": 110.1
+  }
+}

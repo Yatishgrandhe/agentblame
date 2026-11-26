@@ -1,0 +1,71 @@
+/* The canvas fills its parent cell. The parent sets the size. */
+.frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.canvas:active {
+  cursor: grabbing;
+}
+
+.status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: var(--fs-14);
+}
+
+/* Error state: a static table in place of the canvas. */
+.fallback {
+  height: 100%;
+  overflow: auto;
+  padding: var(--s3);
+  background: var(--surface);
+}
+
+.fallback table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-14);
+}
+
+.fallback caption {
+  padding-bottom: var(--s2);
+  color: var(--muted);
+  text-align: left;
+}
+
+.fallback th,
+.fallback td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+  color: var(--ink-2);
+}
+
+.fallback th:not(:first-child),
+.fallback td:not(:first-child) {
+  text-align: right;
+}
+
+.fallback td:first-child {
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,5 @@
+.main {
+  display: grid;
+  gap: var(--s4);
+  padding-block: 128px;
+}

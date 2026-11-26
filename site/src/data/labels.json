@@ -1,0 +1,4 @@
+{
+  "blame": "npx agentblame src/attribute.js:76-96",
+  "why": "npx agentblame why src/attribute.js:10"
+}

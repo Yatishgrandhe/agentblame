@@ -1,0 +1,51 @@
+/* "On this page" column. Only shown at >= 80em. */
+
+.toc {
+  display: none;
+}
+
+@media (min-width: 80em) {
+  .toc {
+    display: block;
+    grid-column: 3;
+    grid-row: 1;
+    position: sticky;
+    top: 24px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+  }
+}
+
+.title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0 0 8px;
+  max-width: none;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid var(--rule);
+}
+
+.list li + li {
+  margin-top: 0;
+}
+
+.link {
+  display: block;
+  padding: 4px 12px;
+  margin-left: -1px;
+  border-left: 2px solid transparent;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.link:hover {
+  color: var(--ink);
+}

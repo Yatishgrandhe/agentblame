@@ -1,0 +1,42 @@
+{
+  "name": "agentblame",
+  "version": "0.1.0",
+  "description": "git blame, but for AI. See which agent session — and which prompt — wrote every line of your code.",
+  "type": "module",
+  "bin": {
+    "agentblame": "bin/agentblame.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "bench": "node bench/run.js"
+  },
+  "keywords": [
+    "git",
+    "blame",
+    "ai",
+    "agents",
+    "claude-code",
+    "codex",
+    "provenance",
+    "attribution"
+  ],
+  "license": "MIT",
+  "author": "agentblame contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yatishgrandhe/agentblame.git"
+  },
+  "homepage": "https://github.com/Yatishgrandhe/agentblame#readme",
+  "bugs": {
+    "url": "https://github.com/Yatishgrandhe/agentblame/issues"
+  }
+}

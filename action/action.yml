@@ -1,0 +1,88 @@
+name: agentblame PR report
+description: Attribute the lines a pull request adds to AI agent edits. Writes a job summary and posts or updates one PR comment.
+
+inputs:
+  base:
+    description: Base revision to diff against. Empty means the pull request base commit.
+    required: false
+    default: ''
+  comment:
+    description: Post or update a single PR comment with the report ("true" or "false").
+    required: false
+    default: 'true'
+  fail-under-attributed:
+    description: Fail the job unless this percentage of added lines has known provenance (agent, or human with coverage). Empty disables the check. Measures coverage, not quality. Notes are unsigned, so anyone who can push them can raise coverage. This is not a security control.
+    required: false
+    default: ''
+  prompts:
+    description: Include redacted prompt text in the comment and job summary. Off by default, because the comment is public on public repositories.
+    required: false
+    default: 'false'
+
+runs:
+  using: composite
+  steps:
+    - name: Fetch agentblame notes
+      shell: bash
+      run: git fetch origin refs/notes/agentblame:refs/notes/agentblame || true
+
+    - name: Build the attribution report
+      id: report
+      shell: bash
+      env:
+        AB_BASE: ${{ inputs.base }}
+        AB_PR_BASE: ${{ github.event.pull_request.base.sha }}
+        AB_PROMPTS: ${{ inputs.prompts }}
+        AB_FAIL_UNDER: ${{ inputs.fail-under-attributed }}
+        AB_OUT: ${{ runner.temp }}/agentblame.md
+      run: |
+        base="${AB_BASE:-$AB_PR_BASE}"
+        if [ -z "$base" ]; then
+          echo "::error::No base revision. Set the base input, or run this on a pull_request event."
+          exit 1
+        fi
+        args=(pr "$base" --markdown)
+        if [ "$AB_PROMPTS" != "true" ]; then args+=(--no-prompts); fi
+        if [ -n "$AB_FAIL_UNDER" ]; then args+=(--fail-under-attributed "$AB_FAIL_UNDER"); fi
+
+        set +e
+        node "$GITHUB_ACTION_PATH/../bin/agentblame.js" "${args[@]}" > "$AB_OUT"
+        status=$?
+        set -e
+
+        if [ -s "$AB_OUT" ]; then cat "$AB_OUT" >> "$GITHUB_STEP_SUMMARY"; fi
+        echo "status=$status" >> "$GITHUB_OUTPUT"
+
+    - name: Post or update the PR comment
+      # Runs even when the threshold failed (the report is still written), but not when the report is empty.
+      if: inputs.comment == 'true' && github.event_name == 'pull_request' && steps.report.outputs.status != ''
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+        AB_OUT: ${{ runner.temp }}/agentblame.md
+        AB_BODY: ${{ runner.temp }}/agentblame-comment.md
+      run: |
+        if [ ! -s "$AB_OUT" ]; then
+          echo "::warning::agentblame wrote no report, so there is no comment to post."
+          exit 0
+        fi
+        # The marker is added here, not by the CLI, so re-runs find and edit the same comment.
+        { echo '<!-- agentblame -->'; cat "$AB_OUT"; } > "$AB_BODY"
+        existing=$(gh api --paginate "repos/$GH_REPO/issues/$PR_NUMBER/comments" \
+          --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- agentblame -->"))) | .id' | head -n 1)
+        if [ -n "$existing" ]; then
+          gh api -X PATCH "repos/$GH_REPO/issues/comments/$existing" -F "body=@$AB_BODY" > /dev/null \
+            || echo "::warning::Could not update the agentblame comment. The token may be read-only (forks), or pull-requests: write is missing."
+        else
+          gh api -X POST "repos/$GH_REPO/issues/$PR_NUMBER/comments" -F "body=@$AB_BODY" > /dev/null \
+            || echo "::warning::Could not post the agentblame comment. The token may be read-only (forks), or pull-requests: write is missing."
+        fi
+
+    - name: Fail if the report failed or the threshold was missed
+      if: always() && steps.report.outputs.status != ''
+      shell: bash
+      env:
+        STATUS: ${{ steps.report.outputs.status }}
+      run: exit "$STATUS"

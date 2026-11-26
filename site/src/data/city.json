@@ -1,0 +1,1006 @@
+{
+  "repo": "agentblame",
+  "generated": "2026-11-26T16:37:45.785Z",
+  "totals": {
+    "agent": 9291,
+    "modified": 60,
+    "human": 766,
+    "unknown": 0,
+    "attributable": 10117,
+    "agentShare": 0.9243
+  },
+  "files": [
+    {
+      "path": "crates/codecity/src/lib.rs",
+      "lines": 1263,
+      "agent": 1112,
+      "modified": 36,
+      "human": 115,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/docs/benchData.ts",
+      "lines": 684,
+      "agent": 74,
+      "modified": 0,
+      "human": 610,
+      "unknown": 0
+    },
+    {
+      "path": "bench/real/run.js",
+      "lines": 547,
+      "agent": 547,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/CodeCity.tsx",
+      "lines": 386,
+      "agent": 384,
+      "modified": 1,
+      "human": 1,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/ProductFrame.module.css",
+      "lines": 374,
+      "agent": 372,
+      "modified": 0,
+      "human": 2,
+      "unknown": 0
+    },
+    {
+      "path": "bench/run.js",
+      "lines": 352,
+      "agent": 352,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "test/claude.test.js",
+      "lines": 204,
+      "agent": 204,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "src/commands/pr.js",
+      "lines": 185,
+      "agent": 185,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "test/pr.test.js",
+      "lines": 173,
+      "agent": 173,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "bench/scenarios.js",
+      "lines": 170,
+      "agent": 162,
+      "modified": 4,
+      "human": 4,
+      "unknown": 0
+    },
+    {
+      "path": "bench/repo.js",
+      "lines": 159,
+      "agent": 151,
+      "modified": 2,
+      "human": 6,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/app/docs/how-it-works/page.tsx",
+      "lines": 159,
+      "agent": 159,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/docs/docs.module.css",
+      "lines": 152,
+      "agent": 148,
+      "modified": 3,
+      "human": 1,
+      "unknown": 0
+    },
+    {
+      "path": "src/sources/claude.js",
+      "lines": 147,
+      "agent": 145,
+      "modified": 1,
+      "human": 1,
+      "unknown": 0
+    },
+    {
+      "path": "src/sources/codex.js",
+      "lines": 143,
+      "agent": 143,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "test/codex.test.js",
+      "lines": 143,
+      "agent": 143,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "src/sources/shell.js",
+      "lines": 140,
+      "agent": 140,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "src/attribute.js",
+      "lines": 137,
+      "agent": 135,
+      "modified": 0,
+      "human": 2,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/app/docs/accuracy/page.tsx",
+      "lines": 134,
+      "agent": 132,
+      "modified": 2,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/ProductFrame.tsx",
+      "lines": 128,
+      "agent": 125,
+      "modified": 1,
+      "human": 2,
+      "unknown": 0
+    },
+    {
+      "path": "src/commands/map-template.js",
+      "lines": 124,
+      "agent": 122,
+      "modified": 2,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/docs/BenchTables.tsx",
+      "lines": 123,
+      "agent": 123,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "bench/gen.js",
+      "lines": 109,
+      "agent": 109,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/app/docs/teams/page.tsx",
+      "lines": 109,
+      "agent": 109,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "bin/agentblame.js",
+      "lines": 101,
+      "agent": 97,
+      "modified": 1,
+      "human": 3,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/app/docs/commands/page.tsx",
+      "lines": 98,
+      "agent": 98,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/lib/markdown.tsx",
+      "lines": 97,
+      "agent": 97,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/ForTeams.module.css",
+      "lines": 93,
+      "agent": 93,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "test/cache.test.js",
+      "lines": 92,
+      "agent": 91,
+      "modified": 1,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "test/shell.test.js",
+      "lines": 85,
+      "agent": 85,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "bench/real/fixtures/js-storage-async/src/storage.js",
+      "lines": 76,
+      "agent": 76,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "test/attribute.test.js",
+      "lines": 76,
+      "agent": 76,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "bench/real/fixtures/py-cache-lru/cache.py",
+      "lines": 72,
+      "agent": 72,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/Hero.module.css",
+      "lines": 71,
+      "agent": 71,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "bench/real/fixtures/js-retry-helper/src/client.js",
+      "lines": 70,
+      "agent": 70,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/docs/DocsNav.module.css",
+      "lines": 69,
+      "agent": 69,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/HeroBlame.module.css",
+      "lines": 65,
+      "agent": 65,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/app/docs/page.tsx",
+      "lines": 64,
+      "agent": 64,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/app/globals.css",
+      "lines": 63,
+      "agent": 63,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "src/commands/blame.js",
+      "lines": 61,
+      "agent": 61,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "bench/real/fixtures/py-inventory-tests/inventory.py",
+      "lines": 60,
+      "agent": 60,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/InstallBlock.tsx",
+      "lines": 59,
+      "agent": 57,
+      "modified": 1,
+      "human": 1,
+      "unknown": 0
+    },
+    {
+      "path": "bench/real/tasks.js",
+      "lines": 58,
+      "agent": 58,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/types/city.ts",
+      "lines": 55,
+      "agent": 55,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "src/commands/stats.js",
+      "lines": 55,
+      "agent": 55,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "bench/real/fixtures/js-validate-config/src/config.js",
+      "lines": 54,
+      "agent": 54,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/CodeCity.module.css",
+      "lines": 52,
+      "agent": 52,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/docs/CodeBlock.module.css",
+      "lines": 51,
+      "agent": 51,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/BlameView.tsx",
+      "lines": 50,
+      "agent": 48,
+      "modified": 2,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "src/commands/notes.js",
+      "lines": 50,
+      "agent": 50,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "bench/real/fixtures/js-feed-relative-dates/src/feed.js",
+      "lines": 49,
+      "agent": 49,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/Inspector.tsx",
+      "lines": 48,
+      "agent": 48,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "bench/real/fixtures/js-storage-async/test/storage.test.js",
+      "lines": 47,
+      "agent": 47,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/InstallBlock.module.css",
+      "lines": 47,
+      "agent": 47,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "bench/real/fixtures/py-csv-export/models.py",
+      "lines": 45,
+      "agent": 45,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/app/layout.tsx",
+      "lines": 45,
+      "agent": 39,
+      "modified": 0,
+      "human": 6,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/lib/cityScheduler.ts",
+      "lines": 45,
+      "agent": 45,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "src/normalize.js",
+      "lines": 44,
+      "agent": 44,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "bench/real/fixtures/js-feed-relative-dates/src/dates.js",
+      "lines": 43,
+      "agent": 43,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "bench/real/fixtures/js-rate-limit/src/server.js",
+      "lines": 43,
+      "agent": 43,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "bench/real/fixtures/py-csv-export/cli.py",
+      "lines": 43,
+      "agent": 43,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/app/docs/privacy/page.tsx",
+      "lines": 43,
+      "agent": 43,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "bench/real/fixtures/py-verbose-flag/report.py",
+      "lines": 42,
+      "agent": 42,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "src/cache.js",
+      "lines": 41,
+      "agent": 41,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "src/commands/map.js",
+      "lines": 41,
+      "agent": 41,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/CopyButton.tsx",
+      "lines": 40,
+      "agent": 40,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "src/git.js",
+      "lines": 40,
+      "agent": 40,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "bench/real/fixtures/py-verbose-flag/cli.py",
+      "lines": 39,
+      "agent": 39,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "bench/real/fixtures/js-paginate-fix/src/paginate.js",
+      "lines": 38,
+      "agent": 38,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/SiteNav.module.css",
+      "lines": 38,
+      "agent": 38,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/AccuracyView.tsx",
+      "lines": 37,
+      "agent": 37,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/HowItWorks.module.css",
+      "lines": 37,
+      "agent": 37,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/docs/DocFooter.module.css",
+      "lines": 37,
+      "agent": 37,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "src/redact.js",
+      "lines": 37,
+      "agent": 37,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "test/redact.test.js",
+      "lines": 35,
+      "agent": 35,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/docs/DocsNav.tsx",
+      "lines": 34,
+      "agent": 33,
+      "modified": 1,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/docs/OnThisPage.module.css",
+      "lines": 34,
+      "agent": 34,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "bench/real/fixtures/js-paginate-fix/src/format.js",
+      "lines": 33,
+      "agent": 33,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "bench/real/fixtures/js-validate-config/test/config.test.js",
+      "lines": 33,
+      "agent": 33,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/Button.module.css",
+      "lines": 32,
+      "agent": 32,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/Hero.tsx",
+      "lines": 31,
+      "agent": 31,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/docs/CodeBlock.tsx",
+      "lines": 30,
+      "agent": 30,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "bench/real/fixtures/py-inventory-tests/utils.py",
+      "lines": 29,
+      "agent": 29,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/app/page.tsx",
+      "lines": 29,
+      "agent": 29,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/Install.module.css",
+      "lines": 29,
+      "agent": 29,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/docs/DocFooter.tsx",
+      "lines": 29,
+      "agent": 28,
+      "modified": 0,
+      "human": 1,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/docs/OnThisPage.tsx",
+      "lines": 29,
+      "agent": 26,
+      "modified": 0,
+      "human": 3,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/lib/city.ts",
+      "lines": 29,
+      "agent": 27,
+      "modified": 0,
+      "human": 2,
+      "unknown": 0
+    },
+    {
+      "path": "bench/real/fixtures/js-validate-config/src/env.js",
+      "lines": 28,
+      "agent": 28,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/ForTeams.tsx",
+      "lines": 28,
+      "agent": 24,
+      "modified": 1,
+      "human": 3,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/Limits.tsx",
+      "lines": 27,
+      "agent": 27,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/SiteNav.tsx",
+      "lines": 27,
+      "agent": 27,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/Limits.module.css",
+      "lines": 26,
+      "agent": 26,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "bench/real/fixtures/js-retry-helper/src/errors.js",
+      "lines": 25,
+      "agent": 25,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "bench/real/fixtures/py-cache-lru/config.py",
+      "lines": 25,
+      "agent": 25,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/HeroBlame.tsx",
+      "lines": 25,
+      "agent": 25,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "test/normalize.test.js",
+      "lines": 25,
+      "agent": 25,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "bench/real/fixtures/js-paginate-fix/test/paginate.test.js",
+      "lines": 24,
+      "agent": 24,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/app/docs/changelog/page.tsx",
+      "lines": 24,
+      "agent": 24,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/HowItWorks.tsx",
+      "lines": 23,
+      "agent": 23,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/Install.tsx",
+      "lines": 23,
+      "agent": 23,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "bench/real/fixtures/js-rate-limit/src/util.js",
+      "lines": 21,
+      "agent": 21,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/lib/loadCodecity.ts",
+      "lines": 21,
+      "agent": 21,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/SiteFooter.module.css",
+      "lines": 20,
+      "agent": 20,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/Legend.module.css",
+      "lines": 19,
+      "agent": 19,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/docs/pages.ts",
+      "lines": 19,
+      "agent": 19,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "test/fixtures/codex/README.md",
+      "lines": 19,
+      "agent": 19,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/SiteFooter.tsx",
+      "lines": 18,
+      "agent": 14,
+      "modified": 1,
+      "human": 3,
+      "unknown": 0
+    },
+    {
+      "path": "src/format.js",
+      "lines": 18,
+      "agent": 18,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/types/wasm-glue.d.ts",
+      "lines": 17,
+      "agent": 17,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "src/progress.js",
+      "lines": 17,
+      "agent": 17,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/app/docs/layout.tsx",
+      "lines": 15,
+      "agent": 15,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/Legend.tsx",
+      "lines": 13,
+      "agent": 13,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/app/tokens.css",
+      "lines": 12,
+      "agent": 12,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "test/fixtures/codex/update-and-failed.jsonl",
+      "lines": 11,
+      "agent": 11,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "src/sources/walk.js",
+      "lines": 10,
+      "agent": 10,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "test/fixtures/codex/add-file.jsonl",
+      "lines": 10,
+      "agent": 10,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "test/fixtures/codex/shell-heredoc.jsonl",
+      "lines": 9,
+      "agent": 9,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/app/not-found.tsx",
+      "lines": 7,
+      "agent": 7,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/docs/Heading.tsx",
+      "lines": 6,
+      "agent": 6,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/lib/data.ts",
+      "lines": 6,
+      "agent": 6,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/app/not-found.module.css",
+      "lines": 4,
+      "agent": 4,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/components/GithubMark.tsx",
+      "lines": 4,
+      "agent": 4,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    },
+    {
+      "path": "site/src/site.config.ts",
+      "lines": 4,
+      "agent": 4,
+      "modified": 0,
+      "human": 0,
+      "unknown": 0
+    }
+  ]
+}

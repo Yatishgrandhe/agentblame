@@ -1,0 +1,113 @@
+{
+  "generated": "2026-11-26T16:12:09.701Z",
+  "seeds": 20,
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "New file",
+      "description": "An agent writes a new 40 to 120 line file in one session. Nothing is edited afterward.",
+      "lines": 1264,
+      "precision": 1,
+      "recall": 1,
+      "kindAccuracy": 1,
+      "humanAsAI": null
+    },
+    {
+      "id": "S2",
+      "name": "Edit inside human code",
+      "description": "A person wrote the file two days before the session. The agent then replaces or inserts 3 to 12 lines in two or three places.",
+      "lines": 1586,
+      "precision": 1,
+      "recall": 1,
+      "kindAccuracy": 1,
+      "humanAsAI": 0
+    },
+    {
+      "id": "S3",
+      "name": "Whole-file rewrite",
+      "description": "The agent rewrites a person's file with a single Write call, changing about 30% of its non-blank lines. The transcript has the full structured diff.",
+      "lines": 1666,
+      "precision": 1,
+      "recall": 1,
+      "kindAccuracy": 1,
+      "humanAsAI": 0
+    },
+    {
+      "id": "S4",
+      "name": "Old transcript format",
+      "description": "Same as the whole-file rewrite, but the transcript has no structured diff, so attribution must use the tool input and git history.",
+      "lines": 1631,
+      "precision": 1,
+      "recall": 1,
+      "kindAccuracy": 1,
+      "humanAsAI": 0
+    },
+    {
+      "id": "S5",
+      "name": "Human edits after the agent",
+      "description": "The agent writes a file. A person then lightly edits 30% of those lines and fully rewrites 10% of them.",
+      "lines": 1469,
+      "precision": 0.9975,
+      "recall": 0.9129,
+      "kindAccuracy": 0.9197,
+      "humanAsAI": 0.0203
+    },
+    {
+      "id": "S6",
+      "name": "Formatter run",
+      "description": "The agent writes a file. Then a formatter re-indents it, swaps quote styles and toggles semicolons on every line. Formatting alone does not change who wrote a line.",
+      "lines": 1337,
+      "precision": 1,
+      "recall": 1,
+      "kindAccuracy": 1,
+      "humanAsAI": null
+    },
+    {
+      "id": "S7",
+      "name": "Squashed history",
+      "description": "Three agent sessions make three commits. The history is then squashed into one commit dated later. A two-day-old human base file is included.",
+      "lines": 2679,
+      "precision": 1,
+      "recall": 1,
+      "kindAccuracy": 1,
+      "humanAsAI": 0
+    },
+    {
+      "id": "S8",
+      "name": "Moved code",
+      "description": "The agent writes a file. A person moves an 8 to 15 line block into a new file and adds a few lines of their own. The moved lines keep their original author.",
+      "lines": 1611,
+      "precision": 1,
+      "recall": 1,
+      "kindAccuracy": 1,
+      "humanAsAI": 0
+    },
+    {
+      "id": "S9",
+      "name": "Look-alike lines",
+      "description": "Human files written before the session contain lines identical to lines the agent later writes in a different file, plus common lines such as return result. Human lines must stay human.",
+      "lines": 3141,
+      "precision": 1,
+      "recall": 1,
+      "kindAccuracy": 1,
+      "humanAsAI": 0
+    },
+    {
+      "id": "S10",
+      "name": "Shell-created file",
+      "description": "The agent creates a new 40 to 120 line file with a Bash heredoc (`cat > path <<'EOF'`) instead of the Write tool. The tool result is a plain success with no structured diff, so the file has to be found from the command text. Nothing is edited afterward.",
+      "lines": 1317,
+      "precision": 1,
+      "recall": 1,
+      "kindAccuracy": 1,
+      "humanAsAI": null
+    }
+  ],
+  "overall": {
+    "lines": 17701,
+    "precision": 0.9997,
+    "recall": 0.9903,
+    "kindAccuracy": 0.9933,
+    "humanAsAI": 0.0005
+  }
+}

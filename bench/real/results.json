@@ -1,0 +1,571 @@
+{
+  "generated": "2026-11-26T16:22:19.456Z",
+  "meta": {
+    "claudeVersion": "2.1.332 (Claude Code)",
+    "model": "haiku",
+    "allowedTools": [
+      "Edit",
+      "Write",
+      "MultiEdit",
+      "Read",
+      "Glob",
+      "Grep",
+      "Bash(node:*)",
+      "Bash(python3:*)",
+      "Bash(cat:*)",
+      "Bash(mkdir:*)"
+    ],
+    "maxTurns": 25,
+    "agentTimeoutSeconds": 360,
+    "tasksRequested": 10,
+    "tasksAvailable": 10,
+    "tasksOk": 10,
+    "ci": {
+      "level": 0.95,
+      "method": "percentile bootstrap over tasks (with replacement)",
+      "resamples": 1000,
+      "prngSeed": 20260601
+    },
+    "runtimeSeconds": 376.3
+  },
+  "rows": [
+    {
+      "id": "js-validate-config",
+      "title": "Validate parseConfig input",
+      "language": "js",
+      "kind": "edit",
+      "files": 3,
+      "newFiles": 0,
+      "lines": 186,
+      "metrics": {
+        "precision": 1,
+        "recall": 1,
+        "kindAccuracy": 0.4409,
+        "humanAsAI": 0,
+        "unknownShare": 0.5591,
+        "kindAccuracyAttributed": 1
+      },
+      "truth": {
+        "agent": 52,
+        "modified": 14,
+        "human": 120
+      },
+      "human": {
+        "agentLines": 69,
+        "lightEdited": 14,
+        "rewritten": 3,
+        "inserted": 5,
+        "reformatted": {
+          "file": "src/config.js",
+          "changed": 80
+        }
+      },
+      "cost": 0.01876624,
+      "seconds": 34.8,
+      "wallSeconds": 41.6,
+      "tools": {
+        "Glob": 1,
+        "Read": 2,
+        "Edit": 5,
+        "Bash": 2
+      },
+      "transcriptFound": true,
+      "claudeEvents": 5,
+      "sessionId": "2b1db24c-9185-4a18-9bd9-c220026c8ba0",
+      "subtype": "success",
+      "isError": false,
+      "turns": 11,
+      "permissionDenials": 0,
+      "timedOut": false,
+      "skippedBinary": 0,
+      "wallMs": 42011
+    },
+    {
+      "id": "js-retry-helper",
+      "title": "Extract retry helper in client",
+      "language": "js",
+      "kind": "edit",
+      "files": 2,
+      "newFiles": 0,
+      "lines": 87,
+      "metrics": {
+        "precision": 1,
+        "recall": 0.9412,
+        "kindAccuracy": 0.2874,
+        "humanAsAI": 0,
+        "unknownShare": 0.7126,
+        "kindAccuracyAttributed": 1
+      },
+      "truth": {
+        "agent": 13,
+        "modified": 4,
+        "human": 70
+      },
+      "human": {
+        "agentLines": 18,
+        "lightEdited": 4,
+        "rewritten": 1,
+        "inserted": 3,
+        "reformatted": {
+          "file": "src/client.js",
+          "changed": 71
+        }
+      },
+      "cost": 0.01496128,
+      "seconds": 22.5,
+      "wallSeconds": 26.2,
+      "tools": {
+        "Read": 1,
+        "Write": 1,
+        "Bash": 2
+      },
+      "transcriptFound": true,
+      "claudeEvents": 1,
+      "sessionId": "16e0122b-bc3d-4c7e-9c80-c7be473d1832",
+      "subtype": "success",
+      "isError": false,
+      "turns": 5,
+      "permissionDenials": 0,
+      "timedOut": false,
+      "skippedBinary": 0,
+      "wallMs": 26451
+    },
+    {
+      "id": "py-verbose-flag",
+      "title": "Add --verbose flag to CLI",
+      "language": "py",
+      "kind": "edit",
+      "files": 2,
+      "newFiles": 0,
+      "lines": 96,
+      "metrics": {
+        "precision": 1,
+        "recall": 1,
+        "kindAccuracy": 0.1979,
+        "humanAsAI": 0,
+        "unknownShare": 0.8021,
+        "kindAccuracyAttributed": 1
+      },
+      "truth": {
+        "agent": 8,
+        "modified": 2,
+        "human": 86
+      },
+      "human": {
+        "agentLines": 11,
+        "lightEdited": 2,
+        "rewritten": 1,
+        "inserted": 6,
+        "reformatted": {
+          "file": "report.py",
+          "changed": 2
+        }
+      },
+      "cost": 0.022047740000000003,
+      "seconds": 40.7,
+      "wallSeconds": 44.3,
+      "tools": {
+        "Glob": 1,
+        "Read": 2,
+        "Edit": 4,
+        "Bash": 6,
+        "Write": 1
+      },
+      "transcriptFound": true,
+      "claudeEvents": 4,
+      "sessionId": "1fb41643-5d88-4735-a83f-89b5529d68cd",
+      "subtype": "success",
+      "isError": false,
+      "turns": 15,
+      "permissionDenials": 3,
+      "timedOut": false,
+      "skippedBinary": 0,
+      "wallMs": 44681
+    },
+    {
+      "id": "js-paginate-fix",
+      "title": "Fix off-by-one in paginate",
+      "language": "js",
+      "kind": "edit",
+      "files": 3,
+      "newFiles": 0,
+      "lines": 108,
+      "metrics": {
+        "precision": 1,
+        "recall": 0.8889,
+        "kindAccuracy": 0.1481,
+        "humanAsAI": 0,
+        "unknownShare": 0.8519,
+        "kindAccuracyAttributed": 1
+      },
+      "truth": {
+        "agent": 7,
+        "modified": 2,
+        "human": 99
+      },
+      "human": {
+        "agentLines": 9,
+        "lightEdited": 2,
+        "rewritten": 0,
+        "inserted": 5,
+        "reformatted": {
+          "file": "src/paginate.js",
+          "changed": 38
+        }
+      },
+      "cost": 0.01495304,
+      "seconds": 19.6,
+      "wallSeconds": 23.3,
+      "tools": {
+        "Read": 2,
+        "Edit": 2,
+        "Bash": 2
+      },
+      "transcriptFound": true,
+      "claudeEvents": 2,
+      "sessionId": "6fb91383-8316-4376-9cb6-316a644ec80f",
+      "subtype": "success",
+      "isError": false,
+      "turns": 7,
+      "permissionDenials": 0,
+      "timedOut": false,
+      "skippedBinary": 0,
+      "wallMs": 23699
+    },
+    {
+      "id": "js-rate-limit",
+      "title": "Token bucket rate limiter",
+      "language": "js",
+      "kind": "create",
+      "files": 4,
+      "newFiles": 2,
+      "lines": 226,
+      "metrics": {
+        "precision": 1,
+        "recall": 1,
+        "kindAccuracy": 0.7168,
+        "humanAsAI": 0,
+        "unknownShare": 0.2832,
+        "kindAccuracyAttributed": 1
+      },
+      "truth": {
+        "agent": 118,
+        "modified": 31,
+        "human": 77
+      },
+      "human": {
+        "agentLines": 157,
+        "lightEdited": 31,
+        "rewritten": 8,
+        "inserted": 5,
+        "reformatted": {
+          "file": "test/rate_limit.test.js",
+          "changed": 109
+        }
+      },
+      "cost": 0.01907889,
+      "seconds": 35.6,
+      "wallSeconds": 39.9,
+      "tools": {
+        "Glob": 1,
+        "Bash": 4,
+        "Read": 1,
+        "Write": 2,
+        "Edit": 1
+      },
+      "transcriptFound": true,
+      "claudeEvents": 3,
+      "sessionId": "76773ee4-7fa5-42ad-9698-d4634f204b75",
+      "subtype": "success",
+      "isError": false,
+      "turns": 10,
+      "permissionDenials": 1,
+      "timedOut": false,
+      "skippedBinary": 0,
+      "wallMs": 40307
+    },
+    {
+      "id": "js-storage-async",
+      "title": "Convert storage to async/await",
+      "language": "js",
+      "kind": "edit",
+      "files": 2,
+      "newFiles": 0,
+      "lines": 114,
+      "metrics": {
+        "precision": 1,
+        "recall": 0.9014,
+        "kindAccuracy": 0.6579,
+        "humanAsAI": 0,
+        "unknownShare": 0.3421,
+        "kindAccuracyAttributed": 1
+      },
+      "truth": {
+        "agent": 56,
+        "modified": 15,
+        "human": 43
+      },
+      "human": {
+        "agentLines": 75,
+        "lightEdited": 15,
+        "rewritten": 4,
+        "inserted": 5,
+        "reformatted": {
+          "file": "src/storage.js",
+          "changed": 77
+        }
+      },
+      "cost": 0.01728166,
+      "seconds": 25.3,
+      "wallSeconds": 29,
+      "tools": {
+        "Bash": 3,
+        "Read": 2,
+        "Write": 2
+      },
+      "transcriptFound": true,
+      "claudeEvents": 2,
+      "sessionId": "1726affe-20e8-4689-8403-d263b29071d7",
+      "subtype": "success",
+      "isError": false,
+      "turns": 8,
+      "permissionDenials": 0,
+      "timedOut": false,
+      "skippedBinary": 0,
+      "wallMs": 29314
+    },
+    {
+      "id": "py-csv-export",
+      "title": "CSV export for summarize",
+      "language": "py",
+      "kind": "both",
+      "files": 3,
+      "newFiles": 1,
+      "lines": 105,
+      "metrics": {
+        "precision": 1,
+        "recall": 1,
+        "kindAccuracy": 0.1619,
+        "humanAsAI": 0,
+        "unknownShare": 0.8381,
+        "kindAccuracyAttributed": 1
+      },
+      "truth": {
+        "agent": 10,
+        "modified": 3,
+        "human": 92
+      },
+      "human": {
+        "agentLines": 14,
+        "lightEdited": 3,
+        "rewritten": 1,
+        "inserted": 3,
+        "reformatted": {
+          "file": "cli.py",
+          "changed": 2
+        }
+      },
+      "cost": 0.01914039,
+      "seconds": 32.2,
+      "wallSeconds": 35.5,
+      "tools": {
+        "Glob": 1,
+        "Read": 2,
+        "Write": 2,
+        "Edit": 3,
+        "Bash": 4
+      },
+      "transcriptFound": true,
+      "claudeEvents": 4,
+      "sessionId": "48f68694-0ae4-4ea6-a77d-9605a8017023",
+      "subtype": "success",
+      "isError": false,
+      "turns": 13,
+      "permissionDenials": 3,
+      "timedOut": false,
+      "skippedBinary": 0,
+      "wallMs": 35844
+    },
+    {
+      "id": "py-inventory-tests",
+      "title": "Unit tests for Inventory",
+      "language": "py",
+      "kind": "create",
+      "files": 3,
+      "newFiles": 1,
+      "lines": 293,
+      "metrics": {
+        "precision": 1,
+        "recall": 1,
+        "kindAccuracy": 0.6962,
+        "humanAsAI": 0,
+        "unknownShare": 0.3038,
+        "kindAccuracyAttributed": 1
+      },
+      "truth": {
+        "agent": 148,
+        "modified": 40,
+        "human": 105
+      },
+      "human": {
+        "agentLines": 198,
+        "lightEdited": 40,
+        "rewritten": 10,
+        "inserted": 6,
+        "reformatted": null
+      },
+      "cost": 0.02186845,
+      "seconds": 41.1,
+      "wallSeconds": 45.3,
+      "tools": {
+        "Bash": 7,
+        "Write": 1
+      },
+      "transcriptFound": true,
+      "claudeEvents": 1,
+      "sessionId": "73876f48-379b-4ede-aaf7-c6b1b35bebeb",
+      "subtype": "success",
+      "isError": false,
+      "turns": 9,
+      "permissionDenials": 2,
+      "timedOut": false,
+      "skippedBinary": 0,
+      "wallMs": 46158
+    },
+    {
+      "id": "js-feed-relative-dates",
+      "title": "Relative timestamps in feed",
+      "language": "js",
+      "kind": "both",
+      "files": 3,
+      "newFiles": 1,
+      "lines": 158,
+      "metrics": {
+        "precision": 1,
+        "recall": 1,
+        "kindAccuracy": 0.481,
+        "humanAsAI": 0,
+        "unknownShare": 0.519,
+        "kindAccuracyAttributed": 1
+      },
+      "truth": {
+        "agent": 47,
+        "modified": 12,
+        "human": 99
+      },
+      "human": {
+        "agentLines": 62,
+        "lightEdited": 12,
+        "rewritten": 3,
+        "inserted": 6,
+        "reformatted": {
+          "file": "src/feed.js",
+          "changed": 53
+        }
+      },
+      "cost": 0.01764979,
+      "seconds": 39.5,
+      "wallSeconds": 45.7,
+      "tools": {
+        "Bash": 4,
+        "Edit": 4,
+        "Write": 1
+      },
+      "transcriptFound": true,
+      "claudeEvents": 5,
+      "sessionId": "443873b1-6f9b-4a0a-ab93-677d0b878e88",
+      "subtype": "success",
+      "isError": false,
+      "turns": 10,
+      "permissionDenials": 0,
+      "timedOut": false,
+      "skippedBinary": 0,
+      "wallMs": 46386
+    },
+    {
+      "id": "py-cache-lru",
+      "title": "LRU eviction for TTLCache",
+      "language": "py",
+      "kind": "both",
+      "files": 3,
+      "newFiles": 1,
+      "lines": 153,
+      "metrics": {
+        "precision": 1,
+        "recall": 1,
+        "kindAccuracy": 0.3856,
+        "humanAsAI": 0,
+        "unknownShare": 0.6144,
+        "kindAccuracyAttributed": 1
+      },
+      "truth": {
+        "agent": 39,
+        "modified": 11,
+        "human": 103
+      },
+      "human": {
+        "agentLines": 53,
+        "lightEdited": 11,
+        "rewritten": 3,
+        "inserted": 6,
+        "reformatted": null
+      },
+      "cost": 0.016283020000000002,
+      "seconds": 34,
+      "wallSeconds": 40.5,
+      "tools": {
+        "Glob": 1,
+        "Read": 2,
+        "Write": 1,
+        "Edit": 4,
+        "Bash": 1
+      },
+      "transcriptFound": true,
+      "claudeEvents": 5,
+      "sessionId": "576c5406-e2fc-42d7-b0b9-5f84032d607d",
+      "subtype": "success",
+      "isError": false,
+      "turns": 10,
+      "permissionDenials": 0,
+      "timedOut": false,
+      "skippedBinary": 0,
+      "wallMs": 41219
+    }
+  ],
+  "summary": {
+    "overall": {
+      "precision": 1,
+      "recall": 0.9858,
+      "kindAccuracy": 0.4817,
+      "humanAsAI": 0,
+      "unknownShare": 0.5183,
+      "kindAccuracyAttributed": 1,
+      "lines": 1526,
+      "tasks": 10
+    },
+    "ci": {
+      "precision": [
+        1,
+        1
+      ],
+      "recall": [
+        0.9519,
+        1
+      ],
+      "kindAccuracy": [
+        0.327,
+        0.5997
+      ],
+      "humanAsAI": [
+        0,
+        0
+      ]
+    },
+    "totals": {
+      "costUsd": 0.182,
+      "agentSeconds": 325.3
+    },
+    "tasksOk": 10,
+    "tasksFailed": 0
+  }
+}

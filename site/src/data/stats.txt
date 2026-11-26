@@ -1,0 +1,19 @@
+92.4% of attributable lines were written by agents  ████████████████████████████░░
+  9291 agent · 60 agent-then-human-edited · 766 human · 0 before transcripts began · 4288 trivial (excluded)
+  transcript coverage starts 2026-11-26; older lines count as unknown, not human
+
+Prompts that produced the most surviving code
+    1758 lines  Rebuild the agentblame homepage at site (Next.js 16 App Router, React… haiku-5-5
+    1544 lines  Build a REAL-SESSION accuracy evaluation for agentblame at /Users/[user] haiku-5-5
+    1311 lines  Build the documentation section for the agentblame website at site (N… haiku-5-5
+    1148 lines  You previously-written crate lives at crates/codecity (a software-ras… haiku-5-5
+     632 lines  (maintainer prompt, hidden)                                            opus-5-5
+
+Most agent-written files
+  crates/codecity/src/lib.rs                         ███████████████████████████░░░  90.9% of 1263
+  bench/real/run.js                                  ██████████████████████████████ 100.0% of 547
+  site/src/components/CodeCity.tsx                   ██████████████████████████████  99.7% of 386
+  site/src/components/ProductFrame.module.css        ██████████████████████████████  99.5% of 374
+  bench/run.js                                       ██████████████████████████████ 100.0% of 352
+
+By model  haiku-5-5 8707 · opus-5-5 644

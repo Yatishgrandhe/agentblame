@@ -1,0 +1,170 @@
+[
+  {
+    "n": 76,
+    "kind": "agent",
+    "model": "opus-5-5",
+    "session": "25fc7560",
+    "prompt": "(maintainer prompt, hidden)",
+    "text": "export function attributeFile(ctx, rel, { content, blameLines } = {}) {"
+  },
+  {
+    "n": 77,
+    "kind": "agent",
+    "model": "opus-5-5",
+    "session": "25fc7560",
+    "prompt": "(maintainer prompt, hidden)",
+    "text": "  const text = content ?? safeRead(join(ctx.root, rel));"
+  },
+  {
+    "n": 78,
+    "kind": "agent",
+    "model": "opus-5-5",
+    "session": "25fc7560",
+    "prompt": "(maintainer prompt, hidden)",
+    "text": "  if (text == null) return null;"
+  },
+  {
+    "n": 79,
+    "kind": "agent",
+    "model": "opus-5-5",
+    "session": "25fc7560",
+    "prompt": "(maintainer prompt, hidden)",
+    "text": "  const lines = splitLines(text);"
+  },
+  {
+    "n": 80,
+    "kind": "agent",
+    "model": "opus-5-5",
+    "session": "25fc7560",
+    "prompt": "(maintainer prompt, hidden)",
+    "text": "  const bl = blameLines === undefined ? blame(ctx.root, rel) : blameLines;"
+  },
+  {
+    "n": 81,
+    "kind": "agent",
+    "model": "opus-5-5",
+    "session": "25fc7560",
+    "prompt": "(maintainer prompt, hidden)",
+    "text": "  const now = Date.now();"
+  },
+  {
+    "n": 82,
+    "kind": "trivial",
+    "model": null,
+    "session": null,
+    "prompt": null,
+    "text": ""
+  },
+  {
+    "n": 83,
+    "kind": "agent",
+    "model": "opus-5-5",
+    "session": "25fc7560",
+    "prompt": "(maintainer prompt, hidden)",
+    "text": "  const commitTime = (b) => (!b || b.uncommitted ? now : Math.max(b.authorTime || 0, b.committerTime || 0));"
+  },
+  {
+    "n": 84,
+    "kind": "agent",
+    "model": "opus-5-5",
+    "session": "25fc7560",
+    "prompt": "(maintainer prompt, hidden)",
+    "text": "  const valid = (entry, b) => entry.ev.ts <= commitTime(b) + SLACK_MS;"
+  },
+  {
+    "n": 85,
+    "kind": "trivial",
+    "model": null,
+    "session": null,
+    "prompt": null,
+    "text": ""
+  },
+  {
+    "n": 86,
+    "kind": "agent",
+    "model": "opus-5-5",
+    "session": "25fc7560",
+    "prompt": "(maintainer prompt, hidden)",
+    "text": "  // Pass 1: exact / normalized hash matches."
+  },
+  {
+    "n": 87,
+    "kind": "agent",
+    "model": "opus-5-5",
+    "session": "25fc7560",
+    "prompt": "(maintainer prompt, hidden)",
+    "text": "  const cands = lines.map((line, i) => {"
+  },
+  {
+    "n": 88,
+    "kind": "agent",
+    "model": "opus-5-5",
+    "session": "25fc7560",
+    "prompt": "(maintainer prompt, hidden)",
+    "text": "    if (isTrivial(line)) return null;"
+  },
+  {
+    "n": 89,
+    "kind": "agent",
+    "model": "opus-5-5",
+    "session": "25fc7560",
+    "prompt": "(maintainer prompt, hidden)",
+    "text": "    const list = ctx.byHash.get(hash(normalizeLine(line))) || [];"
+  },
+  {
+    "n": 90,
+    "kind": "agent",
+    "model": "opus-5-5",
+    "session": "25fc7560",
+    "prompt": "(maintainer prompt, hidden)",
+    "text": "    return list.filter((e) => valid(e, bl?.[i]));"
+  },
+  {
+    "n": 91,
+    "kind": "trivial",
+    "model": null,
+    "session": null,
+    "prompt": null,
+    "text": "  });"
+  },
+  {
+    "n": 92,
+    "kind": "trivial",
+    "model": null,
+    "session": null,
+    "prompt": null,
+    "text": ""
+  },
+  {
+    "n": 93,
+    "kind": "agent",
+    "model": "opus-5-5",
+    "session": "25fc7560",
+    "prompt": "(maintainer prompt, hidden)",
+    "text": "  const out = lines.map((line, i) => {"
+  },
+  {
+    "n": 94,
+    "kind": "agent",
+    "model": "opus-5-5",
+    "session": "25fc7560",
+    "prompt": "(maintainer prompt, hidden)",
+    "text": "    const b = bl?.[i] || null;"
+  },
+  {
+    "n": 95,
+    "kind": "agent",
+    "model": "opus-5-5",
+    "session": "25fc7560",
+    "prompt": "(maintainer prompt, hidden)",
+    "text": "    const base = { line: i + 1, text: line, blame: b };"
+  },
+  {
+    "n": 96,
+    "kind": "agent",
+    "model": "opus-5-5",
+    "session": "25fc7560",
+    "prompt": "(maintainer prompt, hidden)",
+    "text": "    if (cands[i] === null) return { ...base, kind: 'trivial' };"
+  }
+]

@@ -1,0 +1,21 @@
+76 AI opus-5-5        (maintainer prompt, hidden)              │ export function attributeFile(ctx, rel, { content, blameLines } = {}) {
+77 AI opus-5-5        〃                                        │   const text = content ?? safeRead(join(ctx.root, rel));
+78 AI opus-5-5        〃                                        │   if (text == null) return null;
+79 AI opus-5-5        〃                                        │   const lines = splitLines(text);
+80 AI opus-5-5        〃                                        │   const bl = blameLines === undefined ? blame(ctx.root, rel) : blameLines;
+81 AI opus-5-5        〃                                        │   const now = Date.now();
+82                                                             │ 
+83 AI opus-5-5        (maintainer prompt, hidden)              │   const commitTime = (b) => (!b || b.uncommitted ? now : Math.max(b.authorTime || 0, b.committerTime || 0));
+84 AI opus-5-5        〃                                        │   const valid = (entry, b) => entry.ev.ts <= commitTime(b) + SLACK_MS;
+85                                                             │ 
+86 AI opus-5-5        (maintainer prompt, hidden)              │   // Pass 1: exact / normalized hash matches.
+87 AI opus-5-5        〃                                        │   const cands = lines.map((line, i) => {
+88 AI opus-5-5        〃                                        │     if (isTrivial(line)) return null;
+89 AI opus-5-5        〃                                        │     const list = ctx.byHash.get(hash(normalizeLine(line))) || [];
+90 AI opus-5-5        〃                                        │     return list.filter((e) => valid(e, bl?.[i]));
+91                                                             │   });
+92                                                             │ 
+93 AI opus-5-5        (maintainer prompt, hidden)              │   const out = lines.map((line, i) => {
+94 AI opus-5-5        〃                                        │     const b = bl?.[i] || null;
+95 AI opus-5-5        〃                                        │     const base = { line: i + 1, text: line, blame: b };
+96 AI opus-5-5        〃                                        │     if (cands[i] === null) return { ...base, kind: 'trivial' };

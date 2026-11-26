@@ -1,0 +1,99 @@
+.box {
+  margin: 0;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.header {
+  margin: 0;
+  max-width: none;
+  padding: var(--s2) var(--s3);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.rows {
+  margin: 0;
+  padding: var(--s2) 0;
+  list-style: none;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12.5px;
+  line-height: 20px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 3ch 3px 3ch 10ch minmax(0, 1fr);
+  align-items: center;
+  gap: 0 var(--s2);
+  padding: 0 var(--s3);
+  min-width: 0;
+  white-space: pre;
+  color: var(--ink);
+}
+
+.ln {
+  text-align: right;
+  color: var(--muted);
+}
+
+.gutter {
+  align-self: stretch;
+  width: 3px;
+  min-height: 20px;
+}
+
+.tag {
+  color: var(--ink-2);
+}
+
+.model {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--muted);
+}
+
+.code {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+
+.gutterAgent { background: var(--ai); }
+.gutterModified { background: var(--modified); }
+.gutterHuman { background: var(--human); }
+.gutterUnknown { background: var(--unknown); }
+
+.caption {
+  margin: 0;
+  max-width: none;
+  padding: var(--s2) var(--s3);
+  border-top: 1px solid var(--rule);
+  font-size: var(--fs-14);
+  color: var(--muted);
+}
+
+@media (max-width: 47.99em) {
+  .rows li:nth-child(n + 6) {
+    display: none;
+  }
+
+  .row {
+    grid-template-columns: 3ch 3px 3ch minmax(0, 1fr);
+    gap: 0 var(--s1);
+  }
+
+  .model {
+    display: none;
+  }
+
+  .code {
+    font-size: 12px;
+  }
+}

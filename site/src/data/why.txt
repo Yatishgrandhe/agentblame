@@ -1,0 +1,12 @@
+src/attribute.js:10  const SLACK_MS = 5 * 60 * 1000; // clock skew between transcript timestamps and git
+
+Written by an agent (exact match, high confidence)
+  agent     claude (subagent) · haiku-5-5 · Edit
+  when      11/26/2026, 10:55:41 AM
+  session   25fc7560-5837-4c97-b30f-01d51b4fd53a
+  transcript agent-a6a10783fdcd5dfcc.jsonl
+
+Prompt
+  Improve the accuracy of an attribution tool honestly, at . (agentblame: attributes code lines to the AI agent edits in local Claude Code transcripts). Read src/attribute.js, src/normalize.js, bench/*.js, docs/BENCHMARK.…
+
+Resume it:  claude --resume 25fc7560-5837-4c97-b30f-01d51b4fd53a

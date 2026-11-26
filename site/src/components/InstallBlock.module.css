@@ -1,0 +1,66 @@
+.box {
+  width: 100%;
+  min-width: 0;
+  max-width: 44rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.tabs {
+  display: flex;
+  gap: var(--s1);
+  padding: 0 var(--s2);
+  border-bottom: 1px solid var(--rule);
+  overflow-x: auto;
+}
+
+.tab {
+  min-height: 44px;
+  padding: 0 var(--s2);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--fs-14);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab[aria-selected="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.tab:hover {
+  color: var(--ink);
+}
+
+.body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: var(--s2) var(--s3);
+  min-height: 60px;
+  min-width: 0;
+}
+
+.command {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+/* The copy button keeps its width; the command scrolls inside its own box. */
+.body > :global(button) {
+  flex: none;
+}
+
+.prompt {
+  color: var(--muted);
+}
