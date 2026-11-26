@@ -1,6 +1,6 @@
 {
   "name": "agentblame",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "git blame, but for AI. See which agent session — and which prompt — wrote every line of your code.",
   "type": "module",
   "bin": {
