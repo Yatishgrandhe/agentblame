@@ -12,6 +12,18 @@ export default function ChangelogPage() {
     <>
       <h1>Changelog</h1>
 
+      <H2 id="v0-1-1">v0.1.1</H2>
+      <p>
+        <time dateTime="2026-11-26">2026-11-26</time>
+      </p>
+      <ul>
+        <li>
+          First npm release. Same code as v0.1.0, which never reached npm because that version number
+          was already used by the name&apos;s previous owner. <code>agentblame --version</code> now reads
+          the version from <code>package.json</code>.
+        </li>
+      </ul>
+
       <H2 id="v0-1-0">v0.1.0</H2>
       <p>
         <time dateTime="2026-11-26">2026-11-26</time>

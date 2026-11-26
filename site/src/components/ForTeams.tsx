@@ -26,7 +26,7 @@ export function ForTeams({ markdown }: { markdown: string }) {
             on each pull request. Prompts stay private unless you turn them on.
           </p>
           <pre className={`mono ${styles.yaml}`}>
-            <code>{`- uses: Yatishgrandhe/agentblame/action@v0
+            <code>{`- uses: Yatishgrandhe/agentblame/action@v0.1.1
   with:
     comment: true`}</code>
           </pre>

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { realpathSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { repoRoot } from '../src/git.js';
 import { loadContext } from '../src/attribute.js';
@@ -68,7 +68,11 @@ function parseArgs(argv) {
 
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
-  if (opts.version) { console.log('0.1.0'); return; }
+  if (opts.version) {
+    const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+    console.log(pkg.version);
+    return;
+  }
   if (opts.help || opts._.length === 0) { console.log(HELP); return; }
 
   const root = repoRoot(process.cwd());

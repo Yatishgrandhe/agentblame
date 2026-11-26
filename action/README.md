@@ -25,7 +25,7 @@ jobs:
         with:
           fetch-depth: 0   # required: the base commit and every PR commit must be present
 
-      - uses: Yatishgrandhe/agentblame/action@v0.1.0   # or pin a commit SHA
+      - uses: Yatishgrandhe/agentblame/action@v0.1.1   # or pin a commit SHA
         with:
           fail-under-attributed: '50'            # optional, see below
 ```
