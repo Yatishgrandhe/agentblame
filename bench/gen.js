@@ -140,3 +140,133 @@ export function formatText(text) {
   if (/[)\w\]]$/.test(body)) return t + ';';
   return t;
 }
+
+// ---------------------------------------------------------------------------
+// Helpers for the hard-case scenarios (bench/hard.js). Appended after the
+// original generator so the S1-S10 random streams are untouched.
+// ---------------------------------------------------------------------------
+
+/** The harness's own idea of a line nobody can be credited for (fewer than 4 word characters). */
+export const harnessTrivial = (text) => ((text.match(/[A-Za-z0-9_]/g) || []).length < 4);
+
+const RESERVED = new Set([...KEYWORDS, 'null', 'true', 'false', 'new', 'from', 'import', 'export']);
+const ident = (r) => pick(r, NOUNS) + pick(r, ['', 'Ids', 'List', 'Map', 'Count']);
+
+/** A long call statement that does not fit in `lang`'s formatter width: >80 (js) or >88 (py). */
+export function longCallText(rng, used, lang = 'js') {
+  const [lo, hi] = lang === 'py' ? [92, 118] : [84, 112];
+  for (let i = 0; i < 500; i++) {
+    const head = lang === 'py'
+      ? `${ident(rng)} = ${pick(rng, VERBS)}_${pick(rng, NOUNS)}(`
+      : `const ${ident(rng)} = ${pick(rng, VERBS)}${cap(pick(rng, NOUNS))}(`;
+    const tail = lang === 'py' ? ')' : ');';
+    const args = [];
+    let len = head.length + tail.length;
+    while (len < lo && args.length < 8) {
+      const a = pick(rng, [
+        () => ident(rng),
+        () => `${ident(rng)}.${pick(rng, PROPS)}`,
+        () => (lang === 'py' ? `${pick(rng, PROPS)}='${pick(rng, WORDS)}'` : `'${pick(rng, WORDS)}-${pick(rng, NOUNS)}'`),
+        () => String(randInt(rng, 2, 999)),
+      ])();
+      args.push(a);
+      len += a.length + 2;
+    }
+    const text = head + args.join(', ') + tail;
+    if (text.length < lo || text.length > hi || used.has(text.trim())) continue;
+    used.add(text.trim());
+    return text;
+  }
+  throw new Error('long call generator exhausted');
+}
+
+/** A medium call statement (56-76 chars) that a formatter with a wider limit keeps on one line. */
+export function mediumCallText(rng, used, lang = 'js') {
+  for (let i = 0; i < 500; i++) {
+    const head = lang === 'py'
+      ? `${ident(rng)} = ${pick(rng, VERBS)}_${pick(rng, NOUNS)}(`
+      : `const ${ident(rng)} = ${pick(rng, VERBS)}${cap(pick(rng, NOUNS))}(`;
+    const tail = lang === 'py' ? ')' : ');';
+    const args = Array.from({ length: randInt(rng, 3, 4) }, () => pick(rng, [() => ident(rng), () => `${ident(rng)}.${pick(rng, PROPS)}`, () => String(randInt(rng, 2, 999))])());
+    const text = head + args.join(', ') + tail;
+    if (text.length < 56 || text.length > 76 || used.has(text.trim())) continue;
+    used.add(text.trim());
+    return text;
+  }
+  throw new Error('medium call generator exhausted');
+}
+
+export function importText(rng, used) {
+  for (let i = 0; i < 500; i++) {
+    const text = `import { ${ident(rng)}, ${ident(rng)} } from './${pick(rng, NOUNS)}/${pick(rng, VERBS)}.js';`;
+    const key = text.match(/from '(.*)'/)[1];
+    if (used.has(`import:${key}`) || used.has(text)) continue;
+    used.add(`import:${key}`);
+    used.add(text);
+    return text;
+  }
+  throw new Error('import generator exhausted');
+}
+
+/** A one-line object literal with three properties. */
+export function objectText(rng, used) {
+  for (let i = 0; i < 500; i++) {
+    const props = [...PROPS].sort(() => rng() - 0.5).slice(0, 3);
+    const text = `const ${ident(rng)} = { ${props[0]}: ${ident(rng)}, ${props[1]}: ${randInt(rng, 2, 999)}, ${props[2]}: '${pick(rng, WORDS)}' };`;
+    if (text.length > 80 || used.has(text.trim())) continue;
+    used.add(text.trim());
+    return text;
+  }
+  throw new Error('object generator exhausted');
+}
+
+/** Identifiers in a text that a person could plausibly rename. */
+export function identifiersIn(text) {
+  return [...text.matchAll(/\b[A-Za-z_][A-Za-z0-9_]{3,}\b/g)].map((m) => m[0]).filter((w) => !RESERVED.has(w));
+}
+
+export const renameWord = (text, from, to) => text.replace(new RegExp(`\\b${from}\\b`, 'g'), to);
+
+/** k successive light edits (one identifier or literal each), so the line drifts further from the original. */
+export function multiEditText(rng, used, text, k) {
+  let t = text;
+  for (let i = 0; i < k; i++) t = lightEditText(rng, used, t);
+  return t;
+}
+
+// Realistic one-purpose human edits. Each returns the new text or null when the line has no such shape.
+export function conditionEdit(text) {
+  const m = text.match(/^(\s*if \(.*?) ([<>]) (\d+)(\) \{)$/);
+  if (!m) return null;
+  return `${m[1]} ${m[2]}= ${Number(m[3]) + 1}${m[4]}`;
+}
+export function addArgumentEdit(text) {
+  const m = text.match(/^(.*\w\(.*\w)(\);)$/);
+  if (!m) return null;
+  return `${m[1]}, options${m[2]}`;
+}
+export function extendStringEdit(text) {
+  let m = text.match(/^(.*'[a-z]+-[a-z]+)(';)$/);
+  if (m) return `${m[1]}-cached${m[2]}`;
+  m = text.match(/^(\s*\/\/ .*)$/);
+  return m ? `${m[1]} and keep it` : null;
+}
+/** Break `lhs = rhs;` after the equals sign. Returns two texts or null. */
+export function splitLineEdit(text) {
+  const m = text.match(/^(\s*)(const \w+ =) (.+;)$/);
+  return m ? [`${m[1]}${m[2]}`, `${m[1]}  ${m[3]}`] : null;
+}
+
+/** A line that is a deliberate variation of `text` for look-alike scenarios (one token changed). */
+export const variantText = (rng, used, text) => lightEditText(rng, used, text);
+
+/** A rewrite that stays moderately close to the old line: trigram Dice in [lo, hi). */
+export function similarRewriteText(rng, used, oldText, lo = 0.5, hi = 0.72) {
+  for (let i = 0; i < 60; i++) {
+    let t;
+    try { t = multiEditText(rng, new Set(used), oldText, randInt(rng, 2, 3)); } catch { return null; }
+    const d = dice(t, oldText);
+    if (d >= lo && d < hi && !used.has(t.trim())) { used.add(t.trim()); return t; }
+  }
+  return null;
+}

@@ -1,19 +1,23 @@
 {
   "split": "dev",
   "label": "Development",
-  "generated": "2026-11-26T16:12:09.701Z",
+  "generated": "2026-12-28T14:36:35.248Z",
   "seeds": 20,
   "seedFormula": "0 + 1000 * (scenario + 1) + k + 1, k = 0..19",
   "ci": {
     "level": 0.95,
-    "method": "percentile bootstrap, resampling seeds with replacement within each scenario",
+    "method": "percentile bootstrap, resampling seeds with replacement within each scenario; S1-S10 and hard cases resampled separately",
     "resamples": 1000,
-    "prngSeed": 20260601
+    "prngSeed": 20260601,
+    "prngSeedHard": 20260602
   },
+  "src": "external copy (--src)",
+  "jobs": 3,
   "scenarios": [
     {
       "id": "S1",
       "name": "New file",
+      "group": "Original",
       "description": "An agent writes a new 40 to 120 line file in one session. Nothing is edited afterward.",
       "lines": 1264,
       "precision": 1,
@@ -33,11 +37,24 @@
       ],
       "humanAsAI": null,
       "humanAsAICI": null,
-      "unknownShare": 0
+      "unknownShare": 0,
+      "sessionChecked": 1264,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "agent": {
+          "agent": 1264
+        }
+      }
     },
     {
       "id": "S2",
       "name": "Edit inside human code",
+      "group": "Original",
       "description": "A person wrote the file two days before the session. The agent then replaces or inserts 3 to 12 lines in two or three places.",
       "lines": 1586,
       "precision": 1,
@@ -60,11 +77,27 @@
         0,
         0
       ],
-      "unknownShare": 0
+      "unknownShare": 0,
+      "sessionChecked": 296,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "human": {
+          "human": 1290
+        },
+        "agent": {
+          "agent": 296
+        }
+      }
     },
     {
       "id": "S3",
       "name": "Whole-file rewrite",
+      "group": "Original",
       "description": "The agent rewrites a person's file with a single Write call, changing about 30% of its non-blank lines. The transcript has the full structured diff.",
       "lines": 1666,
       "precision": 1,
@@ -87,11 +120,27 @@
         0,
         0
       ],
-      "unknownShare": 0
+      "unknownShare": 0,
+      "sessionChecked": 500,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "human": {
+          "human": 1166
+        },
+        "agent": {
+          "agent": 500
+        }
+      }
     },
     {
       "id": "S4",
       "name": "Old transcript format",
+      "group": "Original",
       "description": "Same as the whole-file rewrite, but the transcript has no structured diff, so attribution must use the tool input and git history.",
       "lines": 1631,
       "precision": 1,
@@ -114,11 +163,27 @@
         0,
         0
       ],
-      "unknownShare": 0
+      "unknownShare": 0,
+      "sessionChecked": 490,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "agent": {
+          "agent": 490
+        },
+        "human": {
+          "human": 1141
+        }
+      }
     },
     {
       "id": "S5",
       "name": "Human edits after the agent",
+      "group": "Original",
       "description": "The agent writes a file. A person then lightly edits 30% of those lines and fully rewrites 10% of them.",
       "lines": 1469,
       "precision": 0.9975,
@@ -141,11 +206,32 @@
         0,
         0.0516
       ],
-      "unknownShare": 0
+      "unknownShare": 0,
+      "sessionChecked": 881,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "agent": {
+          "agent": 881
+        },
+        "modified": {
+          "modified": 325,
+          "human": 115
+        },
+        "human": {
+          "human": 145,
+          "modified": 3
+        }
+      }
     },
     {
       "id": "S6",
       "name": "Formatter run",
+      "group": "Original",
       "description": "The agent writes a file. Then a formatter re-indents it, swaps quote styles and toggles semicolons on every line. Formatting alone does not change who wrote a line.",
       "lines": 1337,
       "precision": 1,
@@ -165,11 +251,21 @@
       ],
       "humanAsAI": null,
       "humanAsAICI": null,
-      "unknownShare": 0
+      "unknownShare": 0,
+      "sessionChecked": 0,
+      "sessionWrong": 0,
+      "sessionAccuracy": null,
+      "sessionAccuracyCI": null,
+      "confusion": {
+        "agent": {
+          "agent": 1337
+        }
+      }
     },
     {
       "id": "S7",
       "name": "Squashed history",
+      "group": "Original",
       "description": "Three agent sessions make three commits. The history is then squashed into one commit dated later. A two-day-old human base file is included.",
       "lines": 2679,
       "precision": 1,
@@ -192,11 +288,27 @@
         0,
         0
       ],
-      "unknownShare": 0
+      "unknownShare": 0,
+      "sessionChecked": 2256,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "human": {
+          "human": 423
+        },
+        "agent": {
+          "agent": 2256
+        }
+      }
     },
     {
       "id": "S8",
       "name": "Moved code",
+      "group": "Original",
       "description": "The agent writes a file. A person moves an 8 to 15 line block into a new file and adds a few lines of their own. The moved lines keep their original author.",
       "lines": 1611,
       "precision": 1,
@@ -219,11 +331,27 @@
         0,
         0
       ],
-      "unknownShare": 0
+      "unknownShare": 0,
+      "sessionChecked": 1454,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "agent": {
+          "agent": 1454
+        },
+        "human": {
+          "human": 157
+        }
+      }
     },
     {
       "id": "S9",
       "name": "Look-alike lines",
+      "group": "Original",
       "description": "Human files written before the session contain lines identical to lines the agent later writes in a different file, plus common lines such as return result. Human lines must stay human.",
       "lines": 3141,
       "precision": 1,
@@ -246,11 +374,27 @@
         0,
         0
       ],
-      "unknownShare": 0
+      "unknownShare": 0,
+      "sessionChecked": 1612,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "human": {
+          "human": 1529
+        },
+        "agent": {
+          "agent": 1612
+        }
+      }
     },
     {
       "id": "S10",
       "name": "Shell-created file",
+      "group": "Original",
       "description": "The agent creates a new 40 to 120 line file with a Bash heredoc (`cat > path <<'EOF'`) instead of the Write tool. The tool result is a plain success with no structured diff, so the file has to be found from the command text. Nothing is edited afterward.",
       "lines": 1317,
       "precision": 1,
@@ -270,10 +414,1078 @@
       ],
       "humanAsAI": null,
       "humanAsAICI": null,
-      "unknownShare": 0
+      "unknownShare": 0,
+      "sessionChecked": 1317,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "agent": {
+          "agent": 1317
+        }
+      }
+    },
+    {
+      "id": "S11",
+      "name": "Block moved into an existing file",
+      "group": "Moved code",
+      "description": "An agent writes a 60 to 100 line file. A person then moves a 6 to 14 line block of it into a different file that already exists (written by a person before the session) and commits. The moved lines stay `agent` (tag `moved-block`).",
+      "lines": 2090,
+      "precision": 1,
+      "precisionCI": [
+        1,
+        1
+      ],
+      "recall": 1,
+      "recallCI": [
+        1,
+        1
+      ],
+      "kindAccuracy": 1,
+      "kindAccuracyCI": [
+        1,
+        1
+      ],
+      "humanAsAI": 0,
+      "humanAsAICI": [
+        0,
+        0
+      ],
+      "unknownShare": 0,
+      "sessionChecked": 1423,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "human": {
+          "human": 667
+        },
+        "agent": {
+          "agent": 1423
+        }
+      }
+    },
+    {
+      "id": "S12",
+      "name": "Small move, 1 or 2 lines",
+      "group": "Moved code",
+      "description": "An agent writes a 50 to 90 line file. A person moves three separate pieces of it, each 1 or 2 consecutive non-trivial lines, into an existing human file. Tags `moved-1`, `moved-2`. The lines stay `agent`.",
+      "lines": 1884,
+      "precision": 1,
+      "precisionCI": [
+        1,
+        1
+      ],
+      "recall": 0.9363,
+      "recallCI": [
+        0.9263,
+        0.9476
+      ],
+      "kindAccuracy": 0.9591,
+      "kindAccuracyCI": [
+        0.9532,
+        0.9663
+      ],
+      "humanAsAI": 0,
+      "humanAsAICI": [
+        0,
+        0
+      ],
+      "unknownShare": 0,
+      "sessionChecked": 1132,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "human": {
+          "human": 675
+        },
+        "agent": {
+          "human": 77,
+          "agent": 1132
+        }
+      }
+    },
+    {
+      "id": "S13",
+      "name": "Move of exactly two non-trivial lines",
+      "group": "Moved code",
+      "description": "An agent writes a file with three planted chunks, each with exactly two non-trivial lines and one or two trivial lines (`}` or `});`) around or between them. A person moves each chunk into an existing human file. The chunk is 3 or 4 physical lines but only 2 non-trivial ones. Tag `moved-2nt`. The lines stay `agent`.",
+      "lines": 1757,
+      "precision": 1,
+      "precisionCI": [
+        1,
+        1
+      ],
+      "recall": 0.9123,
+      "recallCI": [
+        0.8941,
+        0.9307
+      ],
+      "kindAccuracy": 0.9465,
+      "kindAccuracyCI": [
+        0.9364,
+        0.9571
+      ],
+      "humanAsAI": 0,
+      "humanAsAICI": [
+        0,
+        0
+      ],
+      "unknownShare": 0,
+      "sessionChecked": 978,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "human": {
+          "human": 685
+        },
+        "agent": {
+          "human": 94,
+          "agent": 978
+        }
+      }
+    },
+    {
+      "id": "S14",
+      "name": "Moved, re-indented and one identifier renamed",
+      "group": "Moved code",
+      "description": "An agent writes a 60 to 100 line file. A person moves an 8 to 14 line block into a new file, indents every line by two spaces and renames the identifier that occurs most often in the block. Lines containing it are `modified` (tag `moved-reindent-renamed`), the others stay `agent` (tag `moved-reindent`). Two human lines wrap the block.",
+      "lines": 1362,
+      "precision": 1,
+      "precisionCI": [
+        1,
+        1
+      ],
+      "recall": 0.947,
+      "recallCI": [
+        0.9354,
+        0.9569
+      ],
+      "kindAccuracy": 0.9486,
+      "kindAccuracyCI": [
+        0.9374,
+        0.9582
+      ],
+      "humanAsAI": 0,
+      "humanAsAICI": [
+        0,
+        0
+      ],
+      "unknownShare": 0,
+      "sessionChecked": 1252,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "agent": {
+          "agent": 1252,
+          "human": 32
+        },
+        "human": {
+          "human": 40
+        },
+        "modified": {
+          "human": 38
+        }
+      }
+    },
+    {
+      "id": "S15",
+      "name": "File renamed with git mv, then lightly edited",
+      "group": "Moved code",
+      "description": "An agent writes a 40 to 100 line file and commits it. A person runs `git mv` to another directory, lightly edits 15% of the lines (`modified`, tag `renamed-edited`), fully rewrites 5% (`human`) and adds three lines of their own, in one commit. Untouched lines stay `agent` (tag `renamed-file`).",
+      "lines": 1265,
+      "precision": 1,
+      "precisionCI": [
+        1,
+        1
+      ],
+      "recall": 0.7197,
+      "recallCI": [
+        0.6911,
+        0.7417
+      ],
+      "kindAccuracy": 0.7462,
+      "kindAccuracyCI": [
+        0.7213,
+        0.7661
+      ],
+      "humanAsAI": 0,
+      "humanAsAICI": [
+        0,
+        0
+      ],
+      "unknownShare": 0,
+      "sessionChecked": 824,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "agent": {
+          "agent": 824,
+          "human": 139
+        },
+        "modified": {
+          "human": 182
+        },
+        "human": {
+          "human": 120
+        }
+      }
+    },
+    {
+      "id": "S16",
+      "name": "Agent splits human code into a new file",
+      "group": "Moved code",
+      "description": "A person wrote a 50 to 80 line file before the session. The agent creates a new file that contains an 8 to 14 line block taken from it (plus a few lines of its own) and edits the old file to drop the block. One commit. The moved lines are still `human` (tag `agent-moved-human`); the agent's own new lines are `agent`. Debatable only in that the agent typed the lines again; the rule is that moving a person's text does not make it the agent's.",
+      "lines": 1290,
+      "precision": 1,
+      "precisionCI": [
+        1,
+        1
+      ],
+      "recall": 1,
+      "recallCI": [
+        1,
+        1
+      ],
+      "kindAccuracy": 1,
+      "kindAccuracyCI": [
+        1,
+        1
+      ],
+      "humanAsAI": 0,
+      "humanAsAICI": [
+        0,
+        0
+      ],
+      "unknownShare": 0,
+      "sessionChecked": 149,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "agent": {
+          "agent": 149
+        },
+        "human": {
+          "human": 1141
+        }
+      }
+    },
+    {
+      "id": "S17",
+      "name": "Formatter wraps long lines",
+      "group": "Formatters",
+      "description": "A file holds person-written lines from before the session with an agent block inserted into the middle. Both contain long call statements (over 80 characters, or over 88 in the Python variant). A formatter pass written for the benchmark (prettier-like at 80, black-like at 88, chosen per seed) wraps them. Wrapped agent lines stay `agent` (tag `wrapped`), wrapped person lines stay `human` (tag `wrapped-human`). Wrapped lines that are only punctuation are trivial.",
+      "lines": 1350,
+      "precision": 1,
+      "precisionCI": [
+        1,
+        1
+      ],
+      "recall": 0.4398,
+      "recallCI": [
+        0.3554,
+        0.5436
+      ],
+      "kindAccuracy": 0.7074,
+      "kindAccuracyCI": [
+        0.6882,
+        0.7292
+      ],
+      "humanAsAI": 0,
+      "humanAsAICI": [
+        0,
+        0
+      ],
+      "unknownShare": 0,
+      "sessionChecked": 263,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "human": {
+          "human": 752
+        },
+        "agent": {
+          "human": 335,
+          "agent": 203,
+          "modified": 60
+        }
+      }
+    },
+    {
+      "id": "S18",
+      "name": "Formatter joins lines",
+      "group": "Formatters",
+      "description": "A file holds person-written lines from before the session with an agent block inserted. Both contain call statements that were wrapped over three to six lines (written to a 40 column limit). A formatter pass with a wider limit (80 for JavaScript, 88 for Python, chosen per seed) joins each statement into one line. The joined line keeps the author of the statement: `agent` (tag `joined`) or `human` (tag `joined-human`).",
+      "lines": 794,
+      "precision": 1,
+      "precisionCI": [
+        1,
+        1
+      ],
+      "recall": 0.6486,
+      "recallCI": [
+        0.6361,
+        0.6627
+      ],
+      "kindAccuracy": 0.8489,
+      "kindAccuracyCI": [
+        0.845,
+        0.8524
+      ],
+      "humanAsAI": 0,
+      "humanAsAICI": [
+        0,
+        0
+      ],
+      "unknownShare": 0,
+      "sessionChecked": 216,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "human": {
+          "human": 461
+        },
+        "agent": {
+          "agent": 213,
+          "human": 117,
+          "modified": 3
+        }
+      }
+    },
+    {
+      "id": "S19",
+      "name": "Imports sorted",
+      "group": "Formatters",
+      "description": "A file starts with 6 to 8 person-written import lines. The agent adds 6 to 10 more imports at the end of the block and some body lines. A person runs an import sorter (by module path) over the block. No text changes; only the order. Authors are unchanged: tags `sorted` (agent) and `sorted-human`.",
+      "lines": 776,
+      "precision": 1,
+      "precisionCI": [
+        1,
+        1
+      ],
+      "recall": 1,
+      "recallCI": [
+        1,
+        1
+      ],
+      "kindAccuracy": 1,
+      "kindAccuracyCI": [
+        1,
+        1
+      ],
+      "humanAsAI": 0,
+      "humanAsAICI": [
+        0,
+        0
+      ],
+      "unknownShare": 0,
+      "sessionChecked": 291,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "agent": {
+          "agent": 291
+        },
+        "human": {
+          "human": 485
+        }
+      }
+    },
+    {
+      "id": "S20",
+      "name": "One-line objects expanded",
+      "group": "Formatters",
+      "description": "A file holds person-written lines from before the session, with an agent block inserted. Both contain one-line object literals with three properties. A formatter rule expands every one into one property per line. Authors are unchanged: tags `expanded` (agent) and `expanded-human`. The closing `};` is trivial.",
+      "lines": 1575,
+      "precision": 1,
+      "precisionCI": [
+        1,
+        1
+      ],
+      "recall": 0.2697,
+      "recallCI": [
+        0.252,
+        0.2879
+      ],
+      "kindAccuracy": 0.6648,
+      "kindAccuracyCI": [
+        0.6528,
+        0.6771
+      ],
+      "humanAsAI": 0,
+      "humanAsAICI": [
+        0,
+        0
+      ],
+      "unknownShare": 0,
+      "sessionChecked": 195,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "human": {
+          "human": 852
+        },
+        "agent": {
+          "human": 528,
+          "agent": 195
+        }
+      }
+    },
+    {
+      "id": "S21",
+      "name": "Rebase with much later committer dates",
+      "group": "Rebases",
+      "description": "On a feature branch two agent sessions and a person make three commits (agent creates A; a second session edits A and creates B; the person lightly edits 20% of B and adds three lines). Meanwhile a person commits an unrelated file to main. A real `git rebase main` replays the branch with committer dates three days later than the author dates; then main fast-forwards. Truth does not change: tags `rebased-agent`, `rebased-edited` (modified), `rebased-human`, `rebased-main-human`.",
+      "lines": 1490,
+      "precision": 1,
+      "precisionCI": [
+        1,
+        1
+      ],
+      "recall": 0.9838,
+      "recallCI": [
+        0.9781,
+        0.9896
+      ],
+      "kindAccuracy": 0.9872,
+      "kindAccuracyCI": [
+        0.9827,
+        0.9918
+      ],
+      "humanAsAI": 0,
+      "humanAsAICI": [
+        0,
+        0
+      ],
+      "unknownShare": 0,
+      "sessionChecked": 1151,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "agent": {
+          "agent": 1089
+        },
+        "modified": {
+          "modified": 62,
+          "human": 19
+        },
+        "human": {
+          "human": 320
+        }
+      }
+    },
+    {
+      "id": "S22",
+      "name": "Rebase puts a pre-session human commit on top",
+      "group": "Rebases",
+      "description": "A person commits work on a side branch before the session: ten lines inserted near the top of a shared file, and a new file with a 5-line block. The agent session then runs on main: it inserts lines near the bottom of the shared file that are one-token variants of five of the person's lines, and creates a file containing the same 5-line block. A real `git rebase main` then replays the person's commit with a committer date two days later than the session. Attribution uses max(author, committer), so the person's lines now look newer than the agent's. Truth: the person's lines stay `human` (tags `lookalike-fuzzy`, `lookalike-block`, `rebased-human`), the agent's are `agent`.",
+      "lines": 2072,
+      "precision": 0.7972,
+      "precisionCI": [
+        0.7884,
+        0.8071
+      ],
+      "recall": 1,
+      "recallCI": [
+        1,
+        1
+      ],
+      "kindAccuracy": 0.917,
+      "kindAccuracyCI": [
+        0.9119,
+        0.9224
+      ],
+      "humanAsAI": 0.1232,
+      "humanAsAICI": [
+        0.1148,
+        0.1316
+      ],
+      "unknownShare": 0,
+      "sessionChecked": 676,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "human": {
+          "human": 1224,
+          "modified": 72,
+          "agent": 100
+        },
+        "agent": {
+          "agent": 676
+        }
+      }
+    },
+    {
+      "id": "S23",
+      "name": "Interactive rebase reorders commits",
+      "group": "Rebases",
+      "description": "History is three commits: an agent creates a file; a person inserts eight lines near the top of a shared file; a later agent session inserts lines near the bottom of that file (five of them one-token variants of the person's lines) and creates another file. A real `git rebase -i` reverses the three commits, which gives every commit a new committer date two days later. The final files are the same, and the person's lines were authored before the agent's. Truth is unchanged: person lines `human` (tags `reorder-lookalike`, `reorder-human`), agent lines `agent`.",
+      "lines": 2382,
+      "precision": 0.9485,
+      "precisionCI": [
+        0.9412,
+        0.956
+      ],
+      "recall": 1,
+      "recallCI": [
+        1,
+        1
+      ],
+      "kindAccuracy": 0.9698,
+      "kindAccuracyCI": [
+        0.9655,
+        0.9741
+      ],
+      "humanAsAI": 0.0681,
+      "humanAsAICI": [
+        0.0591,
+        0.0769
+      ],
+      "unknownShare": 0,
+      "sessionChecked": 1325,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "human": {
+          "human": 985,
+          "modified": 72
+        },
+        "agent": {
+          "agent": 1325
+        }
+      }
+    },
+    {
+      "id": "S24",
+      "name": "Commit amended by a person",
+      "group": "Rebases",
+      "description": "An agent writes a 40 to 80 line file and commits it. A person lightly edits 25% of the lines (`modified`, tag `amend-edited`), fully rewrites 10% (`human`), adds four lines, and runs `git commit --amend`. The author date stays at the agent's time and the committer date is two days later. Untouched lines are `agent` (tag `amend-agent`).",
+      "lines": 1009,
+      "precision": 0.9975,
+      "precisionCI": [
+        0.9938,
+        1
+      ],
+      "recall": 0.944,
+      "recallCI": [
+        0.9322,
+        0.9562
+      ],
+      "kindAccuracy": 0.9514,
+      "kindAccuracyCI": [
+        0.9407,
+        0.9624
+      ],
+      "humanAsAI": 0.0118,
+      "humanAsAICI": [
+        0,
+        0.0292
+      ],
+      "unknownShare": 0,
+      "sessionChecked": 792,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "modified": {
+          "modified": 189,
+          "human": 47
+        },
+        "agent": {
+          "agent": 603
+        },
+        "human": {
+          "human": 168,
+          "modified": 2
+        }
+      }
+    },
+    {
+      "id": "S25",
+      "name": "Squash merge of a mixed branch",
+      "group": "Squash merges",
+      "description": "A feature branch has four commits: the agent creates file A; a person creates file B and lightly edits 20% of A and rewrites 8%; a second agent session inserts lines into B and lightly changes three of the person's lines; a person appends four lines to A. A real `git merge --squash` puts all of it into one commit on main dated 90 minutes later. Tags `squash-agent`, `squash-edited` (modified), `squash-rewritten`, `squash-human`, `squash-agent-in-human` (agent lines in B).",
+      "lines": 1295,
+      "precision": 1,
+      "precisionCI": [
+        1,
+        1
+      ],
+      "recall": 0.9546,
+      "recallCI": [
+        0.9408,
+        0.9677
+      ],
+      "kindAccuracy": 0.9714,
+      "kindAccuracyCI": [
+        0.9624,
+        0.9796
+      ],
+      "humanAsAI": 0,
+      "humanAsAICI": [
+        0,
+        0
+      ],
+      "unknownShare": 0,
+      "sessionChecked": 778,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "agent": {
+          "agent": 672
+        },
+        "modified": {
+          "modified": 106,
+          "human": 37
+        },
+        "human": {
+          "human": 480
+        }
+      }
+    },
+    {
+      "id": "S26",
+      "name": "Squash merge that includes pre-session human work",
+      "group": "Squash merges",
+      "description": "A feature branch starts with two person commits before the session: a 40 to 60 line file H and a file G with a 5-line block. The agent session then inserts into H six one-token variants of the person's lines and creates a file that contains the same 5-line block. The branch is squashed into main with a commit dated 90 minutes after the session started, so the person's lines now carry a date later than the agent's edits. Truth: the person's lines are `human` (tags `squash-presession-human`, `squash-lookalike-fuzzy`, `squash-lookalike-block`).",
+      "lines": 1804,
+      "precision": 0.7665,
+      "precisionCI": [
+        0.7589,
+        0.7739
+      ],
+      "recall": 1,
+      "recallCI": [
+        1,
+        1
+      ],
+      "kindAccuracy": 0.8963,
+      "kindAccuracyCI": [
+        0.8926,
+        0.9003
+      ],
+      "humanAsAI": 0.1571,
+      "humanAsAICI": [
+        0.1503,
+        0.1639
+      ],
+      "unknownShare": 0,
+      "sessionChecked": 614,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "human": {
+          "human": 1003,
+          "modified": 87,
+          "agent": 100
+        },
+        "agent": {
+          "agent": 614
+        }
+      }
+    },
+    {
+      "id": "S27",
+      "name": "Squash dated before some agent edits",
+      "group": "Squash merges",
+      "description": "Three agent sessions work on a feature branch (a new file, an edit plus a second file, an edit plus a third file; the last at minute 50). A real `git merge --squash` puts the branch into one commit on main whose author and committer dates are minute 10 (a back-dated squash, as with `--date` of the first branch commit, or a skewed clock). Truth: every line is `agent` and credited to the session that wrote it (tag `squash-early-date`). Debatable how common such dates are; the rule applies because the lines were written by the agent whatever the commit says.",
+      "lines": 1781,
+      "precision": 1,
+      "precisionCI": [
+        1,
+        1
+      ],
+      "recall": 0.3633,
+      "recallCI": [
+        0.34,
+        0.3858
+      ],
+      "kindAccuracy": 0.3627,
+      "kindAccuracyCI": [
+        0.3397,
+        0.3853
+      ],
+      "humanAsAI": null,
+      "humanAsAICI": null,
+      "unknownShare": 0,
+      "sessionChecked": 647,
+      "sessionWrong": 1,
+      "sessionAccuracy": 0.9985,
+      "sessionAccuracyCI": [
+        0.9953,
+        1
+      ],
+      "confusion": {
+        "agent": {
+          "agent": 646,
+          "human": 1134,
+          "modified": 1
+        }
+      }
+    },
+    {
+      "id": "S28",
+      "name": "Realistic human edits of agent lines",
+      "group": "Human edits of agent code",
+      "description": "The agent writes a 50 to 80 line file with planted lines of the shapes people edit. A person then: renames the most common identifier everywhere it occurs, changes four conditions, adds an argument to four calls, extends four strings or comments, splits four statements over two lines, joins four pairs of lines into one, and deletes four lines while typing four similar ones elsewhere. Labels: renames, conditions, arguments and strings are light edits (`modified`, tags `renamed-ident`, `changed-condition`, `added-argument`, `extended-string`). A split or join is reformatting and stays `agent` (tags `split-line`, `joined-lines`). Debatable: the four typed-in similar lines (tag `deleted-then-similar`) are labelled `human` when their Dice similarity to the deleted line is in [0.5, 0.72), because the person typed a new line.",
+      "lines": 1534,
+      "precision": 0.9993,
+      "precisionCI": [
+        0.9979,
+        1
+      ],
+      "recall": 0.9539,
+      "recallCI": [
+        0.9449,
+        0.9616
+      ],
+      "kindAccuracy": 0.8429,
+      "kindAccuracyCI": [
+        0.8353,
+        0.8496
+      ],
+      "humanAsAI": 0.0125,
+      "humanAsAICI": [
+        0,
+        0.0375
+      ],
+      "unknownShare": 0,
+      "sessionChecked": 1387,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "agent": {
+          "agent": 863,
+          "modified": 173,
+          "human": 67
+        },
+        "modified": {
+          "modified": 351
+        },
+        "human": {
+          "human": 79,
+          "modified": 1
+        }
+      }
+    },
+    {
+      "id": "S29",
+      "name": "Human edits of rising intensity",
+      "group": "Human edits of agent code",
+      "description": "The agent writes a 60 to 100 line file. A person changes 15% of the lines in one token, 15% in two, 10% in three, 5% in four, and fully rewrites 15%. Truth: one token is always `modified`; with more tokens the line is `modified` when the harness trigram Dice with the old line is at least 0.5 and `human` below that (tags `edit-k1` to `edit-k4`, `edit-k2-lowsim` and so on, `rewritten`). Debatable: a line changed in three tokens is still partly the agent's; 0.5 is the rule the benchmark already uses to call a rewrite human.",
+      "lines": 1468,
+      "precision": 0.9928,
+      "precisionCI": [
+        0.9882,
+        0.9975
+      ],
+      "recall": 0.7536,
+      "recallCI": [
+        0.7324,
+        0.7743
+      ],
+      "kindAccuracy": 0.8113,
+      "kindAccuracyCI": [
+        0.7914,
+        0.8295
+      ],
+      "humanAsAI": 0.0163,
+      "humanAsAICI": [
+        0.0056,
+        0.0275
+      ],
+      "unknownShare": 0,
+      "sessionChecked": 829,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "human": {
+          "human": 362,
+          "modified": 6
+        },
+        "modified": {
+          "human": 271,
+          "modified": 239
+        },
+        "agent": {
+          "agent": 590
+        }
+      }
+    },
+    {
+      "id": "S30",
+      "name": "Person rewrites most of an agent file",
+      "group": "Human edits of agent code",
+      "description": "The agent writes a 50 to 90 line file. A person rewrites 60% of its non-trivial lines wholly (new line, Dice below 0.5 to the old one, tag `rewritten`; `human`), deletes 10%, and leaves the rest alone (`agent`, tag `kept`). New lines come from the same generator as the agent's, so they resemble the neighbours.",
+      "lines": 1085,
+      "precision": 0.9706,
+      "precisionCI": [
+        0.9556,
+        0.9864
+      ],
+      "recall": 1,
+      "recallCI": [
+        1,
+        1
+      ],
+      "kindAccuracy": 0.9899,
+      "kindAccuracyCI": [
+        0.9845,
+        0.9954
+      ],
+      "humanAsAI": 0.0152,
+      "humanAsAICI": [
+        0.0069,
+        0.0233
+      ],
+      "unknownShare": 0,
+      "sessionChecked": 363,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "human": {
+          "human": 711,
+          "modified": 11
+        },
+        "agent": {
+          "agent": 363
+        }
+      }
+    },
+    {
+      "id": "S31",
+      "name": "Agent lightly changes a person's lines",
+      "group": "Agent edits of human code",
+      "description": "A person wrote a 60 to 100 line file before the session. The agent changes 8 to 15 of its lines in three edits, one token each, plus three lines in two tokens. Truth: the new line was written by the agent (`agent`, tags `agent-light-edit-of-human`, `agent-two-token-edit-of-human`), the other lines stay `human`.",
+      "lines": 1339,
+      "precision": 1,
+      "precisionCI": [
+        1,
+        1
+      ],
+      "recall": 1,
+      "recallCI": [
+        1,
+        1
+      ],
+      "kindAccuracy": 1,
+      "kindAccuracyCI": [
+        1,
+        1
+      ],
+      "humanAsAI": 0,
+      "humanAsAICI": [
+        0,
+        0
+      ],
+      "unknownShare": 0,
+      "sessionChecked": 285,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "human": {
+          "human": 1054
+        },
+        "agent": {
+          "agent": 285
+        }
+      }
+    },
+    {
+      "id": "S32",
+      "name": "Agent reverts to the person's text",
+      "group": "Agent edits of human code",
+      "description": "A person wrote a 60 to 100 line file. In one session the agent changes six lines (one token each), keeps four other changes, and then reverts the six to the person's original text. Even seeds commit once after the revert, so the six lines are unchanged in git; odd seeds commit after the change and again after the revert. Truth: the reverted lines are `human` (tags `revert-net-zero`, `revert-committed`): the text is the person's. Debatable, mainly in the committed variant, where git blame shows the agent's revert commit as the origin. The four kept changes are `agent` (tag `kept-edit`).",
+      "lines": 1384,
+      "precision": 0.625,
+      "precisionCI": [
+        0.5263,
+        0.7692
+      ],
+      "recall": 1,
+      "recallCI": [
+        1,
+        1
+      ],
+      "kindAccuracy": 0.9653,
+      "kindAccuracyCI": [
+        0.9466,
+        0.9831
+      ],
+      "humanAsAI": 0.0368,
+      "humanAsAICI": [
+        0.0179,
+        0.0567
+      ],
+      "unknownShare": 0,
+      "sessionChecked": 80,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "human": {
+          "human": 1256,
+          "agent": 48
+        },
+        "agent": {
+          "agent": 80
+        }
+      }
+    },
+    {
+      "id": "S33",
+      "name": "Agent overwritten by a later agent session",
+      "group": "Agent edits of human code",
+      "description": "Session 1 writes a 40 to 70 line file. Session 2 (an hour later) lightly changes eight of its lines and rewrites five. Session 3 (another hour later) changes four untouched lines lightly, rewrites two of session 2's rewrites again, and restores three of session 2's light edits to session 1's exact text. Truth: every line is `agent`; the credited session is the one that last wrote that text (so a restored line belongs to session 3). Tags `untouched`, `overwritten-light`, `overwritten-rewrite`, `restored`. Debatable for `restored`: session 1 wrote the same text first.",
+      "lines": 937,
+      "precision": 1,
+      "precisionCI": [
+        1,
+        1
+      ],
+      "recall": 1,
+      "recallCI": [
+        1,
+        1
+      ],
+      "kindAccuracy": 1,
+      "kindAccuracyCI": [
+        1,
+        1
+      ],
+      "humanAsAI": null,
+      "humanAsAICI": null,
+      "unknownShare": 0,
+      "sessionChecked": 937,
+      "sessionWrong": 0,
+      "sessionAccuracy": 1,
+      "sessionAccuracyCI": [
+        1,
+        1
+      ],
+      "confusion": {
+        "agent": {
+          "agent": 937
+        }
+      }
     }
   ],
   "overall": {
+    "lines": 51424,
+    "precision": 0.9826,
+    "precisionCI": [
+      0.9815,
+      0.9836
+    ],
+    "recall": 0.8976,
+    "recallCI": [
+      0.8934,
+      0.9017
+    ],
+    "kindAccuracy": 0.9228,
+    "kindAccuracyCI": [
+      0.9206,
+      0.925
+    ],
+    "humanAsAI": 0.0253,
+    "humanAsAICI": [
+      0.0238,
+      0.0268
+    ],
+    "unknownShare": 0,
+    "sessionChecked": 26657,
+    "sessionWrong": 1,
+    "sessionAccuracy": 1,
+    "sessionAccuracyCI": [
+      0.9999,
+      1
+    ]
+  },
+  "overallLegacy": {
     "lines": 17701,
     "precision": 0.9997,
     "precisionCI": [
@@ -295,86 +1507,930 @@
       0,
       0.0014
     ],
-    "unknownShare": 0
+    "unknownShare": 0,
+    "sessionChecked": 10070,
+    "sessionWrong": 0,
+    "sessionAccuracy": 1,
+    "sessionAccuracyCI": [
+      1,
+      1
+    ]
   },
-  "sensitivity": {
-    "scenarios": [
-      {
-        "id": "S1",
-        "name": "New file",
-        "kindAccuracy": 1,
-        "humanAsAI": null,
-        "unknownShare": 0
-      },
-      {
-        "id": "S2",
-        "name": "Edit inside human code",
-        "kindAccuracy": 0.1866,
-        "humanAsAI": 0,
-        "unknownShare": 0.8134
-      },
-      {
-        "id": "S3",
-        "name": "Whole-file rewrite",
-        "kindAccuracy": 0.3001,
-        "humanAsAI": 0,
-        "unknownShare": 0.6999
-      },
-      {
-        "id": "S4",
-        "name": "Old transcript format",
-        "kindAccuracy": 0.3004,
-        "humanAsAI": 0,
-        "unknownShare": 0.6996
-      },
-      {
-        "id": "S5",
-        "name": "Human edits after the agent",
-        "kindAccuracy": 0.9197,
-        "humanAsAI": 0.0203,
-        "unknownShare": 0
-      },
-      {
-        "id": "S6",
-        "name": "Formatter run",
-        "kindAccuracy": 1,
-        "humanAsAI": null,
-        "unknownShare": 0
-      },
-      {
-        "id": "S7",
-        "name": "Squashed history",
-        "kindAccuracy": 0.8433,
-        "humanAsAI": 0,
-        "unknownShare": 0.1567
-      },
-      {
-        "id": "S8",
-        "name": "Moved code",
-        "kindAccuracy": 1,
-        "humanAsAI": 0,
-        "unknownShare": 0
-      },
-      {
-        "id": "S9",
-        "name": "Look-alike lines",
-        "kindAccuracy": 0.5132,
-        "humanAsAI": 0,
-        "unknownShare": 0.4868
-      },
-      {
-        "id": "S10",
-        "name": "Shell-created file",
-        "kindAccuracy": 1,
-        "humanAsAI": null,
-        "unknownShare": 0
-      }
+  "overallHard": {
+    "lines": 33723,
+    "precision": 0.9708,
+    "precisionCI": [
+      0.969,
+      0.9725
     ],
-    "overall": {
-      "kindAccuracy": 0.6802,
-      "humanAsAI": 0.0005,
-      "unknownShare": 0.3131
+    "recall": 0.8418,
+    "recallCI": [
+      0.8358,
+      0.8478
+    ],
+    "kindAccuracy": 0.8857,
+    "kindAccuracyCI": [
+      0.8827,
+      0.889
+    ],
+    "humanAsAI": 0.0356,
+    "humanAsAICI": [
+      0.0334,
+      0.0378
+    ],
+    "unknownShare": 0,
+    "sessionChecked": 16587,
+    "sessionWrong": 1,
+    "sessionAccuracy": 0.9999,
+    "sessionAccuracyCI": [
+      0.9998,
+      1
+    ]
+  },
+  "hardConfusion": {
+    "human": {
+      "human": 13520,
+      "modified": 251,
+      "agent": 248
+    },
+    "agent": {
+      "agent": 15403,
+      "human": 2523,
+      "modified": 237
+    },
+    "modified": {
+      "human": 594,
+      "modified": 947
     }
   },
-  "runtimeSeconds": 132.2
+  "errorGroups": [
+    {
+      "scenario": "S27",
+      "truth": "agent",
+      "predicted": "human",
+      "match": "-",
+      "tag": "squash-early-date",
+      "lines": 1134,
+      "seeds": 20,
+      "examples": [
+        {
+          "text": "function renderProfile(sessionCount, batchCount) {"
+        },
+        {
+          "text": "sessionIds.index = normalizeReport(batchMap);"
+        },
+        {
+          "text": "function renderEntry(tokenList, invoiceCount) {"
+        }
+      ],
+      "truthLinesWithTag": 1781,
+      "scenarioName": "Squash dated before some agent edits"
+    },
+    {
+      "scenario": "S20",
+      "truth": "agent",
+      "predicted": "human",
+      "match": "-",
+      "tag": "expanded",
+      "lines": 528,
+      "seeds": 20,
+      "examples": [
+        {
+          "text": "const orderList = {"
+        },
+        {
+          "text": "total: widgetCount,"
+        },
+        {
+          "text": "label: 256,"
+        }
+      ],
+      "truthLinesWithTag": 528,
+      "scenarioName": "One-line objects expanded"
+    },
+    {
+      "scenario": "S17",
+      "truth": "agent",
+      "predicted": "human",
+      "match": "-",
+      "tag": "wrapped",
+      "lines": 335,
+      "seeds": 20,
+      "examples": [
+        {
+          "text": "const widgetIds = flushCart("
+        },
+        {
+          "text": "'pending-route',"
+        },
+        {
+          "text": "invoiceList.score,"
+        }
+      ],
+      "truthLinesWithTag": 395,
+      "scenarioName": "Formatter wraps long lines"
+    },
+    {
+      "scenario": "S15",
+      "truth": "modified",
+      "predicted": "human",
+      "match": "-",
+      "tag": "renamed-edited",
+      "lines": 182,
+      "seeds": 20,
+      "examples": [
+        {
+          "text": "orderMap = format_route(owner, 462)"
+        },
+        {
+          "text": "for (const sessionMap of record.price) {"
+        },
+        {
+          "text": "const size = formatRecord(tokenIds.status);"
+        }
+      ],
+      "truthLinesWithTag": 182,
+      "scenarioName": "File renamed with git mv, then lightly edited"
+    },
+    {
+      "scenario": "S15",
+      "truth": "agent",
+      "predicted": "human",
+      "match": "-",
+      "tag": "renamed-file",
+      "lines": 139,
+      "seeds": 20,
+      "examples": [
+        {
+          "text": "return queue.status * 54;"
+        },
+        {
+          "text": "if (tokenMap.score > 531) {"
+        },
+        {
+          "text": "if sessionIds.region is None:"
+        }
+      ],
+      "truthLinesWithTag": 963,
+      "scenarioName": "File renamed with git mv, then lightly edited"
+    },
+    {
+      "scenario": "S28",
+      "truth": "agent",
+      "predicted": "modified",
+      "match": "fuzzy",
+      "tag": "split-line",
+      "lines": 118,
+      "seeds": 20,
+      "examples": [
+        {
+          "text": "const cartMap =",
+          "original": "const cartMap = 8;"
+        },
+        {
+          "text": "parseBatch(ledgerIds, orderMap);",
+          "original": "const cartMap = parseBatch(ledgerIds, orderMap);"
+        },
+        {
+          "text": "const cartList =",
+          "original": "const cartList = 98;"
+        }
+      ],
+      "truthLinesWithTag": 160,
+      "scenarioName": "Realistic human edits of agent lines"
+    },
+    {
+      "scenario": "S18",
+      "truth": "agent",
+      "predicted": "human",
+      "match": "-",
+      "tag": "joined",
+      "lines": 117,
+      "seeds": 20,
+      "examples": [
+        {
+          "text": "entryCount = load_batch(orderIds, cart, cartIds.price, entryIds)"
+        },
+        {
+          "text": "profileMap = normalize_cache(525, invoiceMap.count, cacheList)"
+        },
+        {
+          "text": "reportCount = format_profile(orderMap.hint, 252, 366, tokenList.status)"
+        }
+      ],
+      "truthLinesWithTag": 120,
+      "scenarioName": "Formatter joins lines"
+    },
+    {
+      "scenario": "S5",
+      "truth": "modified",
+      "predicted": "human",
+      "match": "-",
+      "tag": "-",
+      "lines": 115,
+      "seeds": 20,
+      "examples": [
+        {
+          "text": "for price in profileIds:"
+        },
+        {
+          "text": "if (routeMap.index > 175) {"
+        },
+        {
+          "text": "# empty per after profile"
+        }
+      ],
+      "truthLinesWithTag": 440,
+      "scenarioName": "Human edits after the agent"
+    },
+    {
+      "scenario": "S29",
+      "truth": "modified",
+      "predicted": "human",
+      "match": "-",
+      "tag": "edit-k2",
+      "lines": 114,
+      "seeds": 20,
+      "examples": [
+        {
+          "text": "let order = routeIds.score || 233;"
+        },
+        {
+          "text": "const route = score(route.index);"
+        },
+        {
+          "text": "# before ledger hint legacy before"
+        }
+      ],
+      "truthLinesWithTag": 174,
+      "scenarioName": "Human edits of rising intensity"
+    },
+    {
+      "scenario": "S22",
+      "truth": "human",
+      "predicted": "agent",
+      "match": "moved",
+      "tag": "lookalike-block",
+      "lines": 100,
+      "seeds": 20,
+      "examples": [
+        {
+          "text": "let routeList = entryCount.status || 459;"
+        },
+        {
+          "text": "for (const profileIds of invoice.status) {"
+        },
+        {
+          "text": "let profile = profileIds.label || 988;"
+        }
+      ],
+      "truthLinesWithTag": 100,
+      "scenarioName": "Rebase puts a pre-session human commit on top"
+    },
+    {
+      "scenario": "S26",
+      "truth": "human",
+      "predicted": "agent",
+      "match": "moved",
+      "tag": "squash-lookalike-block",
+      "lines": 100,
+      "seeds": 20,
+      "examples": [
+        {
+          "text": "queue = validate_queue(session, 258)"
+        },
+        {
+          "text": "recordIds.owner = parseProfile(cart);"
+        },
+        {
+          "text": "const metricIds = flushReport(tokenIds.limit);"
+        }
+      ],
+      "truthLinesWithTag": 100,
+      "scenarioName": "Squash merge that includes pre-session human work"
+    },
+    {
+      "scenario": "S13",
+      "truth": "agent",
+      "predicted": "human",
+      "match": "-",
+      "tag": "moved-2nt",
+      "lines": 94,
+      "seeds": 19,
+      "examples": [
+        {
+          "text": "for metricMap in cacheCount:"
+        },
+        {
+          "text": "ledgerMap = build_profile(queueCount, 164)"
+        },
+        {
+          "text": "// rows pending legacy once"
+        }
+      ],
+      "truthLinesWithTag": 120,
+      "scenarioName": "Move of exactly two non-trivial lines"
+    },
+    {
+      "scenario": "S26",
+      "truth": "human",
+      "predicted": "modified",
+      "match": "fuzzy",
+      "tag": "squash-lookalike-fuzzy",
+      "lines": 87,
+      "seeds": 20,
+      "examples": [
+        {
+          "text": "const reportCount = computeLedger(metricList.index);",
+          "original": "const reportCount = computeLedger(ledger.index);"
+        },
+        {
+          "text": "return tokenMap[5]",
+          "original": "return tokenMap[806]"
+        },
+        {
+          "text": "def load_profile(cacheIds, report):",
+          "original": "def cache(cacheIds, report):"
+        }
+      ],
+      "truthLinesWithTag": 120,
+      "scenarioName": "Squash merge that includes pre-session human work"
+    },
+    {
+      "scenario": "S29",
+      "truth": "modified",
+      "predicted": "human",
+      "match": "-",
+      "tag": "edit-k3",
+      "lines": 77,
+      "seeds": 20,
+      "examples": [
+        {
+          "text": "for (const price of ledgerList.owner) {"
+        },
+        {
+          "text": "cacheMap.limit = limit(invoiceIds);"
+        },
+        {
+          "text": "if size.route is None:"
+        }
+      ],
+      "truthLinesWithTag": 88,
+      "scenarioName": "Human edits of rising intensity"
+    },
+    {
+      "scenario": "S22",
+      "truth": "human",
+      "predicted": "modified",
+      "match": "fuzzy",
+      "tag": "lookalike-fuzzy",
+      "lines": 72,
+      "seeds": 20,
+      "examples": [
+        {
+          "text": "let invoiceList = route.owner || 956;",
+          "original": "let invoiceList = route.token || 956;"
+        },
+        {
+          "text": "function mergeWidget(sessionIds, batch) {",
+          "original": "function mergeWidget(report, batch) {"
+        },
+        {
+          "text": "// before after refresh retry",
+          "original": "// before after refresh queue"
+        }
+      ],
+      "truthLinesWithTag": 100,
+      "scenarioName": "Rebase puts a pre-session human commit on top"
+    },
+    {
+      "scenario": "S23",
+      "truth": "human",
+      "predicted": "modified",
+      "match": "fuzzy",
+      "tag": "reorder-lookalike",
+      "lines": 72,
+      "seeds": 20,
+      "examples": [
+        {
+          "text": "let batchIds = queue.region || 310;",
+          "original": "let batchIds = queue.region || 106;"
+        },
+        {
+          "text": "# before cached defaults keep defaults",
+          "original": "# before cached index keep defaults"
+        },
+        {
+          "text": "const entryMap = { size: queueMap, total: 82 };",
+          "original": "const region = { size: queueMap, total: 82 };"
+        }
+      ],
+      "truthLinesWithTag": 100,
+      "scenarioName": "Interactive rebase reorders commits"
+    },
+    {
+      "scenario": "S17",
+      "truth": "agent",
+      "predicted": "modified",
+      "match": "fuzzy",
+      "tag": "wrapped",
+      "lines": 60,
+      "seeds": 10,
+      "examples": [
+        {
+          "text": "700, metricCount, batchList, status='legacy', widgetCount, order.region",
+          "original": "routeMap = compute_order(700, metricCount, batchList, status='legacy', widgetCount, order.region)"
+        },
+        {
+          "text": "193, total='empty', status='timeout', price='apply', label='empty'",
+          "original": "profileMap = index_token(193, total='empty', status='timeout', price='apply', label='empty')"
+        },
+        {
+          "text": "score='empty', reportMap.count, orderList.total, recordIds, orderIds",
+          "original": "sessionIds = normalize_order(score='empty', reportMap.count, orderList.total, recordIds, orderIds)"
+        }
+      ],
+      "truthLinesWithTag": 395,
+      "scenarioName": "Formatter wraps long lines"
+    },
+    {
+      "scenario": "S28",
+      "truth": "agent",
+      "predicted": "modified",
+      "match": "fuzzy",
+      "tag": "joined-lines",
+      "lines": 55,
+      "seeds": 19,
+      "examples": [
+        {
+          "text": "const cartMap = 8; const cartList = 98;",
+          "original": "const cartList = 98;"
+        },
+        {
+          "text": "const orderMap = 83; const orderList = 14;",
+          "original": "const orderList = 14;"
+        },
+        {
+          "text": "const orderList = 62; const orderIds = 42;",
+          "original": "const orderIds = 42;"
+        }
+      ],
+      "truthLinesWithTag": 80,
+      "scenarioName": "Realistic human edits of agent lines"
+    },
+    {
+      "scenario": "S29",
+      "truth": "modified",
+      "predicted": "human",
+      "match": "-",
+      "tag": "edit-k1",
+      "lines": 53,
+      "seeds": 19,
+      "examples": [
+        {
+          "text": "if (order.count > 275) {"
+        },
+        {
+          "text": "if (cart.score > 331) {"
+        },
+        {
+          "text": "for invoice in profile:"
+        }
+      ],
+      "truthLinesWithTag": 219,
+      "scenarioName": "Human edits of rising intensity"
+    },
+    {
+      "scenario": "S12",
+      "truth": "agent",
+      "predicted": "human",
+      "match": "-",
+      "tag": "moved-2",
+      "lines": 50,
+      "seeds": 17,
+      "examples": [
+        {
+          "text": "for (const tokenMap of profileList.score) {"
+        },
+        {
+          "text": "let cartIds = orderIds.price || 825;"
+        },
+        {
+          "text": "if (widget.total > 608) {"
+        }
+      ],
+      "truthLinesWithTag": 60,
+      "scenarioName": "Small move, 1 or 2 lines"
+    },
+    {
+      "scenario": "S32",
+      "truth": "human",
+      "predicted": "agent",
+      "match": "exact",
+      "tag": "revert-committed",
+      "lines": 48,
+      "seeds": 8,
+      "examples": [
+        {
+          "text": "const batchMap = 'values-cart';"
+        },
+        {
+          "text": "let invoiceList = recordCount.limit || 738;"
+        },
+        {
+          "text": "let profileCount = metricList.limit || 91;"
+        }
+      ],
+      "truthLinesWithTag": 48,
+      "scenarioName": "Agent reverts to the person's text"
+    },
+    {
+      "scenario": "S24",
+      "truth": "modified",
+      "predicted": "human",
+      "match": "-",
+      "tag": "amend-edited",
+      "lines": 47,
+      "seeds": 19,
+      "examples": [
+        {
+          "text": "for total in session:"
+        },
+        {
+          "text": "return metric[8]"
+        },
+        {
+          "text": "const token = limit(cache.count);"
+        }
+      ],
+      "truthLinesWithTag": 236,
+      "scenarioName": "Commit amended by a person"
+    },
+    {
+      "scenario": "S28",
+      "truth": "agent",
+      "predicted": "human",
+      "match": "-",
+      "tag": "split-line",
+      "lines": 42,
+      "seeds": 18,
+      "examples": [
+        {
+          "text": "const invoiceList ="
+        },
+        {
+          "text": "const ledgerList ="
+        },
+        {
+          "text": "loadBatch(cartMap, orderMap);"
+        }
+      ],
+      "truthLinesWithTag": 160,
+      "scenarioName": "Realistic human edits of agent lines"
+    },
+    {
+      "scenario": "S14",
+      "truth": "modified",
+      "predicted": "human",
+      "match": "-",
+      "tag": "moved-reindent-renamed",
+      "lines": 38,
+      "seeds": 20,
+      "examples": [
+        {
+          "text": "# applyV2 defaults empty defaults once"
+        },
+        {
+          "text": "const orderCount = 'retry-ledgerV2';"
+        },
+        {
+          "text": "function buildReport(ledgerV2, ledgerCount) {"
+        }
+      ],
+      "truthLinesWithTag": 38,
+      "scenarioName": "Moved, re-indented and one identifier renamed"
+    },
+    {
+      "scenario": "S25",
+      "truth": "modified",
+      "predicted": "human",
+      "match": "-",
+      "tag": "squash-edited",
+      "lines": 37,
+      "seeds": 17,
+      "examples": [
+        {
+          "text": "return batchIds.record * 7;"
+        },
+        {
+          "text": "return record[4]"
+        },
+        {
+          "text": "return total[3]"
+        }
+      ],
+      "truthLinesWithTag": 143,
+      "scenarioName": "Squash merge of a mixed branch"
+    },
+    {
+      "scenario": "S14",
+      "truth": "agent",
+      "predicted": "human",
+      "match": "-",
+      "tag": "moved-reindent",
+      "lines": 32,
+      "seeds": 13,
+      "examples": [
+        {
+          "text": "sessionIds.owner = buildInvoice(batch);"
+        },
+        {
+          "text": "sessionCount.region = indexBatch(recordIds);"
+        },
+        {
+          "text": "function sanitizeCache(metric, metricIds) {"
+        }
+      ],
+      "truthLinesWithTag": 147,
+      "scenarioName": "Moved, re-indented and one identifier renamed"
+    },
+    {
+      "scenario": "S12",
+      "truth": "agent",
+      "predicted": "human",
+      "match": "-",
+      "tag": "moved-1",
+      "lines": 27,
+      "seeds": 19,
+      "examples": [
+        {
+          "text": "queueMap = validate_order(tokenList, 236)"
+        },
+        {
+          "text": "const cartIds = 'before-record';"
+        },
+        {
+          "text": "return orderCount.region * 20;"
+        }
+      ],
+      "truthLinesWithTag": 30,
+      "scenarioName": "Small move, 1 or 2 lines"
+    },
+    {
+      "scenario": "S29",
+      "truth": "modified",
+      "predicted": "human",
+      "match": "-",
+      "tag": "edit-k4",
+      "lines": 27,
+      "seeds": 16,
+      "examples": [
+        {
+          "text": "// values refresh after session queue metric"
+        },
+        {
+          "text": "# record per per defaults widget"
+        },
+        {
+          "text": "const invoice = indexWidget(owner.limit);"
+        }
+      ],
+      "truthLinesWithTag": 29,
+      "scenarioName": "Human edits of rising intensity"
+    },
+    {
+      "scenario": "S28",
+      "truth": "agent",
+      "predicted": "human",
+      "match": "-",
+      "tag": "joined-lines",
+      "lines": 25,
+      "seeds": 15,
+      "examples": [
+        {
+          "text": "const orderList = 24; const ledgerMap = 2;"
+        },
+        {
+          "text": "const orderList = 60; const ledgerMap = 34;"
+        },
+        {
+          "text": "const invoiceMap = 90; const ledgerIds = 36;"
+        }
+      ],
+      "truthLinesWithTag": 80,
+      "scenarioName": "Realistic human edits of agent lines"
+    },
+    {
+      "scenario": "S21",
+      "truth": "modified",
+      "predicted": "human",
+      "match": "-",
+      "tag": "rebased-edited",
+      "lines": 19,
+      "seeds": 12,
+      "examples": [
+        {
+          "text": "# retry after ledger"
+        },
+        {
+          "text": "// request stale stale invoice"
+        },
+        {
+          "text": "if record.entry is None:"
+        }
+      ],
+      "truthLinesWithTag": 81,
+      "scenarioName": "Rebase with much later committer dates"
+    },
+    {
+      "scenario": "S30",
+      "truth": "human",
+      "predicted": "modified",
+      "match": "fuzzy",
+      "tag": "rewritten",
+      "lines": 11,
+      "seeds": 8,
+      "examples": [
+        {
+          "text": "for cacheMap in routeList:",
+          "original": "for cacheMap in queueList:"
+        },
+        {
+          "text": "if cache.region is None:",
+          "original": "if cacheList.region is None:"
+        },
+        {
+          "text": "# drop fallback fallback",
+          "original": "# drop fallback skip apply"
+        }
+      ],
+      "truthLinesWithTag": 722,
+      "scenarioName": "Person rewrites most of an agent file"
+    },
+    {
+      "scenario": "S29",
+      "truth": "human",
+      "predicted": "modified",
+      "match": "fuzzy",
+      "tag": "rewritten",
+      "lines": 4,
+      "seeds": 4,
+      "examples": [
+        {
+          "text": "return entry[2]",
+          "original": "return entry[0]"
+        },
+        {
+          "text": "return routeCount[0]",
+          "original": "return routeCount[2]"
+        },
+        {
+          "text": "# retry stale timeout",
+          "original": "# stale timeout timeout"
+        }
+      ],
+      "truthLinesWithTag": 219,
+      "scenarioName": "Human edits of rising intensity"
+    },
+    {
+      "scenario": "S18",
+      "truth": "agent",
+      "predicted": "modified",
+      "match": "fuzzy",
+      "tag": "joined",
+      "lines": 3,
+      "seeds": 3,
+      "examples": [
+        {
+          "text": "queueIds = flush_entry(139, routeIds, 479, queueMap.status)",
+          "original": "139, routeIds, 479, queueMap.status"
+        },
+        {
+          "text": "const invoiceMap = normalizeRecord(routeMap, 847, sessionList);",
+          "original": "const invoiceMap = normalizeRecord("
+        },
+        {
+          "text": "const sessionIds = sanitizeEntry(cartMap, 263, 205, cart);",
+          "original": "const sessionIds = sanitizeEntry("
+        }
+      ],
+      "truthLinesWithTag": 120,
+      "scenarioName": "Formatter joins lines"
+    },
+    {
+      "scenario": "S5",
+      "truth": "human",
+      "predicted": "modified",
+      "match": "fuzzy",
+      "tag": "-",
+      "lines": 3,
+      "seeds": 2,
+      "examples": [
+        {
+          "text": "return invoiceIds[8]",
+          "original": "return invoiceMap[8]"
+        },
+        {
+          "text": "if (queueMap.size > 518) {",
+          "original": "if (queueMap.size > 492) {"
+        },
+        {
+          "text": "if (invoiceMap.price > 601) {",
+          "original": "if (invoiceMap.price > 569) {"
+        }
+      ],
+      "truthLinesWithTag": 148,
+      "scenarioName": "Human edits after the agent"
+    },
+    {
+      "scenario": "S29",
+      "truth": "human",
+      "predicted": "modified",
+      "match": "fuzzy",
+      "tag": "edit-k2-lowsim",
+      "lines": 2,
+      "seeds": 2,
+      "examples": [
+        {
+          "text": "if cart.index is None:",
+          "original": "if cacheIds.index is None:"
+        },
+        {
+          "text": "if session.limit is None:",
+          "original": "if sessionList.limit is None:"
+        }
+      ],
+      "truthLinesWithTag": 45,
+      "scenarioName": "Human edits of rising intensity"
+    },
+    {
+      "scenario": "S24",
+      "truth": "human",
+      "predicted": "modified",
+      "match": "fuzzy",
+      "tag": "amend-added",
+      "lines": 1,
+      "seeds": 1,
+      "examples": [
+        {
+          "text": "for recordIds in widgetCount:",
+          "original": "for recordIds in widgetMap:"
+        }
+      ],
+      "truthLinesWithTag": 80,
+      "scenarioName": "Commit amended by a person"
+    },
+    {
+      "scenario": "S24",
+      "truth": "human",
+      "predicted": "modified",
+      "match": "fuzzy",
+      "tag": "amend-rewritten",
+      "lines": 1,
+      "seeds": 1,
+      "examples": [
+        {
+          "text": "return entryIds[8]",
+          "original": "return entryMap[8]"
+        }
+      ],
+      "truthLinesWithTag": 90,
+      "scenarioName": "Commit amended by a person"
+    },
+    {
+      "scenario": "S27",
+      "truth": "agent",
+      "predicted": "modified",
+      "match": "fuzzy",
+      "tag": "squash-early-date",
+      "lines": 1,
+      "seeds": 1,
+      "examples": [
+        {
+          "text": "for (const metricCount of metricMap.hint) {",
+          "original": "for (const queueCount of metricMap.count) {"
+        }
+      ],
+      "truthLinesWithTag": 1781,
+      "scenarioName": "Squash dated before some agent edits"
+    },
+    {
+      "scenario": "S28",
+      "truth": "human",
+      "predicted": "modified",
+      "match": "fuzzy",
+      "tag": "deleted-then-similar",
+      "lines": 1,
+      "seeds": 1,
+      "examples": [
+        {
+          "text": "return session[0]",
+          "original": "return sessionIds[0]"
+        }
+      ],
+      "truthLinesWithTag": 80,
+      "scenarioName": "Realistic human edits of agent lines"
+    }
+  ],
+  "runtimeSeconds": 39.5
 }
