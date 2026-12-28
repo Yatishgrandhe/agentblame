@@ -6,7 +6,7 @@ seeds) and `node bench/run.js --heldout` (held-out seeds), both in `bench/run.js
 Raw numbers are in `bench/results.json` (development) and `bench/results.heldout.json`
 (held-out). Pre-change numbers for both splits are in `bench/results.before.json`.
 
-Last development run: 2026-12-28T14:36:35.248Z, 20 seeds per scenario, 39.5 s.
+Last development run: 2026-12-28T15:38:50.917Z, 20 seeds per scenario, 83.1 s.
 
 ## Methodology
 
@@ -151,31 +151,31 @@ sensitivity section below for the effect.
 | S9 Look-alike lines | 3141 | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) | 0 of 1612 |
 | S10 Shell-created file | 1317 | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | n/a | 0 of 1317 |
 | S11 Block moved into an existing file | 2090 | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) | 0 of 1423 |
-| S12 Small move, 1 or 2 lines | 1884 | 100.0% (100.0%–100.0%) | 93.6% (92.6%–94.8%) | 95.9% (95.3%–96.6%) | 0.0% (0.0%–0.0%) | 0 of 1132 |
-| S13 Move of exactly two non-trivial lines | 1757 | 100.0% (100.0%–100.0%) | 91.2% (89.4%–93.1%) | 94.7% (93.6%–95.7%) | 0.0% (0.0%–0.0%) | 0 of 978 |
-| S14 Moved, re-indented and one identifier renamed | 1362 | 100.0% (100.0%–100.0%) | 94.7% (93.5%–95.7%) | 94.9% (93.7%–95.8%) | 0.0% (0.0%–0.0%) | 0 of 1252 |
-| S15 File renamed with git mv, then lightly edited | 1265 | 100.0% (100.0%–100.0%) | 72.0% (69.1%–74.2%) | 74.6% (72.1%–76.6%) | 0.0% (0.0%–0.0%) | 0 of 824 |
+| S12 Small move, 1 or 2 lines | 1884 | 100.0% (100.0%–100.0%) | 97.7% (97.0%–98.3%) | 98.5% (98.1%–98.9%) | 0.0% (0.0%–0.0%) | 0 of 1181 |
+| S13 Move of exactly two non-trivial lines | 1757 | 100.0% (100.0%–100.0%) | 99.6% (99.0%–100.0%) | 99.8% (99.4%–100.0%) | 0.0% (0.0%–0.0%) | 0 of 1068 |
+| S14 Moved, re-indented and one identifier renamed | 1362 | 100.0% (100.0%–100.0%) | 96.4% (95.6%–97.0%) | 96.5% (95.7%–97.1%) | 0.0% (0.0%–0.0%) | 0 of 1274 |
+| S15 File renamed with git mv, then lightly edited | 1265 | 99.8% (99.6%–100.0%) | 94.8% (93.4%–96.1%) | 95.2% (93.8%–96.4%) | 1.7% (0.0%–4.0%) | 0 of 1086 |
 | S16 Agent splits human code into a new file | 1290 | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) | 0 of 149 |
-| S17 Formatter wraps long lines | 1350 | 100.0% (100.0%–100.0%) | 44.0% (35.5%–54.4%) | 70.7% (68.8%–72.9%) | 0.0% (0.0%–0.0%) | 0 of 263 |
-| S18 Formatter joins lines | 794 | 100.0% (100.0%–100.0%) | 64.9% (63.6%–66.3%) | 84.9% (84.5%–85.2%) | 0.0% (0.0%–0.0%) | 0 of 216 |
+| S17 Formatter wraps long lines | 1350 | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) | 0 of 598 |
+| S18 Formatter joins lines | 794 | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) | 0 of 333 |
 | S19 Imports sorted | 776 | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) | 0 of 291 |
-| S20 One-line objects expanded | 1575 | 100.0% (100.0%–100.0%) | 27.0% (25.2%–28.8%) | 66.5% (65.3%–67.7%) | 0.0% (0.0%–0.0%) | 0 of 195 |
+| S20 One-line objects expanded | 1575 | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) | 0 of 723 |
 | S21 Rebase with much later committer dates | 1490 | 100.0% (100.0%–100.0%) | 98.4% (97.8%–99.0%) | 98.7% (98.3%–99.2%) | 0.0% (0.0%–0.0%) | 0 of 1151 |
-| S22 Rebase puts a pre-session human commit on top | 2072 | 79.7% (78.8%–80.7%) | 100.0% (100.0%–100.0%) | 91.7% (91.2%–92.2%) | 12.3% (11.5%–13.2%) | 0 of 676 |
-| S23 Interactive rebase reorders commits | 2382 | 94.8% (94.1%–95.6%) | 100.0% (100.0%–100.0%) | 97.0% (96.5%–97.4%) | 6.8% (5.9%–7.7%) | 0 of 1325 |
+| S22 Rebase puts a pre-session human commit on top | 2072 | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) | 0 of 676 |
+| S23 Interactive rebase reorders commits | 2382 | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) | 0 of 1325 |
 | S24 Commit amended by a person | 1009 | 99.8% (99.4%–100.0%) | 94.4% (93.2%–95.6%) | 95.1% (94.1%–96.2%) | 1.2% (0.0%–2.9%) | 0 of 792 |
 | S25 Squash merge of a mixed branch | 1295 | 100.0% (100.0%–100.0%) | 95.5% (94.1%–96.8%) | 97.1% (96.2%–98.0%) | 0.0% (0.0%–0.0%) | 0 of 778 |
 | S26 Squash merge that includes pre-session human work | 1804 | 76.6% (75.9%–77.4%) | 100.0% (100.0%–100.0%) | 89.6% (89.3%–90.0%) | 15.7% (15.0%–16.4%) | 0 of 614 |
 | S27 Squash dated before some agent edits | 1781 | 100.0% (100.0%–100.0%) | 36.3% (34.0%–38.6%) | 36.3% (34.0%–38.5%) | n/a | 1 of 647 |
-| S28 Realistic human edits of agent lines | 1534 | 99.9% (99.8%–100.0%) | 95.4% (94.5%–96.2%) | 84.3% (83.5%–85.0%) | 1.3% (0.0%–3.8%) | 0 of 1387 |
+| S28 Realistic human edits of agent lines | 1534 | 99.9% (99.8%–100.0%) | 99.7% (99.5%–99.9%) | 99.2% (98.4%–99.7%) | 1.3% (0.0%–3.8%) | 0 of 1450 |
 | S29 Human edits of rising intensity | 1468 | 99.3% (98.8%–99.8%) | 75.4% (73.2%–77.4%) | 81.1% (79.1%–83.0%) | 1.6% (0.56%–2.8%) | 0 of 829 |
 | S30 Person rewrites most of an agent file | 1085 | 97.1% (95.6%–98.6%) | 100.0% (100.0%–100.0%) | 99.0% (98.5%–99.5%) | 1.5% (0.69%–2.3%) | 0 of 363 |
 | S31 Agent lightly changes a person's lines | 1339 | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) | 0 of 285 |
 | S32 Agent reverts to the person's text | 1384 | 62.5% (52.6%–76.9%) | 100.0% (100.0%–100.0%) | 96.5% (94.7%–98.3%) | 3.7% (1.8%–5.7%) | 0 of 80 |
 | S33 Agent overwritten by a later agent session | 937 | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | n/a | 0 of 937 |
 | **Overall S1–S10** | 17701 | 100.0% (99.9%–100.0%) | 99.0% (98.8%–99.2%) | 99.3% (99.2%–99.5%) | 0.05% (0.0%–0.14%) | 0 of 10070 |
-| **Overall hard cases (S11–S33)** | 33723 | 97.1% (96.9%–97.3%) | 84.2% (83.6%–84.8%) | 88.6% (88.3%–88.9%) | 3.6% (3.3%–3.8%) | 1 of 16587 |
-| **Overall, all** | 51424 | 98.3% (98.2%–98.4%) | 89.8% (89.3%–90.2%) | 92.3% (92.1%–92.5%) | 2.5% (2.4%–2.7%) | 1 of 26657 |
+| **Overall hard cases (S11–S33)** | 33723 | 98.6% (98.5%–98.7%) | 91.6% (91.3%–91.9%) | 94.3% (94.1%–94.5%) | 1.8% (1.6%–2.0%) | 1 of 18053 |
+| **Overall, all** | 51424 | 99.1% (99.0%–99.2%) | 94.4% (94.2%–94.6%) | 96.0% (95.9%–96.2%) | 1.3% (1.2%–1.5%) | 1 of 28123 |
 
 ### Held-out split (20 seeds per scenario, 95% bootstrap CI)
 
@@ -192,33 +192,33 @@ sensitivity section below for the effect.
 | S9 Look-alike lines | 3159 | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) | 0 of 1598 |
 | S10 Shell-created file | 1382 | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | n/a | 0 of 1382 |
 | S11 Block moved into an existing file | 2033 | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) | 0 of 1380 |
-| S12 Small move, 1 or 2 lines | 1902 | 100.0% (100.0%–100.0%) | 93.6% (92.6%–94.7%) | 96.0% (95.4%–96.6%) | 0.0% (0.0%–0.0%) | 0 of 1122 |
-| S13 Move of exactly two non-trivial lines | 1767 | 100.0% (100.0%–100.0%) | 92.3% (90.6%–94.3%) | 95.4% (94.3%–96.5%) | 0.0% (0.0%–0.0%) | 0 of 989 |
-| S14 Moved, re-indented and one identifier renamed | 1500 | 100.0% (100.0%–100.0%) | 94.2% (92.7%–95.5%) | 94.3% (92.9%–95.6%) | 0.0% (0.0%–0.0%) | 0 of 1375 |
-| S15 File renamed with git mv, then lightly edited | 1355 | 100.0% (100.0%–100.0%) | 70.4% (68.6%–72.2%) | 73.1% (71.5%–74.8%) | 0.0% (0.0%–0.0%) | 0 of 868 |
+| S12 Small move, 1 or 2 lines | 1902 | 100.0% (100.0%–100.0%) | 97.5% (96.9%–98.2%) | 98.4% (98.0%–98.8%) | 0.0% (0.0%–0.0%) | 0 of 1169 |
+| S13 Move of exactly two non-trivial lines | 1767 | 100.0% (100.0%–100.0%) | 99.6% (99.1%–100.0%) | 99.8% (99.4%–100.0%) | 0.0% (0.0%–0.0%) | 0 of 1067 |
+| S14 Moved, re-indented and one identifier renamed | 1500 | 100.0% (100.0%–100.0%) | 96.4% (95.8%–97.0%) | 96.5% (95.9%–97.1%) | 0.0% (0.0%–0.0%) | 0 of 1408 |
+| S15 File renamed with git mv, then lightly edited | 1355 | 99.8% (99.4%–100.0%) | 95.8% (94.8%–96.8%) | 95.9% (94.7%–97.0%) | 2.5% (0.0%–6.3%) | 0 of 1181 |
 | S16 Agent splits human code into a new file | 1288 | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) | 0 of 146 |
-| S17 Formatter wraps long lines | 1409 | 100.0% (100.0%–100.0%) | 38.6% (31.3%–47.6%) | 69.2% (67.5%–71.2%) | 0.0% (0.0%–0.0%) | 0 of 243 |
-| S18 Formatter joins lines | 780 | 100.0% (100.0%–100.0%) | 64.7% (62.6%–67.2%) | 84.6% (84.3%–85.0%) | 0.0% (0.0%–0.0%) | 0 of 209 |
+| S17 Formatter wraps long lines | 1409 | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) | 0 of 629 |
+| S18 Formatter joins lines | 780 | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 99.9% (99.6%–100.0%) | 0.0% (0.0%–0.0%) | 0 of 323 |
 | S19 Imports sorted | 786 | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) | 0 of 292 |
-| S20 One-line objects expanded | 1566 | 100.0% (100.0%–100.0%) | 27.1% (25.5%–28.7%) | 66.9% (65.8%–67.9%) | 0.0% (0.0%–0.0%) | 0 of 193 |
+| S20 One-line objects expanded | 1566 | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) | 0 of 712 |
 | S21 Rebase with much later committer dates | 1501 | 100.0% (100.0%–100.0%) | 98.7% (98.0%–99.3%) | 98.9% (98.4%–99.5%) | 0.0% (0.0%–0.0%) | 0 of 1169 |
-| S22 Rebase puts a pre-session human commit on top | 2121 | 79.7% (78.7%–80.7%) | 100.0% (100.0%–100.0%) | 91.8% (91.3%–92.3%) | 12.1% (11.2%–12.9%) | 0 of 681 |
-| S23 Interactive rebase reorders commits | 2316 | 94.1% (93.7%–94.5%) | 100.0% (100.0%–100.0%) | 96.5% (96.2%–96.8%) | 7.8% (7.0%–8.6%) | 0 of 1283 |
+| S22 Rebase puts a pre-session human commit on top | 2121 | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) | 0 of 681 |
+| S23 Interactive rebase reorders commits | 2316 | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) | 0 of 1283 |
 | S24 Commit amended by a person | 1111 | 99.9% (99.7%–100.0%) | 90.7% (89.5%–91.9%) | 92.1% (91.1%–93.0%) | 0.56% (0.0%–1.7%) | 0 of 845 |
 | S25 Squash merge of a mixed branch | 1261 | 99.9% (99.6%–100.0%) | 94.7% (93.8%–95.8%) | 96.8% (96.0%–97.5%) | 0.20% (0.0%–0.62%) | 0 of 712 |
 | S26 Squash merge that includes pre-session human work | 1819 | 76.2% (75.1%–77.4%) | 100.0% (100.0%–100.0%) | 89.4% (88.7%–90.2%) | 16.0% (14.6%–17.3%) | 0 of 615 |
 | S27 Squash dated before some agent edits | 1870 | 100.0% (100.0%–100.0%) | 36.7% (34.7%–38.6%) | 36.6% (34.6%–38.5%) | n/a | 2 of 686 |
-| S28 Realistic human edits of agent lines | 1605 | 99.9% (99.8%–100.0%) | 95.9% (95.1%–96.7%) | 85.0% (84.3%–85.7%) | 1.3% (0.0%–3.8%) | 0 of 1462 |
+| S28 Realistic human edits of agent lines | 1605 | 99.9% (99.8%–100.0%) | 100.0% (100.0%–100.0%) | 99.9% (99.8%–100.0%) | 1.3% (0.0%–3.8%) | 0 of 1525 |
 | S29 Human edits of rising intensity | 1353 | 99.5% (99.0%–99.9%) | 76.1% (74.3%–78.0%) | 81.7% (80.3%–83.1%) | 1.2% (0.30%–2.2%) | 0 of 776 |
 | S30 Person rewrites most of an agent file | 1105 | 97.1% (95.5%–98.6%) | 100.0% (100.0%–100.0%) | 99.0% (98.4%–99.5%) | 1.5% (0.70%–2.4%) | 0 of 368 |
 | S31 Agent lightly changes a person's lines | 1378 | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) | 0 of 299 |
 | S32 Agent reverts to the person's text | 1358 | 62.5% (52.6%–76.9%) | 100.0% (100.0%–100.0%) | 96.5% (94.5%–98.4%) | 3.8% (1.7%–5.9%) | 0 of 80 |
 | S33 Agent overwritten by a later agent session | 918 | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) | n/a | 0 of 918 |
 | **Overall S1–S10** | 17854 | 100.0% (100.0%–100.0%) | 99.0% (98.9%–99.2%) | 99.3% (99.2%–99.5%) | 0.02% (0.0%–0.05%) | 0 of 10205 |
-| **Overall hard cases (S11–S33)** | 34102 | 97.0% (96.9%–97.2%) | 83.7% (83.1%–84.2%) | 88.3% (88.0%–88.6%) | 3.6% (3.4%–3.9%) | 2 of 16711 |
-| **Overall, all** | 51956 | 98.2% (98.1%–98.3%) | 89.4% (89.0%–89.8%) | 92.1% (91.9%–92.3%) | 2.6% (2.4%–2.7%) | 2 of 26916 |
+| **Overall hard cases (S11–S33)** | 34102 | 98.6% (98.4%–98.8%) | 91.5% (91.2%–91.8%) | 94.2% (94.0%–94.4%) | 1.8% (1.6%–2.1%) | 2 of 18264 |
+| **Overall, all** | 51956 | 99.1% (99.1%–99.2%) | 94.3% (94.1%–94.5%) | 96.0% (95.8%–96.1%) | 1.3% (1.1%–1.5%) | 2 of 28469 |
 
-Generated 2026-12-28T14:37:14.679Z, 39.4 s. Seeds 1000000 + 1000 * (scenario + 1) + k + 1, k = 0..19. Only totals are kept for this split: no error lists or examples, so it cannot be tuned on.
+Generated 2026-12-28T15:36:44.510Z, 42.1 s. Seeds 1000000 + 1000 * (scenario + 1) + k + 1, k = 0..19. Only totals are kept for this split: no error lists or examples, so it cannot be tuned on.
 
 ## Where it goes wrong (development split)
 
@@ -227,128 +227,113 @@ match type (how the tool matched it; `-` means no match) and the tag the harness
 line, ranked by lines wrong. "of N" is the number of lines with that truth and tag, so the rate is
 the share of that kind of line that went wrong. A group "(wrong session)" is a line with the right
 kind but credited to a different agent session than the one that wrote it. Examples are synthetic.
-The 30 largest of 39 groups:
+The 29 largest of 29 groups:
 
 1. **S27** agent → human, match `-`, tag `squash-early-date`: **1134** lines of 1781 (63.7%), in 20 of 20 seeds
    - ``function renderProfile(sessionCount, batchCount) {``
    - ``sessionIds.index = normalizeReport(batchMap);``
    - ``function renderEntry(tokenList, invoiceCount) {``
-2. **S20** agent → human, match `-`, tag `expanded`: **528** lines of 528 (100.0%), in 20 of 20 seeds
-   - ``const orderList = {``
-   - ``total: widgetCount,``
-   - ``label: 256,``
-3. **S17** agent → human, match `-`, tag `wrapped`: **335** lines of 395 (84.8%), in 20 of 20 seeds
-   - ``const widgetIds = flushCart(``
-   - ``'pending-route',``
-   - ``invoiceList.score,``
-4. **S15** modified → human, match `-`, tag `renamed-edited`: **182** lines of 182 (100.0%), in 20 of 20 seeds
-   - ``orderMap = format_route(owner, 462)``
-   - ``for (const sessionMap of record.price) {``
-   - ``const size = formatRecord(tokenIds.status);``
-5. **S15** agent → human, match `-`, tag `renamed-file`: **139** lines of 963 (14.4%), in 20 of 20 seeds
-   - ``return queue.status * 54;``
-   - ``if (tokenMap.score > 531) {``
-   - ``if sessionIds.region is None:``
-6. **S28** agent → modified, match `fuzzy`, tag `split-line`: **118** lines of 160 (73.8%), in 20 of 20 seeds
-   - ``const cartMap =`` (agent's line: ``const cartMap = 8;``)
-   - ``parseBatch(ledgerIds, orderMap);`` (agent's line: ``const cartMap = parseBatch(ledgerIds, orderMap);``)
-   - ``const cartList =`` (agent's line: ``const cartList = 98;``)
-7. **S18** agent → human, match `-`, tag `joined`: **117** lines of 120 (97.5%), in 20 of 20 seeds
-   - ``entryCount = load_batch(orderIds, cart, cartIds.price, entryIds)``
-   - ``profileMap = normalize_cache(525, invoiceMap.count, cacheList)``
-   - ``reportCount = format_profile(orderMap.hint, 252, 366, tokenList.status)``
-8. **S5** modified → human, match `-`, tag `-`: **115** lines of 440 (26.1%), in 20 of 20 seeds
+2. **S5** modified → human, match `-`, tag `-`: **115** lines of 440 (26.1%), in 20 of 20 seeds
    - ``for price in profileIds:``
    - ``if (routeMap.index > 175) {``
    - ``# empty per after profile``
-9. **S29** modified → human, match `-`, tag `edit-k2`: **114** lines of 174 (65.5%), in 20 of 20 seeds
+3. **S29** modified → human, match `-`, tag `edit-k2`: **114** lines of 174 (65.5%), in 20 of 20 seeds
    - ``let order = routeIds.score || 233;``
    - ``const route = score(route.index);``
    - ``# before ledger hint legacy before``
-10. **S22** human → agent, match `moved`, tag `lookalike-block`: **100** lines of 100 (100.0%), in 20 of 20 seeds
-   - ``let routeList = entryCount.status || 459;``
-   - ``for (const profileIds of invoice.status) {``
-   - ``let profile = profileIds.label || 988;``
-11. **S26** human → agent, match `moved`, tag `squash-lookalike-block`: **100** lines of 100 (100.0%), in 20 of 20 seeds
+4. **S26** human → agent, match `moved`, tag `squash-lookalike-block`: **100** lines of 100 (100.0%), in 20 of 20 seeds
    - ``queue = validate_queue(session, 258)``
    - ``recordIds.owner = parseProfile(cart);``
    - ``const metricIds = flushReport(tokenIds.limit);``
-12. **S13** agent → human, match `-`, tag `moved-2nt`: **94** lines of 120 (78.3%), in 19 of 20 seeds
-   - ``for metricMap in cacheCount:``
-   - ``ledgerMap = build_profile(queueCount, 164)``
-   - ``// rows pending legacy once``
-13. **S26** human → modified, match `fuzzy`, tag `squash-lookalike-fuzzy`: **87** lines of 120 (72.5%), in 20 of 20 seeds
+5. **S26** human → modified, match `fuzzy`, tag `squash-lookalike-fuzzy`: **87** lines of 120 (72.5%), in 20 of 20 seeds
    - ``const reportCount = computeLedger(metricList.index);`` (agent's line: ``const reportCount = computeLedger(ledger.index);``)
    - ``return tokenMap[5]`` (agent's line: ``return tokenMap[806]``)
    - ``def load_profile(cacheIds, report):`` (agent's line: ``def cache(cacheIds, report):``)
-14. **S29** modified → human, match `-`, tag `edit-k3`: **77** lines of 88 (87.5%), in 20 of 20 seeds
+6. **S29** modified → human, match `-`, tag `edit-k3`: **77** lines of 88 (87.5%), in 20 of 20 seeds
    - ``for (const price of ledgerList.owner) {``
    - ``cacheMap.limit = limit(invoiceIds);``
    - ``if size.route is None:``
-15. **S22** human → modified, match `fuzzy`, tag `lookalike-fuzzy`: **72** lines of 100 (72.0%), in 20 of 20 seeds
-   - ``let invoiceList = route.owner || 956;`` (agent's line: ``let invoiceList = route.token || 956;``)
-   - ``function mergeWidget(sessionIds, batch) {`` (agent's line: ``function mergeWidget(report, batch) {``)
-   - ``// before after refresh retry`` (agent's line: ``// before after refresh queue``)
-16. **S23** human → modified, match `fuzzy`, tag `reorder-lookalike`: **72** lines of 100 (72.0%), in 20 of 20 seeds
-   - ``let batchIds = queue.region || 310;`` (agent's line: ``let batchIds = queue.region || 106;``)
-   - ``# before cached defaults keep defaults`` (agent's line: ``# before cached index keep defaults``)
-   - ``const entryMap = { size: queueMap, total: 82 };`` (agent's line: ``const region = { size: queueMap, total: 82 };``)
-17. **S17** agent → modified, match `fuzzy`, tag `wrapped`: **60** lines of 395 (15.2%), in 10 of 20 seeds
-   - ``700, metricCount, batchList, status='legacy', widgetCount, order.region`` (agent's line: ``routeMap = compute_order(700, metricCount, batchList, status='legacy', widgetCount, order.region)``)
-   - ``193, total='empty', status='timeout', price='apply', label='empty'`` (agent's line: ``profileMap = index_token(193, total='empty', status='timeout', price='apply', label='empty')``)
-   - ``score='empty', reportMap.count, orderList.total, recordIds, orderIds`` (agent's line: ``sessionIds = normalize_order(score='empty', reportMap.count, orderList.total, recordIds, orderIds)``)
-18. **S28** agent → modified, match `fuzzy`, tag `joined-lines`: **55** lines of 80 (68.8%), in 19 of 20 seeds
-   - ``const cartMap = 8; const cartList = 98;`` (agent's line: ``const cartList = 98;``)
-   - ``const orderMap = 83; const orderList = 14;`` (agent's line: ``const orderList = 14;``)
-   - ``const orderList = 62; const orderIds = 42;`` (agent's line: ``const orderIds = 42;``)
-19. **S29** modified → human, match `-`, tag `edit-k1`: **53** lines of 219 (24.2%), in 19 of 20 seeds
+7. **S15** modified → human, match `-`, tag `renamed-edited`: **59** lines of 182 (32.4%), in 19 of 20 seeds
+   - ``if label.total is None:``
+   - ``# batch legacy refresh``
+   - ``return orderList.count * 8;``
+8. **S29** modified → human, match `-`, tag `edit-k1`: **53** lines of 219 (24.2%), in 19 of 20 seeds
    - ``if (order.count > 275) {``
    - ``if (cart.score > 331) {``
    - ``for invoice in profile:``
-20. **S12** agent → human, match `-`, tag `moved-2`: **50** lines of 60 (83.3%), in 17 of 20 seeds
-   - ``for (const tokenMap of profileList.score) {``
-   - ``let cartIds = orderIds.price || 825;``
-   - ``if (widget.total > 608) {``
-21. **S32** human → agent, match `exact`, tag `revert-committed`: **48** lines of 48 (100.0%), in 8 of 20 seeds
+9. **S32** human → agent, match `exact`, tag `revert-committed`: **48** lines of 48 (100.0%), in 8 of 20 seeds
    - ``const batchMap = 'values-cart';``
    - ``let invoiceList = recordCount.limit || 738;``
    - ``let profileCount = metricList.limit || 91;``
-22. **S24** modified → human, match `-`, tag `amend-edited`: **47** lines of 236 (19.9%), in 19 of 20 seeds
+10. **S24** modified → human, match `-`, tag `amend-edited`: **47** lines of 236 (19.9%), in 19 of 20 seeds
    - ``for total in session:``
    - ``return metric[8]``
    - ``const token = limit(cache.count);``
-23. **S28** agent → human, match `-`, tag `split-line`: **42** lines of 160 (26.3%), in 18 of 20 seeds
-   - ``const invoiceList =``
-   - ``const ledgerList =``
-   - ``loadBatch(cartMap, orderMap);``
-24. **S14** modified → human, match `-`, tag `moved-reindent-renamed`: **38** lines of 38 (100.0%), in 20 of 20 seeds
+11. **S14** modified → human, match `-`, tag `moved-reindent-renamed`: **38** lines of 38 (100.0%), in 20 of 20 seeds
    - ``# applyV2 defaults empty defaults once``
    - ``const orderCount = 'retry-ledgerV2';``
    - ``function buildReport(ledgerV2, ledgerCount) {``
-25. **S25** modified → human, match `-`, tag `squash-edited`: **37** lines of 143 (25.9%), in 17 of 20 seeds
+12. **S25** modified → human, match `-`, tag `squash-edited`: **37** lines of 143 (25.9%), in 17 of 20 seeds
    - ``return batchIds.record * 7;``
    - ``return record[4]``
    - ``return total[3]``
-26. **S14** agent → human, match `-`, tag `moved-reindent`: **32** lines of 147 (21.8%), in 13 of 20 seeds
-   - ``sessionIds.owner = buildInvoice(batch);``
-   - ``sessionCount.region = indexBatch(recordIds);``
-   - ``function sanitizeCache(metric, metricIds) {``
-27. **S12** agent → human, match `-`, tag `moved-1`: **27** lines of 30 (90.0%), in 19 of 20 seeds
-   - ``queueMap = validate_order(tokenList, 236)``
-   - ``const cartIds = 'before-record';``
-   - ``return orderCount.region * 20;``
-28. **S29** modified → human, match `-`, tag `edit-k4`: **27** lines of 29 (93.1%), in 16 of 20 seeds
+13. **S29** modified → human, match `-`, tag `edit-k4`: **27** lines of 29 (93.1%), in 16 of 20 seeds
    - ``// values refresh after session queue metric``
    - ``# record per per defaults widget``
    - ``const invoice = indexWidget(owner.limit);``
-29. **S28** agent → human, match `-`, tag `joined-lines`: **25** lines of 80 (31.3%), in 15 of 20 seeds
-   - ``const orderList = 24; const ledgerMap = 2;``
-   - ``const orderList = 60; const ledgerMap = 34;``
-   - ``const invoiceMap = 90; const ledgerIds = 36;``
-30. **S21** modified → human, match `-`, tag `rebased-edited`: **19** lines of 81 (23.5%), in 12 of 20 seeds
+14. **S12** agent → human, match `-`, tag `moved-1`: **26** lines of 30 (86.7%), in 18 of 20 seeds
+   - ``queueMap = validate_order(tokenList, 236)``
+   - ``const cartIds = 'before-record';``
+   - ``return orderCount.region * 20;``
+15. **S21** modified → human, match `-`, tag `rebased-edited`: **19** lines of 81 (23.5%), in 12 of 20 seeds
    - ``# retry after ledger``
    - ``// request stale stale invoice``
    - ``if record.entry is None:``
+16. **S30** human → modified, match `fuzzy`, tag `rewritten`: **11** lines of 722 (1.5%), in 8 of 20 seeds
+   - ``for cacheMap in routeList:`` (agent's line: ``for cacheMap in queueList:``)
+   - ``if cache.region is None:`` (agent's line: ``if cacheList.region is None:``)
+   - ``# drop fallback fallback`` (agent's line: ``# drop fallback skip apply``)
+17. **S14** agent → human, match `-`, tag `moved-reindent`: **10** lines of 147 (6.8%), in 6 of 20 seeds
+   - ``sessionIds.owner = buildInvoice(batch);``
+   - ``function normalizeBatch(cartCount, cart) {``
+   - ``for tokenList in profileMap:``
+18. **S28** agent → modified, match `fuzzy`, tag `split-line`: **8** lines of 160 (5.0%), in 5 of 20 seeds
+   - ``parseBatch(orderList, cartMap);`` (agent's line: ``const invoiceList = parseBatch(orderList, cartMap);``)
+   - ``loadBatch(invoiceList, cartMap);`` (agent's line: ``const invoiceList = loadBatch(invoiceList, cartMap);``)
+   - ``mergeBatch(orderList, ledgerList);`` (agent's line: ``const ledgerList = mergeBatch(orderList, ledgerList);``)
+19. **S13** agent → human, match `-`, tag `moved-2nt`: **4** lines of 120 (3.3%), in 2 of 20 seeds
+   - ``if (queueMap.region > 806) {``
+   - ``return invoiceList[8]``
+   - ``# before drop keep before``
+20. **S28** agent → human, match `-`, tag `split-line`: **4** lines of 160 (2.5%), in 4 of 20 seeds
+   - ``const invoiceList =``
+   - ``const invoiceList =``
+   - ``const ledgerList =``
+21. **S29** human → modified, match `fuzzy`, tag `rewritten`: **4** lines of 219 (1.8%), in 4 of 20 seeds
+   - ``return entry[2]`` (agent's line: ``return entry[0]``)
+   - ``return routeCount[0]`` (agent's line: ``return routeCount[2]``)
+   - ``# retry stale timeout`` (agent's line: ``# stale timeout timeout``)
+22. **S5** human → modified, match `fuzzy`, tag `-`: **3** lines of 148 (2.0%), in 2 of 20 seeds
+   - ``return invoiceIds[8]`` (agent's line: ``return invoiceMap[8]``)
+   - ``if (queueMap.size > 518) {`` (agent's line: ``if (queueMap.size > 492) {``)
+   - ``if (invoiceMap.price > 601) {`` (agent's line: ``if (invoiceMap.price > 569) {``)
+23. **S12** agent → human, match `-`, tag `moved-2`: **2** lines of 60 (3.3%), in 1 of 20 seeds
+   - ``for widget in route:``
+   - ``return recordList[8]``
+24. **S15** human → modified, match `fuzzy`, tag `renamed-rewritten`: **2** lines of 60 (3.3%), in 2 of 20 seeds
+   - ``if profileList.count is None:`` (agent's line: ``if profile.count is None:``)
+   - ``for (const record of profileList.limit) {`` (agent's line: ``for (const record of profileList.count) {``)
+25. **S29** human → modified, match `fuzzy`, tag `edit-k2-lowsim`: **2** lines of 45 (4.4%), in 2 of 20 seeds
+   - ``if cart.index is None:`` (agent's line: ``if cacheIds.index is None:``)
+   - ``if session.limit is None:`` (agent's line: ``if sessionList.limit is None:``)
+26. **S24** human → modified, match `fuzzy`, tag `amend-added`: **1** lines of 80 (1.3%), in 1 of 20 seeds
+   - ``for recordIds in widgetCount:`` (agent's line: ``for recordIds in widgetMap:``)
+27. **S24** human → modified, match `fuzzy`, tag `amend-rewritten`: **1** lines of 90 (1.1%), in 1 of 20 seeds
+   - ``return entryIds[8]`` (agent's line: ``return entryMap[8]``)
+28. **S27** agent → modified, match `fuzzy`, tag `squash-early-date`: **1** lines of 1781 (0.06%), in 1 of 20 seeds
+   - ``for (const metricCount of metricMap.hint) {`` (agent's line: ``for (const queueCount of metricMap.count) {``)
+29. **S28** human → modified, match `fuzzy`, tag `deleted-then-similar`: **1** lines of 80 (1.3%), in 1 of 20 seeds
+   - ``return session[0]`` (agent's line: ``return sessionIds[0]``)
 
 The full ranked list is `errorGroups` in `bench/results.json`.
 
@@ -360,9 +345,9 @@ Hard cases pooled (S11 and up), development split:
 
 | truth \ predicted | agent | modified | human | unknown | trivial |
 |---|---:|---:|---:|---:|---:|
-| agent | 15403 | 237 | 2523 | 0 | 0 |
-| modified | 0 | 947 | 594 | 0 | 0 |
-| human | 248 | 251 | 13520 | 0 | 0 |
+| agent | 16974 | 9 | 1180 | 0 | 0 |
+| modified | 0 | 1070 | 471 | 0 | 0 |
+| human | 148 | 109 | 13762 | 0 | 0 |
 
 <details><summary>S1 New file</summary>
 
@@ -465,7 +450,7 @@ Hard cases pooled (S11 and up), development split:
 
 | truth \ predicted | agent | modified | human | unknown | trivial |
 |---|---:|---:|---:|---:|---:|
-| agent | 1132 | 0 | 77 | 0 | 0 |
+| agent | 1181 | 0 | 28 | 0 | 0 |
 | human | 0 | 0 | 675 | 0 | 0 |
 
 </details>
@@ -474,7 +459,7 @@ Hard cases pooled (S11 and up), development split:
 
 | truth \ predicted | agent | modified | human | unknown | trivial |
 |---|---:|---:|---:|---:|---:|
-| agent | 978 | 0 | 94 | 0 | 0 |
+| agent | 1068 | 0 | 4 | 0 | 0 |
 | human | 0 | 0 | 685 | 0 | 0 |
 
 </details>
@@ -483,7 +468,7 @@ Hard cases pooled (S11 and up), development split:
 
 | truth \ predicted | agent | modified | human | unknown | trivial |
 |---|---:|---:|---:|---:|---:|
-| agent | 1252 | 0 | 32 | 0 | 0 |
+| agent | 1274 | 0 | 10 | 0 | 0 |
 | modified | 0 | 0 | 38 | 0 | 0 |
 | human | 0 | 0 | 40 | 0 | 0 |
 
@@ -493,9 +478,9 @@ Hard cases pooled (S11 and up), development split:
 
 | truth \ predicted | agent | modified | human | unknown | trivial |
 |---|---:|---:|---:|---:|---:|
-| agent | 824 | 0 | 139 | 0 | 0 |
-| modified | 0 | 0 | 182 | 0 | 0 |
-| human | 0 | 0 | 120 | 0 | 0 |
+| agent | 963 | 0 | 0 | 0 | 0 |
+| modified | 0 | 123 | 59 | 0 | 0 |
+| human | 0 | 2 | 118 | 0 | 0 |
 
 </details>
 
@@ -512,7 +497,7 @@ Hard cases pooled (S11 and up), development split:
 
 | truth \ predicted | agent | modified | human | unknown | trivial |
 |---|---:|---:|---:|---:|---:|
-| agent | 203 | 60 | 335 | 0 | 0 |
+| agent | 598 | 0 | 0 | 0 | 0 |
 | human | 0 | 0 | 752 | 0 | 0 |
 
 </details>
@@ -521,7 +506,7 @@ Hard cases pooled (S11 and up), development split:
 
 | truth \ predicted | agent | modified | human | unknown | trivial |
 |---|---:|---:|---:|---:|---:|
-| agent | 213 | 3 | 117 | 0 | 0 |
+| agent | 333 | 0 | 0 | 0 | 0 |
 | human | 0 | 0 | 461 | 0 | 0 |
 
 </details>
@@ -539,7 +524,7 @@ Hard cases pooled (S11 and up), development split:
 
 | truth \ predicted | agent | modified | human | unknown | trivial |
 |---|---:|---:|---:|---:|---:|
-| agent | 195 | 0 | 528 | 0 | 0 |
+| agent | 723 | 0 | 0 | 0 | 0 |
 | human | 0 | 0 | 852 | 0 | 0 |
 
 </details>
@@ -559,7 +544,7 @@ Hard cases pooled (S11 and up), development split:
 | truth \ predicted | agent | modified | human | unknown | trivial |
 |---|---:|---:|---:|---:|---:|
 | agent | 676 | 0 | 0 | 0 | 0 |
-| human | 100 | 72 | 1224 | 0 | 0 |
+| human | 0 | 0 | 1396 | 0 | 0 |
 
 </details>
 
@@ -568,7 +553,7 @@ Hard cases pooled (S11 and up), development split:
 | truth \ predicted | agent | modified | human | unknown | trivial |
 |---|---:|---:|---:|---:|---:|
 | agent | 1325 | 0 | 0 | 0 | 0 |
-| human | 0 | 72 | 985 | 0 | 0 |
+| human | 0 | 0 | 1057 | 0 | 0 |
 
 </details>
 
@@ -613,7 +598,7 @@ Hard cases pooled (S11 and up), development split:
 
 | truth \ predicted | agent | modified | human | unknown | trivial |
 |---|---:|---:|---:|---:|---:|
-| agent | 863 | 173 | 67 | 0 | 0 |
+| agent | 1091 | 8 | 4 | 0 | 0 |
 | modified | 0 | 351 | 0 | 0 | 0 |
 | human | 0 | 1 | 79 | 0 | 0 |
 
@@ -681,31 +666,31 @@ Hard cases pooled (S11 and up), development split:
 | S9 Look-alike lines | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
 | S10 Shell-created file | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | n/a → n/a |
 | S11 Block moved into an existing file | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
-| S12 Small move, 1 or 2 lines | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 93.6% (92.6%–94.8%) → 93.6% (92.6%–94.8%) | 95.9% (95.3%–96.6%) → 95.9% (95.3%–96.6%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
-| S13 Move of exactly two non-trivial lines | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 91.2% (89.4%–93.1%) → 91.2% (89.4%–93.1%) | 94.7% (93.6%–95.7%) → 94.7% (93.6%–95.7%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
-| S14 Moved, re-indented and one identifier renamed | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 94.7% (93.5%–95.7%) → 94.7% (93.5%–95.7%) | 94.9% (93.7%–95.8%) → 94.9% (93.7%–95.8%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
-| S15 File renamed with git mv, then lightly edited | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 72.0% (69.1%–74.2%) → 72.0% (69.1%–74.2%) | 74.6% (72.1%–76.6%) → 74.6% (72.1%–76.6%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
+| S12 Small move, 1 or 2 lines | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 93.6% (92.6%–94.8%) → 97.7% (97.0%–98.3%) | 95.9% (95.3%–96.6%) → 98.5% (98.1%–98.9%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
+| S13 Move of exactly two non-trivial lines | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 91.2% (89.4%–93.1%) → 99.6% (99.0%–100.0%) | 94.7% (93.6%–95.7%) → 99.8% (99.4%–100.0%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
+| S14 Moved, re-indented and one identifier renamed | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 94.7% (93.5%–95.7%) → 96.4% (95.6%–97.0%) | 94.9% (93.7%–95.8%) → 96.5% (95.7%–97.1%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
+| S15 File renamed with git mv, then lightly edited | 100.0% (100.0%–100.0%) → 99.8% (99.6%–100.0%) | 72.0% (69.1%–74.2%) → 94.8% (93.4%–96.1%) | 74.6% (72.1%–76.6%) → 95.2% (93.8%–96.4%) | 0.0% (0.0%–0.0%) → 1.7% (0.0%–4.0%) |
 | S16 Agent splits human code into a new file | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
-| S17 Formatter wraps long lines | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 44.0% (35.5%–54.4%) → 44.0% (35.5%–54.4%) | 70.7% (68.8%–72.9%) → 70.7% (68.8%–72.9%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
-| S18 Formatter joins lines | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 64.9% (63.6%–66.3%) → 64.9% (63.6%–66.3%) | 84.9% (84.5%–85.2%) → 84.9% (84.5%–85.2%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
+| S17 Formatter wraps long lines | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 44.0% (35.5%–54.4%) → 100.0% (100.0%–100.0%) | 70.7% (68.8%–72.9%) → 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
+| S18 Formatter joins lines | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 64.9% (63.6%–66.3%) → 100.0% (100.0%–100.0%) | 84.9% (84.5%–85.2%) → 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
 | S19 Imports sorted | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
-| S20 One-line objects expanded | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 27.0% (25.2%–28.8%) → 27.0% (25.2%–28.8%) | 66.5% (65.3%–67.7%) → 66.5% (65.3%–67.7%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
+| S20 One-line objects expanded | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 27.0% (25.2%–28.8%) → 100.0% (100.0%–100.0%) | 66.5% (65.3%–67.7%) → 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
 | S21 Rebase with much later committer dates | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 98.4% (97.8%–99.0%) → 98.4% (97.8%–99.0%) | 98.7% (98.3%–99.2%) → 98.7% (98.3%–99.2%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
-| S22 Rebase puts a pre-session human commit on top | 79.7% (78.8%–80.7%) → 79.7% (78.8%–80.7%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 91.7% (91.2%–92.2%) → 91.7% (91.2%–92.2%) | 12.3% (11.5%–13.2%) → 12.3% (11.5%–13.2%) |
-| S23 Interactive rebase reorders commits | 94.8% (94.1%–95.6%) → 94.8% (94.1%–95.6%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 97.0% (96.5%–97.4%) → 97.0% (96.5%–97.4%) | 6.8% (5.9%–7.7%) → 6.8% (5.9%–7.7%) |
+| S22 Rebase puts a pre-session human commit on top | 79.7% (78.8%–80.7%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 91.7% (91.2%–92.2%) → 100.0% (100.0%–100.0%) | 12.3% (11.5%–13.2%) → 0.0% (0.0%–0.0%) |
+| S23 Interactive rebase reorders commits | 94.8% (94.1%–95.6%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 97.0% (96.5%–97.4%) → 100.0% (100.0%–100.0%) | 6.8% (5.9%–7.7%) → 0.0% (0.0%–0.0%) |
 | S24 Commit amended by a person | 99.8% (99.4%–100.0%) → 99.8% (99.4%–100.0%) | 94.4% (93.2%–95.6%) → 94.4% (93.2%–95.6%) | 95.1% (94.1%–96.2%) → 95.1% (94.1%–96.2%) | 1.2% (0.0%–2.9%) → 1.2% (0.0%–2.9%) |
 | S25 Squash merge of a mixed branch | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 95.5% (94.1%–96.8%) → 95.5% (94.1%–96.8%) | 97.1% (96.2%–98.0%) → 97.1% (96.2%–98.0%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
 | S26 Squash merge that includes pre-session human work | 76.6% (75.9%–77.4%) → 76.6% (75.9%–77.4%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 89.6% (89.3%–90.0%) → 89.6% (89.3%–90.0%) | 15.7% (15.0%–16.4%) → 15.7% (15.0%–16.4%) |
 | S27 Squash dated before some agent edits | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 36.3% (34.0%–38.6%) → 36.3% (34.0%–38.6%) | 36.3% (34.0%–38.5%) → 36.3% (34.0%–38.5%) | n/a → n/a |
-| S28 Realistic human edits of agent lines | 99.9% (99.8%–100.0%) → 99.9% (99.8%–100.0%) | 95.4% (94.5%–96.2%) → 95.4% (94.5%–96.2%) | 84.3% (83.5%–85.0%) → 84.3% (83.5%–85.0%) | 1.3% (0.0%–3.8%) → 1.3% (0.0%–3.8%) |
+| S28 Realistic human edits of agent lines | 99.9% (99.8%–100.0%) → 99.9% (99.8%–100.0%) | 95.4% (94.5%–96.2%) → 99.7% (99.5%–99.9%) | 84.3% (83.5%–85.0%) → 99.2% (98.4%–99.7%) | 1.3% (0.0%–3.8%) → 1.3% (0.0%–3.8%) |
 | S29 Human edits of rising intensity | 99.3% (98.8%–99.8%) → 99.3% (98.8%–99.8%) | 75.4% (73.2%–77.4%) → 75.4% (73.2%–77.4%) | 81.1% (79.1%–83.0%) → 81.1% (79.1%–83.0%) | 1.6% (0.56%–2.8%) → 1.6% (0.56%–2.8%) |
 | S30 Person rewrites most of an agent file | 97.1% (95.6%–98.6%) → 97.1% (95.6%–98.6%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 99.0% (98.5%–99.5%) → 99.0% (98.5%–99.5%) | 1.5% (0.69%–2.3%) → 1.5% (0.69%–2.3%) |
 | S31 Agent lightly changes a person's lines | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
 | S32 Agent reverts to the person's text | 62.5% (52.6%–76.9%) → 62.5% (52.6%–76.9%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 96.5% (94.7%–98.3%) → 96.5% (94.7%–98.3%) | 3.7% (1.8%–5.7%) → 3.7% (1.8%–5.7%) |
 | S33 Agent overwritten by a later agent session | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | n/a → n/a |
 | **Overall S1–S10** | 100.0% (99.9%–100.0%) → 100.0% (99.9%–100.0%) | 99.0% (98.8%–99.2%) → 99.0% (98.8%–99.2%) | 99.3% (99.2%–99.5%) → 99.3% (99.2%–99.5%) | 0.05% (0.0%–0.14%) → 0.05% (0.0%–0.14%) |
-| **Overall hard cases** | 97.1% (96.9%–97.3%) → 97.1% (96.9%–97.3%) | 84.2% (83.6%–84.8%) → 84.2% (83.6%–84.8%) | 88.6% (88.3%–88.9%) → 88.6% (88.3%–88.9%) | 3.6% (3.3%–3.8%) → 3.6% (3.3%–3.8%) |
-| **Overall, all** | 98.3% (98.2%–98.4%) → 98.3% (98.2%–98.4%) | 89.8% (89.3%–90.2%) → 89.8% (89.3%–90.2%) | 92.3% (92.1%–92.5%) → 92.3% (92.1%–92.5%) | 2.5% (2.4%–2.7%) → 2.5% (2.4%–2.7%) |
+| **Overall hard cases** | 97.1% (96.9%–97.3%) → 98.6% (98.5%–98.7%) | 84.2% (83.6%–84.8%) → 91.6% (91.3%–91.9%) | 88.6% (88.3%–88.9%) → 94.3% (94.1%–94.5%) | 3.6% (3.3%–3.8%) → 1.8% (1.6%–2.0%) |
+| **Overall, all** | 98.3% (98.2%–98.4%) → 99.1% (99.0%–99.2%) | 89.8% (89.3%–90.2%) → 94.4% (94.2%–94.6%) | 92.3% (92.1%–92.5%) → 96.0% (95.9%–96.2%) | 2.5% (2.4%–2.7%) → 1.3% (1.2%–1.5%) |
 
 ### Held-out split
 
@@ -722,31 +707,31 @@ Hard cases pooled (S11 and up), development split:
 | S9 Look-alike lines | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
 | S10 Shell-created file | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | n/a → n/a |
 | S11 Block moved into an existing file | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
-| S12 Small move, 1 or 2 lines | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 93.6% (92.6%–94.7%) → 93.6% (92.6%–94.7%) | 96.0% (95.4%–96.6%) → 96.0% (95.4%–96.6%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
-| S13 Move of exactly two non-trivial lines | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 92.3% (90.6%–94.3%) → 92.3% (90.6%–94.3%) | 95.4% (94.3%–96.5%) → 95.4% (94.3%–96.5%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
-| S14 Moved, re-indented and one identifier renamed | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 94.2% (92.7%–95.5%) → 94.2% (92.7%–95.5%) | 94.3% (92.9%–95.6%) → 94.3% (92.9%–95.6%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
-| S15 File renamed with git mv, then lightly edited | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 70.4% (68.6%–72.2%) → 70.4% (68.6%–72.2%) | 73.1% (71.5%–74.8%) → 73.1% (71.5%–74.8%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
+| S12 Small move, 1 or 2 lines | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 93.6% (92.6%–94.7%) → 97.5% (96.9%–98.2%) | 96.0% (95.4%–96.6%) → 98.4% (98.0%–98.8%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
+| S13 Move of exactly two non-trivial lines | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 92.3% (90.6%–94.3%) → 99.6% (99.1%–100.0%) | 95.4% (94.3%–96.5%) → 99.8% (99.4%–100.0%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
+| S14 Moved, re-indented and one identifier renamed | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 94.2% (92.7%–95.5%) → 96.4% (95.8%–97.0%) | 94.3% (92.9%–95.6%) → 96.5% (95.9%–97.1%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
+| S15 File renamed with git mv, then lightly edited | 100.0% (100.0%–100.0%) → 99.8% (99.4%–100.0%) | 70.4% (68.6%–72.2%) → 95.8% (94.8%–96.8%) | 73.1% (71.5%–74.8%) → 95.9% (94.7%–97.0%) | 0.0% (0.0%–0.0%) → 2.5% (0.0%–6.3%) |
 | S16 Agent splits human code into a new file | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
-| S17 Formatter wraps long lines | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 38.6% (31.3%–47.6%) → 38.6% (31.3%–47.6%) | 69.2% (67.5%–71.2%) → 69.2% (67.5%–71.2%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
-| S18 Formatter joins lines | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 64.7% (62.6%–67.2%) → 64.7% (62.6%–67.2%) | 84.6% (84.3%–85.0%) → 84.6% (84.3%–85.0%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
+| S17 Formatter wraps long lines | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 38.6% (31.3%–47.6%) → 100.0% (100.0%–100.0%) | 69.2% (67.5%–71.2%) → 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
+| S18 Formatter joins lines | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 64.7% (62.6%–67.2%) → 100.0% (100.0%–100.0%) | 84.6% (84.3%–85.0%) → 99.9% (99.6%–100.0%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
 | S19 Imports sorted | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
-| S20 One-line objects expanded | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 27.1% (25.5%–28.7%) → 27.1% (25.5%–28.7%) | 66.9% (65.8%–67.9%) → 66.9% (65.8%–67.9%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
+| S20 One-line objects expanded | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 27.1% (25.5%–28.7%) → 100.0% (100.0%–100.0%) | 66.9% (65.8%–67.9%) → 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
 | S21 Rebase with much later committer dates | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 98.7% (98.0%–99.3%) → 98.7% (98.0%–99.3%) | 98.9% (98.4%–99.5%) → 98.9% (98.4%–99.5%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
-| S22 Rebase puts a pre-session human commit on top | 79.7% (78.7%–80.7%) → 79.7% (78.7%–80.7%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 91.8% (91.3%–92.3%) → 91.8% (91.3%–92.3%) | 12.1% (11.2%–12.9%) → 12.1% (11.2%–12.9%) |
-| S23 Interactive rebase reorders commits | 94.1% (93.7%–94.5%) → 94.1% (93.7%–94.5%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 96.5% (96.2%–96.8%) → 96.5% (96.2%–96.8%) | 7.8% (7.0%–8.6%) → 7.8% (7.0%–8.6%) |
+| S22 Rebase puts a pre-session human commit on top | 79.7% (78.7%–80.7%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 91.8% (91.3%–92.3%) → 100.0% (100.0%–100.0%) | 12.1% (11.2%–12.9%) → 0.0% (0.0%–0.0%) |
+| S23 Interactive rebase reorders commits | 94.1% (93.7%–94.5%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 96.5% (96.2%–96.8%) → 100.0% (100.0%–100.0%) | 7.8% (7.0%–8.6%) → 0.0% (0.0%–0.0%) |
 | S24 Commit amended by a person | 99.9% (99.7%–100.0%) → 99.9% (99.7%–100.0%) | 90.7% (89.5%–91.9%) → 90.7% (89.5%–91.9%) | 92.1% (91.1%–93.0%) → 92.1% (91.1%–93.0%) | 0.56% (0.0%–1.7%) → 0.56% (0.0%–1.7%) |
 | S25 Squash merge of a mixed branch | 99.9% (99.6%–100.0%) → 99.9% (99.6%–100.0%) | 94.7% (93.8%–95.8%) → 94.7% (93.8%–95.8%) | 96.8% (96.0%–97.5%) → 96.8% (96.0%–97.5%) | 0.20% (0.0%–0.62%) → 0.20% (0.0%–0.62%) |
 | S26 Squash merge that includes pre-session human work | 76.2% (75.1%–77.4%) → 76.2% (75.1%–77.4%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 89.4% (88.7%–90.2%) → 89.4% (88.7%–90.2%) | 16.0% (14.6%–17.3%) → 16.0% (14.6%–17.3%) |
 | S27 Squash dated before some agent edits | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 36.7% (34.7%–38.6%) → 36.7% (34.7%–38.6%) | 36.6% (34.6%–38.5%) → 36.6% (34.6%–38.5%) | n/a → n/a |
-| S28 Realistic human edits of agent lines | 99.9% (99.8%–100.0%) → 99.9% (99.8%–100.0%) | 95.9% (95.1%–96.7%) → 95.9% (95.1%–96.7%) | 85.0% (84.3%–85.7%) → 85.0% (84.3%–85.7%) | 1.3% (0.0%–3.8%) → 1.3% (0.0%–3.8%) |
+| S28 Realistic human edits of agent lines | 99.9% (99.8%–100.0%) → 99.9% (99.8%–100.0%) | 95.9% (95.1%–96.7%) → 100.0% (100.0%–100.0%) | 85.0% (84.3%–85.7%) → 99.9% (99.8%–100.0%) | 1.3% (0.0%–3.8%) → 1.3% (0.0%–3.8%) |
 | S29 Human edits of rising intensity | 99.5% (99.0%–99.9%) → 99.5% (99.0%–99.9%) | 76.1% (74.3%–78.0%) → 76.1% (74.3%–78.0%) | 81.7% (80.3%–83.1%) → 81.7% (80.3%–83.1%) | 1.2% (0.30%–2.2%) → 1.2% (0.30%–2.2%) |
 | S30 Person rewrites most of an agent file | 97.1% (95.5%–98.6%) → 97.1% (95.5%–98.6%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 99.0% (98.4%–99.5%) → 99.0% (98.4%–99.5%) | 1.5% (0.70%–2.4%) → 1.5% (0.70%–2.4%) |
 | S31 Agent lightly changes a person's lines | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 0.0% (0.0%–0.0%) → 0.0% (0.0%–0.0%) |
 | S32 Agent reverts to the person's text | 62.5% (52.6%–76.9%) → 62.5% (52.6%–76.9%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 96.5% (94.5%–98.4%) → 96.5% (94.5%–98.4%) | 3.8% (1.7%–5.9%) → 3.8% (1.7%–5.9%) |
 | S33 Agent overwritten by a later agent session | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | n/a → n/a |
 | **Overall S1–S10** | 100.0% (100.0%–100.0%) → 100.0% (100.0%–100.0%) | 99.0% (98.9%–99.2%) → 99.0% (98.9%–99.2%) | 99.3% (99.2%–99.5%) → 99.3% (99.2%–99.5%) | 0.02% (0.0%–0.05%) → 0.02% (0.0%–0.05%) |
-| **Overall hard cases** | 97.0% (96.9%–97.2%) → 97.0% (96.9%–97.2%) | 83.7% (83.1%–84.2%) → 83.7% (83.1%–84.2%) | 88.3% (88.0%–88.6%) → 88.3% (88.0%–88.6%) | 3.6% (3.4%–3.9%) → 3.6% (3.4%–3.9%) |
-| **Overall, all** | 98.2% (98.1%–98.3%) → 98.2% (98.1%–98.3%) | 89.4% (89.0%–89.8%) → 89.4% (89.0%–89.8%) | 92.1% (91.9%–92.3%) → 92.1% (91.9%–92.3%) | 2.6% (2.4%–2.7%) → 2.6% (2.4%–2.7%) |
+| **Overall hard cases** | 97.0% (96.9%–97.2%) → 98.6% (98.4%–98.8%) | 83.7% (83.1%–84.2%) → 91.5% (91.2%–91.8%) | 88.3% (88.0%–88.6%) → 94.2% (94.0%–94.4%) | 3.6% (3.4%–3.9%) → 1.8% (1.6%–2.1%) |
+| **Overall, all** | 98.2% (98.1%–98.3%) → 99.1% (99.1%–99.2%) | 89.4% (89.0%–89.8%) → 94.3% (94.1%–94.5%) | 92.1% (91.9%–92.3%) → 96.0% (95.8%–96.1%) | 2.6% (2.4%–2.7%) → 1.3% (1.1%–1.5%) |
 
 Before = `bench/results.before.json`, saved with `node bench/run.js --save-before --src DIR` on a copy of the code before the change. After = the current results above. Scenarios missing from the before file show `n/a`.
 
@@ -798,6 +783,50 @@ recall or human-as-AI. They do count as wrong in kind accuracy, because the
 truth for person-written lines is `human`. Share of evaluated lines predicted
 `unknown` (overall): development 0.0%, held-out 0.0%.
 
+## Sensitivity: without the coverage anchor
+
+The same development run with no anchor session. Human files predate all transcripts, so
+their lines fall into `unknown`. The numbers are from the same code as the development results above.
+
+| Scenario | Kind accuracy | Human as AI | Lines predicted `unknown` |
+|---|---:|---:|---:|
+| S1 New file | 100.0% | n/a | 0.0% |
+| S2 Edit inside human code | 18.7% | 0.0% | 81.3% |
+| S3 Whole-file rewrite | 30.0% | 0.0% | 70.0% |
+| S4 Old transcript format | 30.0% | 0.0% | 70.0% |
+| S5 Human edits after the agent | 92.0% | 2.0% | 0.0% |
+| S6 Formatter run | 100.0% | n/a | 0.0% |
+| S7 Squashed history | 84.3% | 0.0% | 15.7% |
+| S8 Moved code | 100.0% | 0.0% | 0.0% |
+| S9 Look-alike lines | 51.3% | 0.0% | 48.7% |
+| S10 Shell-created file | 100.0% | n/a | 0.0% |
+| S11 Block moved into an existing file | 68.1% | 0.0% | 31.9% |
+| S12 Small move, 1 or 2 lines | 62.7% | 0.0% | 35.8% |
+| S13 Move of exactly two non-trivial lines | 60.8% | 0.0% | 39.0% |
+| S14 Moved, re-indented and one identifier renamed | 96.5% | 0.0% | 0.0% |
+| S15 File renamed with git mv, then lightly edited | 95.2% | 1.7% | 0.0% |
+| S16 Agent splits human code into a new file | 11.6% | 0.0% | 88.4% |
+| S17 Formatter wraps long lines | 74.0% | 0.0% | 26.0% |
+| S18 Formatter joins lines | 57.0% | 0.0% | 43.0% |
+| S19 Imports sorted | 37.5% | 0.0% | 62.5% |
+| S20 One-line objects expanded | 79.8% | 0.0% | 20.2% |
+| S21 Rebase with much later committer dates | 98.7% | 0.0% | 0.0% |
+| S22 Rebase puts a pre-session human commit on top | 57.8% | 0.0% | 42.2% |
+| S23 Interactive rebase reorders commits | 62.3% | 0.0% | 37.7% |
+| S24 Commit amended by a person | 95.1% | 1.2% | 0.0% |
+| S25 Squash merge of a mixed branch | 97.1% | 0.0% | 0.0% |
+| S26 Squash merge that includes pre-session human work | 89.6% | 15.8% | 0.0% |
+| S27 Squash dated before some agent edits | 36.3% | n/a | 0.0% |
+| S28 Realistic human edits of agent lines | 99.4% | 1.3% | 0.0% |
+| S29 Human edits of rising intensity | 81.1% | 1.6% | 0.0% |
+| S30 Person rewrites most of an agent file | 99.0% | 1.5% | 0.0% |
+| S31 Agent lightly changes a person's lines | 21.3% | 0.0% | 78.7% |
+| S32 Agent reverts to the person's text | 5.8% | 4.1% | 90.3% |
+| S33 Agent overwritten by a later agent session | 100.0% | n/a | 0.0% |
+| **Overall S1–S10** | 68.0% | 0.05% | 31.3% |
+| **Overall hard cases** | 68.4% | 1.9% | 25.9% |
+| **Overall, all** | 68.3% | 1.3% | 27.8% |
+
 ## Caveats
 
 - **Synthetic data.** Code lines are generated from templates and word lists, not
@@ -834,4 +863,4 @@ node bench/run.js --only S17,S22 --seeds 5     # quick look while tuning; writes
 node bench/run.js --save-before --src DIR      # regenerate the before numbers from a copy of older code
 ```
 
-Each full run rewrites its results file and this document. Runtime is about 40 s per split on the machine that produced it (3 worker threads).
+Each full run rewrites its results file and this document. Runtime is about 84 s per split on the machine that produced it (3 worker threads).

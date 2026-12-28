@@ -1,7 +1,7 @@
 {
   "split": "heldout",
   "label": "Held-out",
-  "generated": "2026-12-28T14:37:14.679Z",
+  "generated": "2026-12-28T15:36:44.510Z",
   "seeds": 20,
   "seedFormula": "1000000 + 1000 * (scenario + 1) + k + 1, k = 0..19",
   "ci": {
@@ -11,7 +11,7 @@
     "prngSeed": 20260601,
     "prngSeedHard": 20260602
   },
-  "src": "external copy (--src)",
+  "src": "working tree",
   "jobs": 3,
   "scenarios": [
     {
@@ -398,15 +398,15 @@
         1,
         1
       ],
-      "recall": 0.9358,
+      "recall": 0.975,
       "recallCI": [
-        0.9259,
-        0.9465
+        0.9689,
+        0.9816
       ],
-      "kindAccuracy": 0.9595,
+      "kindAccuracy": 0.9842,
       "kindAccuracyCI": [
-        0.9538,
-        0.9661
+        0.9804,
+        0.9883
       ],
       "humanAsAI": 0,
       "humanAsAICI": [
@@ -414,7 +414,7 @@
         0
       ],
       "unknownShare": 0,
-      "sessionChecked": 1122,
+      "sessionChecked": 1169,
       "sessionWrong": 0,
       "sessionAccuracy": 1,
       "sessionAccuracyCI": [
@@ -433,15 +433,15 @@
         1,
         1
       ],
-      "recall": 0.9234,
+      "recall": 0.9963,
       "recallCI": [
-        0.9057,
-        0.9425
+        0.9908,
+        1
       ],
-      "kindAccuracy": 0.9536,
+      "kindAccuracy": 0.9977,
       "kindAccuracyCI": [
-        0.9432,
-        0.9651
+        0.9944,
+        1
       ],
       "humanAsAI": 0,
       "humanAsAICI": [
@@ -449,7 +449,7 @@
         0
       ],
       "unknownShare": 0,
-      "sessionChecked": 989,
+      "sessionChecked": 1067,
       "sessionWrong": 0,
       "sessionAccuracy": 1,
       "sessionAccuracyCI": [
@@ -468,15 +468,15 @@
         1,
         1
       ],
-      "recall": 0.9418,
+      "recall": 0.9644,
       "recallCI": [
-        0.9271,
-        0.9547
+        0.9578,
+        0.9704
       ],
-      "kindAccuracy": 0.9433,
+      "kindAccuracy": 0.9653,
       "kindAccuracyCI": [
-        0.929,
-        0.9558
+        0.9589,
+        0.9712
       ],
       "humanAsAI": 0,
       "humanAsAICI": [
@@ -484,7 +484,7 @@
         0
       ],
       "unknownShare": 0,
-      "sessionChecked": 1375,
+      "sessionChecked": 1408,
       "sessionWrong": 0,
       "sessionAccuracy": 1,
       "sessionAccuracyCI": [
@@ -498,28 +498,28 @@
       "group": "Moved code",
       "description": "An agent writes a 40 to 100 line file and commits it. A person runs `git mv` to another directory, lightly edits 15% of the lines (`modified`, tag `renamed-edited`), fully rewrites 5% (`human`) and adds three lines of their own, in one commit. Untouched lines stay `agent` (tag `renamed-file`).",
       "lines": 1355,
-      "precision": 1,
+      "precision": 0.9975,
       "precisionCI": [
-        1,
+        0.9936,
         1
       ],
-      "recall": 0.704,
+      "recall": 0.9578,
       "recallCI": [
-        0.686,
-        0.7223
+        0.9475,
+        0.9677
       ],
-      "kindAccuracy": 0.7306,
+      "kindAccuracy": 0.9594,
       "kindAccuracyCI": [
-        0.7146,
-        0.7476
+        0.9474,
+        0.9702
       ],
-      "humanAsAI": 0,
+      "humanAsAI": 0.0246,
       "humanAsAICI": [
         0,
-        0
+        0.063
       ],
       "unknownShare": 0,
-      "sessionChecked": 868,
+      "sessionChecked": 1181,
       "sessionWrong": 0,
       "sessionAccuracy": 1,
       "sessionAccuracyCI": [
@@ -573,15 +573,15 @@
         1,
         1
       ],
-      "recall": 0.3863,
+      "recall": 1,
       "recallCI": [
-        0.3128,
-        0.4762
+        1,
+        1
       ],
-      "kindAccuracy": 0.692,
+      "kindAccuracy": 1,
       "kindAccuracyCI": [
-        0.6752,
-        0.7117
+        1,
+        1
       ],
       "humanAsAI": 0,
       "humanAsAICI": [
@@ -589,7 +589,7 @@
         0
       ],
       "unknownShare": 0,
-      "sessionChecked": 243,
+      "sessionChecked": 629,
       "sessionWrong": 0,
       "sessionAccuracy": 1,
       "sessionAccuracyCI": [
@@ -608,15 +608,15 @@
         1,
         1
       ],
-      "recall": 0.6471,
+      "recall": 1,
       "recallCI": [
-        0.6262,
-        0.6716
+        1,
+        1
       ],
-      "kindAccuracy": 0.8462,
+      "kindAccuracy": 0.9987,
       "kindAccuracyCI": [
-        0.8427,
-        0.8496
+        0.9961,
+        1
       ],
       "humanAsAI": 0,
       "humanAsAICI": [
@@ -624,7 +624,7 @@
         0
       ],
       "unknownShare": 0,
-      "sessionChecked": 209,
+      "sessionChecked": 323,
       "sessionWrong": 0,
       "sessionAccuracy": 1,
       "sessionAccuracyCI": [
@@ -678,15 +678,15 @@
         1,
         1
       ],
-      "recall": 0.2711,
+      "recall": 1,
       "recallCI": [
-        0.2553,
-        0.2867
+        1,
+        1
       ],
-      "kindAccuracy": 0.6686,
+      "kindAccuracy": 1,
       "kindAccuracyCI": [
-        0.6575,
-        0.6793
+        1,
+        1
       ],
       "humanAsAI": 0,
       "humanAsAICI": [
@@ -694,7 +694,7 @@
         0
       ],
       "unknownShare": 0,
-      "sessionChecked": 193,
+      "sessionChecked": 712,
       "sessionWrong": 0,
       "sessionAccuracy": 1,
       "sessionAccuracyCI": [
@@ -743,25 +743,25 @@
       "group": "Rebases",
       "description": "A person commits work on a side branch before the session: ten lines inserted near the top of a shared file, and a new file with a 5-line block. The agent session then runs on main: it inserts lines near the bottom of the shared file that are one-token variants of five of the person's lines, and creates a file containing the same 5-line block. A real `git rebase main` then replays the person's commit with a committer date two days later than the session. Attribution uses max(author, committer), so the person's lines now look newer than the agent's. Truth: the person's lines stay `human` (tags `lookalike-fuzzy`, `lookalike-block`, `rebased-human`), the agent's are `agent`.",
       "lines": 2121,
-      "precision": 0.7965,
+      "precision": 1,
       "precisionCI": [
-        0.7869,
-        0.8069
+        1,
+        1
       ],
       "recall": 1,
       "recallCI": [
         1,
         1
       ],
-      "kindAccuracy": 0.918,
+      "kindAccuracy": 1,
       "kindAccuracyCI": [
-        0.9129,
-        0.9235
+        1,
+        1
       ],
-      "humanAsAI": 0.1208,
+      "humanAsAI": 0,
       "humanAsAICI": [
-        0.1122,
-        0.1288
+        0,
+        0
       ],
       "unknownShare": 0,
       "sessionChecked": 681,
@@ -778,25 +778,25 @@
       "group": "Rebases",
       "description": "History is three commits: an agent creates a file; a person inserts eight lines near the top of a shared file; a later agent session inserts lines near the bottom of that file (five of them one-token variants of the person's lines) and creates another file. A real `git rebase -i` reverses the three commits, which gives every commit a new committer date two days later. The final files are the same, and the person's lines were authored before the agent's. Truth is unchanged: person lines `human` (tags `reorder-lookalike`, `reorder-human`), agent lines `agent`.",
       "lines": 2316,
-      "precision": 0.9406,
+      "precision": 1,
       "precisionCI": [
-        0.9367,
-        0.9455
+        1,
+        1
       ],
       "recall": 1,
       "recallCI": [
         1,
         1
       ],
-      "kindAccuracy": 0.965,
+      "kindAccuracy": 1,
       "kindAccuracyCI": [
-        0.9623,
-        0.9683
+        1,
+        1
       ],
-      "humanAsAI": 0.0784,
+      "humanAsAI": 0,
       "humanAsAICI": [
-        0.0701,
-        0.0859
+        0,
+        0
       ],
       "unknownShare": 0,
       "sessionChecked": 1283,
@@ -952,18 +952,18 @@
       "lines": 1605,
       "precision": 0.9993,
       "precisionCI": [
-        0.9979,
+        0.998,
         1
       ],
-      "recall": 0.9587,
+      "recall": 1,
       "recallCI": [
-        0.9506,
-        0.9667
+        1,
+        1
       ],
-      "kindAccuracy": 0.8498,
+      "kindAccuracy": 0.9994,
       "kindAccuracyCI": [
-        0.8432,
-        0.8565
+        0.9981,
+        1
       ],
       "humanAsAI": 0.0125,
       "humanAsAICI": [
@@ -971,7 +971,7 @@
         0.0375
       ],
       "unknownShare": 0,
-      "sessionChecked": 1462,
+      "sessionChecked": 1525,
       "sessionWrong": 0,
       "sessionAccuracy": 1,
       "sessionAccuracyCI": [
@@ -1154,28 +1154,28 @@
   ],
   "overall": {
     "lines": 51956,
-    "precision": 0.9823,
+    "precision": 0.9914,
     "precisionCI": [
-      0.9813,
-      0.9834
+      0.9905,
+      0.9924
     ],
-    "recall": 0.8942,
+    "recall": 0.9428,
     "recallCI": [
-      0.8904,
-      0.8982
+      0.9409,
+      0.945
     ],
-    "kindAccuracy": 0.9206,
+    "kindAccuracy": 0.9598,
     "kindAccuracyCI": [
-      0.9186,
-      0.9228
+      0.9584,
+      0.9612
     ],
-    "humanAsAI": 0.0257,
+    "humanAsAI": 0.0131,
     "humanAsAICI": [
-      0.0241,
-      0.0272
+      0.0115,
+      0.0145
     ],
     "unknownShare": 0,
-    "sessionChecked": 26916,
+    "sessionChecked": 28469,
     "sessionWrong": 2,
     "sessionAccuracy": 0.9999,
     "sessionAccuracyCI": [
@@ -1216,28 +1216,28 @@
   },
   "overallHard": {
     "lines": 34102,
-    "precision": 0.9702,
+    "precision": 0.9859,
     "precisionCI": [
-      0.9685,
-      0.9721
+      0.9844,
+      0.9876
     ],
-    "recall": 0.8367,
+    "recall": 0.9145,
     "recallCI": [
-      0.8313,
-      0.8424
+      0.9116,
+      0.9176
     ],
-    "kindAccuracy": 0.8825,
+    "kindAccuracy": 0.9422,
     "kindAccuracyCI": [
-      0.8797,
-      0.8856
+      0.9402,
+      0.9443
     ],
-    "humanAsAI": 0.0363,
+    "humanAsAI": 0.0185,
     "humanAsAICI": [
-      0.0339,
-      0.0385
+      0.0162,
+      0.0205
     ],
     "unknownShare": 0,
-    "sessionChecked": 16711,
+    "sessionChecked": 18264,
     "sessionWrong": 2,
     "sessionAccuracy": 0.9999,
     "sessionAccuracyCI": [
@@ -1245,5 +1245,5 @@
       1
     ]
   },
-  "runtimeSeconds": 39.4
+  "runtimeSeconds": 42.1
 }

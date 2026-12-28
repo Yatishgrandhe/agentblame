@@ -33,7 +33,7 @@ Options:
   --claude-dir DIR   transcripts location (default ~/.claude/projects)
   --deep             scan every Claude project dir, not only those that can touch this repo (slow)
   --no-cache         don't read or write the parsed-transcript cache (~/.cache/agentblame)
-  --codex-dir DIR    Codex sessions location (default ~/.codex/sessions)
+  --codex-dir DIR    Codex sessions location (default $CODEX_HOME/sessions or ~/.codex/sessions)
   --opencode-db FILE OpenCode log location (default ~/.local/share/opencode/opencode.db)
   --top N            rows in stats tables (default 5)
   -o, --out FILE     output path for map

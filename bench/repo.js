@@ -263,7 +263,8 @@ export class BenchRepo {
 
   /** Coverage anchor: an unrelated agent session 5 days before the scenario; excluded from scoring. */
   anchor(rng) {
-    if (this.noAnchor) return;
+    // Still make a first commit, so a scenario that starts on a branch has a main to go back to.
+    if (this.noAnchor) { this.commit('start', ANCHOR); return; }
     const sid = this.sessionId('anchor');
     this.prompt(sid, 'Add a quick environment check script', ANCHOR);
     this.edit(sid, 'scripts/env-check.js', genBlock(rng, this.used, 8, 'agent', false), { ts: ANCHOR + MIN, scored: false });
