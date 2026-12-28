@@ -12,6 +12,60 @@ export default function ChangelogPage() {
     <>
       <h1>Changelog</h1>
 
+      <H2 id="unreleased">Unreleased</H2>
+      <ul>
+        <li>
+          OpenCode sessions are read from its SQLite log, experimental. Flags: <code>--no-opencode</code>{" "}
+          and <code>--opencode-db FILE</code>.
+        </li>
+        <li>
+          <code>why</code> prints a resume command for Codex (<code>codex resume</code>) and OpenCode
+          (<code>opencode --session</code>). For a subagent&apos;s edit it prints the task the subagent was
+          given.
+        </li>
+        <li>
+          Claude Code: a compaction summary is no longer reported as the prompt. Prompts typed while the
+          agent works are read. Subagent edits show the person&apos;s prompt. Copies made by resumed or
+          forked sessions are counted once.
+        </li>
+        <li>
+          Codex: reads the current record types, archived sessions and <code>.jsonl.zst</code> rollouts
+          (Node 22.15 or newer). <code>CODEX_HOME</code> sets the Codex home. Where the harness records what a
+          patch changed, that record is used.
+        </li>
+        <li>
+          Edits made in git worktrees of the repository are mapped back to it, wherever the worktree lives.
+        </li>
+        <li>
+          A line that a formatter wrapped or joined keeps its author. The match is <code>reflowed</code>,
+          with medium confidence.
+        </li>
+        <li>
+          Files renamed with <code>git mv</code> keep their history. Each line&apos;s origin path from git
+          blame is used when matching.
+        </li>
+        <li>
+          A moved or fuzzy match must be no later than the line&apos;s author date, so a rebase no longer
+          credits older human lines to later agent edits.
+        </li>
+        <li>
+          Bash heredoc writes follow <code>cd</code>, literal variable assignments, <code>$HOME</code>,{" "}
+          <code>$PWD</code> and subshells.
+        </li>
+        <li>
+          The parse cache moves to version <code>v3</code>. Claude Code transcripts over 256 MiB are read
+          line by line.
+        </li>
+        <li>
+          Faster on large repositories. On a synthetic history of 10,001 commits and 1,500 files,{" "}
+          <code>stats</code> went from 94 to 18 seconds and <code>map</code> from 129 to 18 seconds. Both use
+          more memory (about 680 MB instead of 430 MB in that test). <code>notes</code> reads git in batches.
+        </li>
+        <li>
+          The accuracy benchmark has 33 scenarios: the original S1 to S10 and 23 hard cases, S11 to S33.
+        </li>
+      </ul>
+
       <H2 id="v0-1-1">v0.1.1</H2>
       <p>
         <time dateTime="2026-11-26">2026-11-26</time>

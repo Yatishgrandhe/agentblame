@@ -1,11 +1,18 @@
-import { attributeFile, summarize } from '../attribute.js';
-import { trackedFiles } from '../git.js';
+import { attributeFile, safeRead, summarize } from '../attribute.js';
+import { blameAsync, blameConcurrency, mapOrdered, trackedFiles } from '../git.js';
+import { join } from 'node:path';
 import { redact, truncate } from '../redact.js';
 import { bold, dim, magenta, pad, pct, shortModel, yellow } from '../format.js';
 
 const SKIP = /(^|\/)(node_modules|vendor|dist|build|\.next|coverage)\/|(\.lock|-lock\.json|\.min\.js|\.map|\.svg|\.png|\.jpg|\.jpeg|\.gif|\.ico|\.pdf|\.woff2?)$/i;
 
-export function repoStats(ctx, paths = []) {
+/**
+ * `onFile(rel, res)` sees each file's attribution as it is computed, in file order, before the
+ * next file's result is kept; the map command uses it so it does not attribute the files twice.
+ * Blame runs ahead in git subprocesses (see mapOrdered); a file attributeFile would skip (missing,
+ * binary, over 2 MB) is never blamed.
+ */
+export async function repoStats(ctx, paths = [], { onFile } = {}) {
   let files = trackedFiles(ctx.root).filter((f) => !SKIP.test(f));
   if (paths.length) files = files.filter((f) => paths.some((p) => p === '' || p === '.' || f === p || f.startsWith(p.replace(/\/$/, '') + '/')));
   // Include untracked files agents created but nobody committed yet.
@@ -16,10 +23,16 @@ export function repoStats(ctx, paths = []) {
   const perFile = [];
   const perPrompt = new Map();
   const perModel = new Map();
-  for (const rel of files) {
-    const res = attributeFile(ctx, rel);
+  const loaded = mapOrdered(files, async (rel) => {
+    const text = safeRead(join(ctx.root, rel));
+    return { rel, text, bl: text == null ? null : await blameAsync(ctx.root, rel) };
+  }, { concurrency: blameConcurrency(), window: 16 });
+  for await (const { rel, text, bl } of loaded) {
+    if (text == null) continue;
+    const res = attributeFile(ctx, rel, { content: text, blameLines: bl });
     if (!res) continue;
     const s = summarize(res);
+    onFile?.(rel, res);
     for (const k of Object.keys(total)) total[k] += s[k];
     perFile.push({ file: rel, ...s });
     for (const r of res) {
@@ -41,8 +54,8 @@ export function repoStats(ctx, paths = []) {
   };
 }
 
-export function cmdStats(ctx, paths, opts) {
-  const st = repoStats(ctx, paths);
+export async function cmdStats(ctx, paths, opts) {
+  const st = await repoStats(ctx, paths);
   const top = opts.top || 5;
   if (opts.json) {
     const prompts = st.prompts.slice(0, opts.top || 20).map((p) => ({ ...p, prompt: opts.noPrompts ? undefined : truncate(redact(p.prompt), 300) }));

@@ -131,7 +131,7 @@ test('the same lines attributed through a git note written by noteForCommit', ()
   assert.ok(note, 'noteForCommit should produce a note for the agent commit');
   git(dir, ['notes', '--ref=agentblame', 'add', '-f', '-m', JSON.stringify(note), head]);
 
-  const ctx = loadContext(dir, { claude: false, codex: false, cache: false });
+  const ctx = loadContext(dir, { claude: false, codex: false, opencode: false, cache: false });
   const r = prReport(ctx, `${base}..${head}`);
   assert.deepEqual(r.lines, { added: 12, agent: 7, human: 3, unknown: 2, trivial: 1 });
   const p = r.prompts.find((x) => x.sessionId === 's-widget');
@@ -234,7 +234,7 @@ test('the CLI writes JSON, markdown without prompts, and exits 1 under the thres
   const note = noteForCommit(ctxFor(dir), head, {});
   git(dir, ['notes', '--ref=agentblame', 'add', '-f', '-m', JSON.stringify(note), head]);
   const run = (args) => spawnSync(process.execPath, [BIN, ...args], {
-    cwd: dir, encoding: 'utf8', env: { ...process.env, NO_COLOR: '1', GIT_CONFIG_GLOBAL: '/dev/null' },
+    cwd: dir, encoding: 'utf8', env: { ...process.env, NO_COLOR: '1', AGENTBLAME_CLAUDE_DIR: '/nonexistent', AGENTBLAME_CODEX_DIR: '/nonexistent', OPENCODE_DB: '/nonexistent', GIT_CONFIG_GLOBAL: '/dev/null' },
   });
   const range = `${base}..${head}`;
 

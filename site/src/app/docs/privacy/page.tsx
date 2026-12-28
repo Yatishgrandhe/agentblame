@@ -22,21 +22,29 @@ export default function PrivacyPage() {
           <code>~/.claude/projects</code>, where Claude Code keeps its session transcripts.
         </li>
         <li>
-          <code>~/.codex/sessions</code>, where Codex keeps its rollouts.
+          <code>~/.codex/sessions</code>, where Codex keeps its rollouts (or <code>$CODEX_HOME/sessions</code>),
+          and the <code>archived_sessions</code> directory next to it.
         </li>
         <li>
-          Your git repository, through <code>git blame</code> and git history.
+          OpenCode&apos;s database, <code>~/.local/share/opencode/opencode.db</code> (or the path set by{" "}
+          <code>OPENCODE_DB</code>, <code>XDG_DATA_HOME</code> or <code>--opencode-db</code>). It is
+          opened read-only, by <code>node:sqlite</code> or by the <code>sqlite3</code> command.
+        </li>
+        <li>
+          Your git repository, through <code>git blame</code>, git history and{" "}
+          <code>git worktree list</code>.
         </li>
       </ul>
       <p>
-        Transcripts contain prompts, file contents and command output. They stay where Claude Code and
-        Codex wrote them. agentblame reads them and writes only its own cache.
+        Transcripts contain prompts, file contents and command output. They stay where Claude Code,
+        Codex and OpenCode wrote them. agentblame reads them and writes only its own cache.
       </p>
 
       <H2 id="writes">What it writes</H2>
       <ul>
         <li>
-          A parse cache under <code>~/.cache/agentblame</code>. Use <code>--no-cache</code> to turn it off.
+          A parse cache under <code>~/.cache/agentblame/v3</code> (or <code>$XDG_CACHE_HOME/agentblame/v3</code>).
+          Use <code>--no-cache</code> to turn it off.
         </li>
         <li>
           Output you ask for: terminal text, <code>--json</code>, an HTML file from <code>map -o</code>,

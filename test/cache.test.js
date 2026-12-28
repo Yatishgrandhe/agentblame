@@ -1,8 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { cachedTranscript, readLinesSync } from '../src/cache.js';
 import { encodeProjectDir, loadClaudeEvents } from '../src/sources/claude.js';
 
 const line = (o) => JSON.stringify(o);
@@ -32,7 +33,7 @@ function setup() {
   mkdirSync(projDir, { recursive: true });
   const file = join(projDir, 'session.jsonl');
   writeFileSync(file, transcriptText('hello from transcript'));
-  return { base, xdg, claudeDir, root, file, cacheDir: join(xdg, 'agentblame', 'v2') };
+  return { base, xdg, claudeDir, root, file, cacheDir: join(xdg, 'agentblame', 'v3') };
 }
 
 function withXdg(xdg, fn) {
@@ -124,4 +125,75 @@ test('discovery skips unrelated project dirs unless deep is set', () => {
   } finally {
     rmSync(fx.base, { recursive: true, force: true });
   }
+});
+
+function withEnv(name, value, fn) {
+  const prev = process.env[name];
+  process.env[name] = value;
+  try { return fn(); } finally { if (prev === undefined) delete process.env[name]; else process.env[name] = prev; }
+}
+
+/** Run fn while collecting what is written to stderr. */
+function captureStderr(fn) {
+  const written = [];
+  const real = process.stderr.write;
+  process.stderr.write = (chunk) => { written.push(String(chunk)); return true; };
+  try { fn(); } finally { process.stderr.write = real; }
+  return written.join('');
+}
+
+test('readLinesSync yields exactly the lines of text.split("\\n"), whatever the chunk size and multi-byte characters', () => {
+  const base = mkdtempSync(join(tmpdir(), 'ab-lines-'));
+  try {
+    const text = ['alpha', '', 'héllo wörld ✓', '日本語のテキスト', 'x'.repeat(50), 'last without newline'].join('\n');
+    const file = join(base, 'l.txt');
+    writeFileSync(file, text);
+    for (const chunk of [1, 2, 3, 5, 7, 64, 1 << 20]) assert.deepEqual([...readLinesSync(file, chunk)], text.split('\n'), `chunk ${chunk}`);
+    writeFileSync(file, text + '\n');
+    assert.deepEqual([...readLinesSync(file, 4)], text.split('\n'), 'a final newline adds no empty line');
+  } finally { rmSync(base, { recursive: true, force: true }); }
+});
+
+test('a transcript over the size limit is streamed, and gives the same events as reading it whole', () => {
+  const fx = setup();
+  try {
+    withXdg(fx.xdg, () => {
+      const whole = loadClaudeEvents(fx.claudeDir, { root: fx.root, cache: false });
+      const streamed = withEnv('AGENTBLAME_MAX_READ_BYTES', '10', () => loadClaudeEvents(fx.claudeDir, { root: fx.root, cache: false }));
+      assert.equal(streamed.length, 1);
+      assert.deepEqual(streamed, whole);
+    });
+  } finally { rmSync(fx.base, { recursive: true, force: true }); }
+});
+
+test('a transcript that cannot be read is reported on stderr, once, and skipped', { skip: process.getuid?.() === 0 }, () => {
+  const fx = setup();
+  try {
+    withXdg(fx.xdg, () => {
+      chmodSync(fx.file, 0o000);
+      const err = captureStderr(() => {
+        assert.deepEqual(loadClaudeEvents(fx.claudeDir, { root: fx.root, cache: false }), []);
+        loadClaudeEvents(fx.claudeDir, { root: fx.root, cache: false });
+      });
+      assert.equal(err.split('agentblame: skipped').length - 1, 1, err);
+      assert.ok(err.includes(fx.file));
+    });
+  } finally {
+    chmodSync(fx.file, 0o644);
+    rmSync(fx.base, { recursive: true, force: true });
+  }
+});
+
+test('a too-big transcript for a loader with no line parser warns instead of vanishing silently', () => {
+  const base = mkdtempSync(join(tmpdir(), 'ab-big-'));
+  try {
+    const file = join(base, 'big.jsonl');
+    writeFileSync(file, 'x'.repeat(100));
+    // The loader's own parse throws, as readFileSync does on a string over the engine limit.
+    const err = captureStderr(() => {
+      const out = cachedTranscript(file, () => { throw new RangeError('Invalid string length'); }, { cache: false });
+      assert.deepEqual(out, []);
+    });
+    assert.match(err, /agentblame: skipped .*big\.jsonl: Invalid string length/);
+  } finally { rmSync(base, { recursive: true, force: true }); }
 });

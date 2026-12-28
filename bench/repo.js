@@ -3,9 +3,10 @@
 // with a ground-truth label per line in this.files.
 
 import { execFileSync } from 'node:child_process';
-import { appendFileSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync, utimesSync, existsSync } from 'node:fs';
+import { appendFileSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync, utimesSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { genBlock } from './gen.js';
 
 export const MIN = 60 * 1000;
@@ -81,7 +82,10 @@ export class BenchRepo {
     this.used = new Set();
     this.toolN = 0;
     this.sessN = 0;
-    this.git(['init', '-q']);
+    this.git(['init', '-q', '-b', 'main']);
+    // No background maintenance: it can still be writing into .git while cleanup() removes it.
+    this.git(['config', 'gc.auto', '0']);
+    this.git(['config', 'maintenance.auto', 'false']);
   }
 
   git(args, env = {}) {
@@ -119,6 +123,7 @@ export class BenchRepo {
 
   /** An agent edit: writes the transcript pair and the file on disk. */
   edit(sid, rel, newLines, { ts, tool, legacy = false, scored } = {}) {
+    for (const l of newLines) if (l.label === 'agent' && !l.session) l.session = sid; // ground truth for wrong-session scoring
     const prev = this.files.get(rel);
     const oldTexts = prev ? prev.lines.map((l) => l.text) : null;
     const newTexts = newLines.map((l) => l.text);
@@ -171,6 +176,7 @@ export class BenchRepo {
    * agents often write files. The tool result is a plain success with no diff.
    */
   bashHeredoc(sid, rel, newLines, { ts } = {}) {
+    for (const l of newLines) if (l.label === 'agent' && !l.session) l.session = sid;
     const id = `toolu_${++this.toolN}`;
     const body = newLines.map((l) => l.text).join('\n');
     const command = `cd ${this.root} && cat > ${rel} <<'EOF'\n${body}\nEOF`;
@@ -188,21 +194,77 @@ export class BenchRepo {
   /** A human change: file on disk only, no transcript. */
   human(rel, lines, ts, scored) { this.writeDisk(rel, lines, ts, scored); }
 
-  commit(msg, ts) {
-    const d = iso(ts);
+  /** Run git with fixed identities. `author` is set only when given, so rebases keep original author dates. */
+  gitAs(args, { author, committer } = {}) {
+    const env = { GIT_COMMITTER_NAME: 'bench', GIT_COMMITTER_EMAIL: 'bench@example.invalid' };
+    if (author != null) Object.assign(env, { GIT_AUTHOR_NAME: 'bench', GIT_AUTHOR_EMAIL: 'bench@example.invalid', GIT_AUTHOR_DATE: iso(author) });
+    if (committer != null) env.GIT_COMMITTER_DATE = iso(committer);
+    return this.git(['-c', 'commit.gpgsign=false', ...args], env);
+  }
+
+  /** Commit everything. The committer date defaults to the author date. */
+  commit(msg, ts, { committerTs = ts } = {}) {
     this.git(['add', '-A']);
-    this.git(['-c', 'commit.gpgsign=false', 'commit', '-q', '--allow-empty', '-m', msg], {
-      GIT_AUTHOR_NAME: 'bench', GIT_AUTHOR_EMAIL: 'bench@example.invalid',
-      GIT_COMMITTER_NAME: 'bench', GIT_COMMITTER_EMAIL: 'bench@example.invalid',
-      GIT_AUTHOR_DATE: d, GIT_COMMITTER_DATE: d,
+    this.gitAs(['commit', '-q', '--allow-empty', '-m', msg], { author: ts, committer: committerTs });
+  }
+
+  /** `git commit --amend` of the staged tree: the author date stays, the committer date moves. */
+  amend(committerTs) {
+    this.git(['add', '-A']);
+    this.gitAs(['commit', '-q', '--amend', '--no-edit'], { committer: committerTs });
+  }
+
+  /** A real `git rebase onto`, run on the current branch. The committer date of every replayed commit becomes committerTs. */
+  rebase(onto, committerTs) {
+    this.gitAs(['rebase', '-q', onto], { committer: committerTs });
+  }
+
+  /** A real `git rebase -i` with the todo list reordered to `order` (indexes into the oldest-first list). */
+  rebaseReorder(upstream, order, committerTs) {
+    const editor = `node ${join(dirname(fileURLToPath(import.meta.url)), 'seq-editor.js')}`;
+    this.git(['-c', 'commit.gpgsign=false', 'rebase', '-q', '-i', upstream], {
+      GIT_SEQUENCE_EDITOR: editor, GIT_EDITOR: 'true', AB_ORDER: order.join(','),
+      GIT_COMMITTER_NAME: 'bench', GIT_COMMITTER_EMAIL: 'bench@example.invalid', GIT_COMMITTER_DATE: iso(committerTs),
     });
+  }
+
+  checkout(branch, { create = false } = {}) { this.git(['checkout', '-q', ...(create ? ['-b'] : []), branch]); }
+
+  /** `git merge --squash` into the current branch, then one commit with the given dates. */
+  squashMerge(branch, msg, ts, { committerTs = ts } = {}) {
+    this.git(['merge', '--squash', '-q', branch]);
+    this.commit(msg, ts, { committerTs });
+  }
+
+  /** git mv, keeping the truth entry. The new content is written with human() afterwards. */
+  rename(from, to) {
+    mkdirSync(dirname(join(this.root, to)), { recursive: true });
+    this.git(['mv', from, to]);
+    this.files.set(to, this.files.get(from));
+    this.files.delete(from);
+  }
+
+  /** Record what a file should contain after a git operation changed the disk. verify() checks it. */
+  setTruth(rel, lines, scored) { this.files.set(rel, { lines, scored: scored ?? this.files.get(rel)?.scored ?? true }); }
+
+  dropTruth(rel) { this.files.delete(rel); }
+
+  /** Throws when a recorded file differs from the disk: a wrong ground truth is worse than a failing bench. */
+  verify() {
+    for (const [rel, f] of this.files) {
+      const abs = join(this.root, rel);
+      const disk = existsSync(abs) ? readFileSync(abs, 'utf8') : null;
+      const want = f.lines.length ? f.lines.map((l) => l.text).join('\n') + '\n' : '';
+      if (disk !== want) throw new Error(`ground truth does not match the disk for ${rel}`);
+    }
   }
 
   softReset(sha) { this.git(['reset', '-q', '--soft', sha]); }
 
   /** Coverage anchor: an unrelated agent session 5 days before the scenario; excluded from scoring. */
   anchor(rng) {
-    if (this.noAnchor) return;
+    // Still make a first commit, so a scenario that starts on a branch has a main to go back to.
+    if (this.noAnchor) { this.commit('start', ANCHOR); return; }
     const sid = this.sessionId('anchor');
     this.prompt(sid, 'Add a quick environment check script', ANCHOR);
     this.edit(sid, 'scripts/env-check.js', genBlock(rng, this.used, 8, 'agent', false), { ts: ANCHOR + MIN, scored: false });
@@ -211,7 +273,7 @@ export class BenchRepo {
 
   cleanup() {
     for (const p of [this.root, this.claudeDir]) {
-      if (existsSync(p)) rmSync(p, { recursive: true, force: true });
+      if (existsSync(p)) rmSync(p, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
     }
   }
 }

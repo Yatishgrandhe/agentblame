@@ -25,12 +25,50 @@ repositories and directories, never your real `~/.claude` or `~/.codex`.
 ## The benchmark
 
 ```sh
-npm run bench                     # about 67 seconds
+npm run bench                     # about 45 seconds
 node bench/run.js --sensitivity   # the same, without the coverage anchor (about twice as long)
+node bench/run.js --heldout       # held-out seeds, for reporting; writes bench/results.heldout.json
+node bench/run.js --only S11,S12  # tuning: run just these scenarios; writes no files
+node bench/run.js --seeds 5       # tuning: N seeds per scenario instead of 20
+node bench/run.js --jobs 2        # worker threads (default 3, at most 4)
+node bench/run.js --src DIR       # attribute with DIR/src instead of this checkout
+node bench/run.js --docs          # rewrite docs/BENCHMARK.md from the saved results; no runs
+node bench/run.js --save-before   # save both splits as bench/results.before.json
 ```
+
+`--save-before` also takes `--also-current` when the code under test is the
+current code too; then the run writes the results files and the docs as well.
 
 The run rewrites `bench/results.json` and `docs/BENCHMARK.md`. Commit both
 when they change.
+
+Scenarios S1 to S10 are the original set. S11 to S33 are 23 hard cases in
+`bench/hard.js`. They cover block moves, renames with `git mv`, formatter
+wraps and joins, import sorting, rebases, squash merges, and people editing
+agent lines.
+
+### Speed
+
+`bench/perf/run.js` times the CLI on a generated git history with many
+sessions. It creates its own data and does not read `~/.claude`. `--work DIR`
+holds the generated data and the caches.
+
+| Preset | Commits | Sessions | Transcripts |
+|---|---:|---:|---:|
+| `small` | 600 | 60 | 6 MB |
+| `medium` | 3000 | 400 | 60 MB |
+| `large` | 10000 | 1500 | 400 MB |
+| `huge` | 20000 | 1500 | 800 MB |
+
+```sh
+node bench/perf/run.js --preset small --work DIR --out small.json
+node bench/perf/run.js --preset large --work DIR --src /path/to/base --label base --out base.json
+node bench/perf/run.js --preset large --work DIR --src . --label new --out new.json --profile
+node bench/perf/run.js --compare base.json new.json   # checks that each command prints the same output
+```
+
+`--seed N` changes the generated data. `--profile` repeats `stats` and `blame`
+under `node --cpu-prof`.
 
 **Rule: a pull request that changes attribution must include a bench run.**
 That covers `src/attribute.js`, `src/normalize.js`, `src/git.js`,
@@ -42,8 +80,12 @@ reporting the others.
 
 ## Adding a transcript source
 
-A source turns one agent's logs into events. `src/sources/claude.js` and
-`src/sources/codex.js` are the models.
+A source turns one agent's logs into events. The current sources are Claude Code
+(`src/sources/claude.js`), Codex (`src/sources/codex.js`) and OpenCode
+(`src/sources/opencode.js`). Shell command parsing is shared in
+`src/sources/shell.js`. `claude.js` and `codex.js` are the models for a source
+that reads files. `opencode.js` reads a SQLite database and does not use the
+transcript cache.
 
 1. Add `src/sources/<name>.js` that exports a loader. It walks the source's
    directory (see `walkJsonl` in `src/sources/walk.js`), and for each file calls
@@ -55,7 +97,8 @@ A source turns one agent's logs into events. `src/sources/claude.js` and
    `pos` is the line's position in the file.
 3. Wire the loader into `loadContext` in `src/attribute.js`, with an option to
    disable it (`--no-<name>`) and a directory override (`--<name>-dir`, and an
-   environment variable).
+   environment variable). OpenCode is the exception: it takes a file
+   (`--opencode-db FILE`, and `OPENCODE_DB`).
 4. Add fixture transcripts and tests in `test/`. Cover: a normal write, an error
    result, a prompt followed by several writes, and a file outside the repository.
 5. If the parser's output changes for existing transcripts, bump `CACHE_VERSION`

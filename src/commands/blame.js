@@ -41,6 +41,8 @@ export function cmdBlame(ctx, rel, target, opts) {
   }
 }
 
+const RESUME = { claude: 'claude --resume', codex: 'codex resume', opencode: 'opencode --session' };
+
 export function cmdWhy(ctx, rel, line, opts) {
   const res = attributeFile(ctx, rel);
   const r = res?.[line - 1];
@@ -68,8 +70,10 @@ export function cmdWhy(ctx, rel, line, opts) {
   if (e.fromNote) console.log(`  from      git note on ${e.fromNote.slice(0, 12)}`);
   else console.log(`  transcript ${dim(e.transcript)}`);
   if (e.userModified) console.log(`  note      ${yellow('you modified this edit when approving it')}`);
+  if (e.agentTask && e.agentTask !== e.prompt) console.log(`  task      ${truncate(redact(e.agentTask), 160)}`);
   console.log(`\n${bold('Prompt')}\n${indent(redact(e.prompt) || dim('(no prompt captured)'))}\n`);
-  if (e.source === 'claude' && e.sessionId) console.log(dim(`Resume it:  claude --resume ${e.sessionId}`));
+  const resume = RESUME[e.source];
+  if (resume && e.sessionId && !e.fromNote) console.log(dim(`Resume it:  ${resume} ${e.sessionId}`));
   if (r.kind === 'modified' && r.original != null) console.log(dim(`Agent's original:  ${r.original.trim()}`));
 }
 

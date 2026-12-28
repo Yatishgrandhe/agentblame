@@ -22,12 +22,14 @@ const flags: [string, string][] = [
   ["--fail-under-attributed PCT", "pr: exit 1 unless PCT% of added lines have known provenance."],
   ["--no-prompts", "Omit prompt text from map, notes and JSON output."],
   ["--no-claude", "Ignore Claude Code transcripts (~/.claude/projects)."],
-  ["--no-codex", "Ignore Codex transcripts (~/.codex/sessions)."],
+  ["--no-codex", "Ignore Codex transcripts ($CODEX_HOME/sessions, default ~/.codex/sessions)."],
+  ["--no-opencode", "Ignore the OpenCode log (~/.local/share/opencode/opencode.db)."],
   ["--no-notes", "Ignore refs/notes/agentblame."],
   ["--claude-dir DIR", "Transcripts location (default ~/.claude/projects)."],
   ["--deep", "Scan every Claude project dir, not only those that can touch this repo (slow)."],
   ["--no-cache", "Don't read or write the parsed-transcript cache (~/.cache/agentblame)."],
-  ["--codex-dir DIR", "Codex sessions location (default ~/.codex/sessions)."],
+  ["--codex-dir DIR", "Codex sessions location (default ~/.codex/sessions, or $CODEX_HOME/sessions when CODEX_HOME is set)."],
+  ["--opencode-db FILE", "OpenCode log location (default ~/.local/share/opencode/opencode.db)."],
   ["--top N", "Rows in stats tables (default 5)."],
   ["-o, --out FILE", "Output path for map."],
   ["-h, --help", "Show help."],
@@ -75,7 +77,10 @@ export default function CommandsPage() {
             </tr>
             <tr>
               <th scope="row"><code>agentblame why &lt;file&gt;:&lt;line&gt;</code></th>
-              <td>The prompt, model, session and transcript behind one line.</td>
+              <td>
+                The prompt, model, session and transcript behind one line. It also prints a command to
+                resume the session, and for a subagent&apos;s edit the task it was given.
+              </td>
             </tr>
             <tr>
               <th scope="row"><code>agentblame stats [paths…]</code></th>
@@ -137,6 +142,13 @@ export default function CommandsPage() {
           <code>--codex-dir</code> is not given.
         </li>
         <li>
+          <code>CODEX_HOME</code> moves the Codex home. <code>OPENCODE_DB</code> (an absolute path) sets
+          the OpenCode log, and <code>XDG_DATA_HOME</code> moves its default directory.
+        </li>
+        <li>
+          <code>XDG_CACHE_HOME</code> moves the parse cache.
+        </li>
+        <li>
           <code>NO_COLOR</code> turns off colored output.
         </li>
       </ul>
@@ -146,7 +158,8 @@ export default function CommandsPage() {
 
       <H2 id="cache">Cache</H2>
       <p>
-        Parsed transcripts are cached under <code>~/.cache/agentblame</code>. Use{" "}
+        Parsed transcripts are cached under <code>~/.cache/agentblame/v3</code> (or{" "}
+        <code>$XDG_CACHE_HOME/agentblame/v3</code>). Use{" "}
         <code>--no-cache</code> to skip reading and writing the cache. How the cache is keyed is
         described in <a href="/docs/how-it-works">How it works</a>.
       </p>

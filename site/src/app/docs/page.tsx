@@ -28,8 +28,8 @@ export default function QuickstartPage() {
       <h1>Quickstart</h1>
       <p>
         agentblame shows which lines in a file an AI agent wrote, which ones a person changed
-        afterward, and the prompt behind each one. It reads the session logs that Claude Code and
-        Codex already keep on your machine. Nothing leaves the machine.
+        afterward, and the prompt behind each one. It reads the session logs that Claude Code,
+        Codex and OpenCode already keep on your machine. Nothing leaves the machine.
       </p>
 
       <H2 id="requirements">Requirements</H2>
@@ -37,9 +37,13 @@ export default function QuickstartPage() {
         <li>Node 20 or later.</li>
         <li>git. Run agentblame inside a git repository, because blame and history come from git.</li>
         <li>
-          Transcripts on this machine: Claude Code sessions in <code>~/.claude/projects</code> and
-          Codex sessions in <code>~/.codex/sessions</code>. A line with no transcript behind it
-          shows as <code>?</code>.
+          Transcripts on this machine: Claude Code sessions in <code>~/.claude/projects</code>,
+          Codex sessions in <code>~/.codex/sessions</code> (or <code>$CODEX_HOME/sessions</code>),
+          and OpenCode&apos;s log in <code>~/.local/share/opencode/opencode.db</code>. A line with no
+          transcript behind it shows as <code>?</code>.
+        </li>
+        <li>
+          OpenCode&apos;s log is read with Node 22.13 or newer, or with the <code>sqlite3</code> command.
         </li>
       </ul>
       <p>The CLI has no npm dependencies. You do not need an account.</p>
@@ -69,7 +73,8 @@ export default function QuickstartPage() {
       <H2 id="why">Ask why about one line</H2>
       <p>
         Point at a line to see the full prompt, the model, the session and the transcript file.
-        For Claude Code sessions it also prints a command to resume the session.
+        For Claude Code, Codex and OpenCode sessions it also prints a command to resume the session.
+        For an edit made by a subagent, it also prints the task the subagent was given.
       </p>
       <CodeBlock lang="bash" code="npx agentblame why src/normalize.js:9" />
 
