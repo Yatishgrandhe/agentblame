@@ -3,6 +3,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { loadClaudeEvents } from './sources/claude.js';
 import { loadCodexEvents } from './sources/codex.js';
+import { loadOpencodeEvents, opencodeDb } from './sources/opencode.js';
 import { blame, readNotes, worktrees } from './git.js';
 import { hash, isTrivial, normalizeLine, similarity, splitLines } from './normalize.js';
 import { progressReporter } from './progress.js';
@@ -44,6 +45,7 @@ export function loadContext(root, opts = {}) {
   const events = [];
   if (opts.claude !== false) events.push(...loadClaudeEvents(claudeDir, { root, extraRoots: others, deep: !!opts.deep, cache, progress }));
   if (opts.codex !== false) events.push(...loadCodexEvents(codexDir, { cache, progress }));
+  if (opts.opencode !== false) events.push(...loadOpencodeEvents(opts.opencodeDb || opencodeDb(), { progress }));
   progress.finish();
   events.push(...(opts.extraEvents || []));
   if (opts.notes !== false) events.push(...notesToEvents(readNotes(root)));

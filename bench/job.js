@@ -31,7 +31,7 @@ function loadApi(srcDir) {
  * and the error groups keyed by (truth, predicted, match type, tag).
  */
 function scoreRepo(repo, api, acc) {
-  const ctx = api.loadContext(repo.root, { claudeDir: repo.claudeDir, codex: false, notes: false, cache: false });
+  const ctx = api.loadContext(repo.root, { claudeDir: repo.claudeDir, codex: false, opencode: false, notes: false, cache: false });
   if (!ctx.events.length) throw new Error('no transcript events were discovered');
   const detail = { confusion: {}, groups: {}, truthByTag: {} };
   const group = (key, fields, example) => {

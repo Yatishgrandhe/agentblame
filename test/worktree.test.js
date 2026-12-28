@@ -75,7 +75,7 @@ function session(claudeDir, startedIn, sid, file, content) {
   writeFileSync(join(dir, `${sid}.jsonl`), L.map((o) => JSON.stringify(o)).join('\n') + '\n');
 }
 
-const opts = (fx, extra = {}) => ({ claudeDir: fx.claudeDir, codex: false, notes: false, cache: false, ...extra });
+const opts = (fx, extra = {}) => ({ claudeDir: fx.claudeDir, codex: false, opencode: false, notes: false, cache: false, ...extra });
 
 test('git.worktrees lists the main checkout first and linked worktrees wherever they are', () => {
   const fx = fixture();
@@ -172,7 +172,7 @@ test('the default Codex sessions dir follows CODEX_HOME', () => {
     ];
     writeFileSync(join(sessions, 'rollout-cx1.jsonl'), lines.map((o) => JSON.stringify(o)).join('\n') + '\n');
     // The directory is read without error; an empty rollout yields no events.
-    const ctx = loadContext(repoRoot(fx.repo), { claudeDir: fx.claudeDir, notes: false, cache: false });
+    const ctx = loadContext(repoRoot(fx.repo), { claudeDir: fx.claudeDir, opencode: false, notes: false, cache: false });
     assert.deepEqual(ctx.events, []);
   } finally {
     for (const [k, v] of [['CODEX_HOME', prev.c], ['AGENTBLAME_CODEX_DIR', prev.d]]) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }

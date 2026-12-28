@@ -27,12 +27,14 @@ Options:
   --prompts          notes: store redacted prompt text. Prompts are not stored in notes unless you pass --prompts, because notes are pushed with the repo.
   --no-prompts       omit prompt text (map / pr / json)
   --no-claude        ignore Claude Code transcripts (~/.claude/projects)
-  --no-codex         ignore Codex transcripts (~/.codex/sessions)
+  --no-codex         ignore Codex transcripts ($CODEX_HOME/sessions, default ~/.codex/sessions)
+  --no-opencode      ignore the OpenCode log (~/.local/share/opencode/opencode.db)
   --no-notes         ignore refs/notes/agentblame
   --claude-dir DIR   transcripts location (default ~/.claude/projects)
   --deep             scan every Claude project dir, not only those that can touch this repo (slow)
   --no-cache         don't read or write the parsed-transcript cache (~/.cache/agentblame)
   --codex-dir DIR    Codex sessions location (default ~/.codex/sessions)
+  --opencode-db FILE OpenCode log location (default ~/.local/share/opencode/opencode.db)
   --top N            rows in stats tables (default 5)
   -o, --out FILE     output path for map
   -h, --help         show this help
@@ -50,12 +52,14 @@ function parseArgs(argv) {
     else if (a === '--prompts') opts.prompts = true;
     else if (a === '--no-claude') opts.claude = false;
     else if (a === '--no-codex') opts.codex = false;
+    else if (a === '--no-opencode') opts.opencode = false;
     else if (a === '--no-notes') opts.notes = false;
     else if (a === '--dry-run') opts.dryRun = true;
     else if (a === '--deep') opts.deep = true;
     else if (a === '--no-cache') opts.cache = false;
     else if (a === '--claude-dir') opts.claudeDir = val();
     else if (a === '--codex-dir') opts.codexDir = val();
+    else if (a === '--opencode-db') opts.opencodeDb = val();
     else if (a === '--top') opts.top = Number(val());
     else if (a === '--markdown') opts.markdown = true;
     else if (a === '--fail-under-attributed') opts.failUnder = Number(val());

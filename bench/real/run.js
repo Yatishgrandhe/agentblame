@@ -363,7 +363,7 @@ function humanPhase(root, truth, taskId) {
 
 /** Attribute every file with the public API and score non-trivial lines, as bench/run.js does. */
 function scoreTask(root, truth) {
-  const ctx = loadContext(root, { codex: false, notes: false, cache: false });
+  const ctx = loadContext(root, { codex: false, opencode: false, notes: false, cache: false });
   const acc = newAcc();
   const truthCounts = { agent: 0, modified: 0, human: 0 };
   for (const [rel, lines] of truth) {
@@ -594,7 +594,7 @@ Claude Code version ${meta.claudeVersion}, model \`${MODEL}\`, ${meta.tasksOk ??
    - One file gets a reformat pass: re-indented to 4 spaces per level and single quotes swapped to double. Labels are unchanged.
 
    The result is committed as \`human edits\`, dated now.
-6. **Attribution.** \`loadContext(root, { codex: false, notes: false, cache: false })\` reads the default
+6. **Attribution.** \`loadContext(root, { codex: false, opencode: false, notes: false, cache: false })\` reads the default
    \`~/.claude/projects\` directory. Then \`attributeFile\` runs on every file.
 7. **Scoring.** Lines where \`isTrivial\` (from \`src/normalize.js\`) is true are excluded. Precision, recall,
    kind accuracy and human-as-AI use the same definitions as \`bench/run.js\`.
