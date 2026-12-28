@@ -62,7 +62,7 @@ export function similarity(a, b) {
   return (2 * inter) / (A.size + B.size);
 }
 
-function trigrams(s) {
+export function trigrams(s) {
   const out = new Set();
   const p = `  ${s} `;
   for (let i = 0; i < p.length - 2; i++) out.add(p.slice(i, i + 3));

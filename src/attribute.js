@@ -5,7 +5,7 @@ import { loadClaudeEvents } from './sources/claude.js';
 import { loadCodexEvents } from './sources/codex.js';
 import { loadOpencodeEvents, opencodeDb } from './sources/opencode.js';
 import { blame, readNotes, worktrees } from './git.js';
-import { canonical, compact, hash, isTrivial, normalizeLine, similarity, splitLines } from './normalize.js';
+import { canonical, compact, hash, isTrivial, normalizeLine, splitLines, trigrams } from './normalize.js';
 import { progressReporter } from './progress.js';
 
 const SLACK_MS = 5 * 60 * 1000; // clock skew between transcript timestamps and git
@@ -82,7 +82,7 @@ export function buildContext(root, rawEvents, { worktrees: others = [] } = {}) {
   let coverageStart = Infinity;
   for (const e of events) if (e.ts < coverageStart) coverageStart = e.ts;
   // pathIndex is filled lazily, per repository path, by pathIndex() below.
-  return { root, events, byHash, byPath, coverageStart, trigramCache: new Map(), pathIndex: new Map() };
+  return { root, events, byHash, byPath, coverageStart, fuzzyIndex: new Map(), pathIndex: new Map() };
 }
 
 /**
@@ -321,20 +321,99 @@ function blockSupport(cands, i, e) {
   return n;
 }
 
-function fuzzyMatch(ctx, paths, line, b, valid) {
-  if (normalizeLine(line).length < 12) return null;
+/**
+ * The agent line most similar to `line` among the agent lines of `paths` (at or above
+ * FUZZY_THRESHOLD). Same answer as scanning every entry with similarity(): higher similarity
+ * wins, then the later event, then the first one in scan order (paths, then pool order).
+ */
+export function fuzzyMatch(ctx, paths, line, b, valid) {
+  const query = normalizeLine(line);
+  if (query.length < 12) return null;
+  const A = trigrams(query);
   let best = null;
-  for (const path of paths) {
-    for (const entry of ctx.byPath.get(path) || []) {
+  let bestOrd = null;
+  for (let pi = 0; pi < paths.length; pi++) {
+    const idx = fuzzyPathIndex(ctx, paths[pi]);
+    // Trigrams of the query that occur in this path, rarest first. Trigrams that occur nowhere
+    // in the path come first: they can never be shared, and the prefix bound does not care about order.
+    const present = [];
+    let absent = 0;
+    for (const g of A) {
+      const id = idx.vocab.get(g);
+      if (id === undefined) absent++;
+      else present.push(id);
+    }
+    present.sort((x, y) => idx.df(x) - idx.df(y));
+    const inQuery = new Set(present);
+    const size = A.size;
+    // Dice >= t implies Jaccard J >= t/(2-t), and J <= overlap/|A|, so the overlap is at least
+    // floor(t|A|/(2-t)). Keep one less than that, so float rounding cannot cut a match. Any entry
+    // that reaches the bound shares a trigram with the first |A| - need + 1 trigrams of A.
+    const need = Math.floor(FUZZY_THRESHOLD * size / (2 - FUZZY_THRESHOLD)) - 1;
+    const prefix = need <= 0 ? size : size - need + 1;
+    const usable = Math.min(present.length, Math.max(0, prefix - absent));
+    const cands = new Set();
+    for (let k = 0; k < usable; k++) {
+      const id = present[k];
+      for (let t = idx.start[id]; t < idx.start[id + 1]; t++) cands.add(idx.postings[t]);
+    }
+    for (const e of cands) {
+      const entry = idx.entries[e];
       if (!valid(entry, b) || entry.text == null) continue;
-      const s = similarity(line, entry.text);
-      if (s >= FUZZY_THRESHOLD && (!best || s > best.sim || (s === best.sim && entry.ev.ts > best.entry.ev.ts))) best = { sim: s, entry };
+      const ids = idx.ids[e];
+      if (ids.length === 0) continue;
+      let inter = 0;
+      for (const id of ids) if (inQuery.has(id)) inter++;
+      const s = (2 * inter) / (size + ids.length);
+      if (s < FUZZY_THRESHOLD) continue;
+      const ord = pi * 1e9 + e;
+      if (!best || s > best.sim || (s === best.sim && (entry.ev.ts > best.entry.ev.ts || (entry.ev.ts === best.entry.ev.ts && ord < bestOrd)))) {
+        best = { sim: s, entry };
+        bestOrd = ord;
+      }
     }
   }
   return best;
 }
 
-function safeRead(p) {
+/**
+ * Per-path trigram index for fuzzyMatch, built once per context and path. Trigrams are interned
+ * to small integers; each agent line keeps its trigram ids, and postings (CSR, typed arrays)
+ * map a trigram id to the pool positions that contain it. Typed arrays keep a large history
+ * to a few bytes per trigram instead of a JS Set of strings per line.
+ */
+function fuzzyPathIndex(ctx, path) {
+  let idx = ctx.fuzzyIndex.get(path);
+  if (idx) return idx;
+  const entries = ctx.byPath.get(path) || [];
+  const vocab = new Map();
+  const ids = entries.map((e) => {
+    if (e.text == null) return EMPTY_IDS;
+    const grams = trigrams(normalizeLine(e.text));
+    const out = new Uint32Array(grams.size);
+    let k = 0;
+    for (const g of grams) {
+      let id = vocab.get(g);
+      if (id === undefined) { id = vocab.size; vocab.set(g, id); }
+      out[k++] = id;
+    }
+    return out;
+  });
+  const df = new Uint32Array(vocab.size);
+  for (const a of ids) for (const id of a) df[id]++;
+  const start = new Uint32Array(vocab.size + 1);
+  for (let i = 0; i < vocab.size; i++) start[i + 1] = start[i] + df[i];
+  const postings = new Uint32Array(start[vocab.size]);
+  const fill = start.slice(0, vocab.size);
+  for (let e = 0; e < ids.length; e++) for (const id of ids[e]) postings[fill[id]++] = e;
+  idx = { entries, ids, vocab, start, postings, df: (id) => start[id + 1] - start[id] };
+  ctx.fuzzyIndex.set(path, idx);
+  return idx;
+}
+
+const EMPTY_IDS = new Uint32Array(0);
+
+export function safeRead(p) {
   try {
     const st = statSync(p);
     if (!st.isFile() || st.size > 2 * 1024 * 1024) return null;

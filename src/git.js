@@ -1,5 +1,6 @@
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { realpathSync } from 'node:fs';
+import { cpus } from 'node:os';
 
 export function git(cwd, args, opts = {}) {
   return execFileSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 1 << 30, stdio: ['ignore', 'pipe', 'pipe'], ...opts });
@@ -43,8 +44,23 @@ export function trackedFiles(root) {
  */
 export function blame(root, relPath) {
   let out;
-  try { out = git(root, ['blame', '--line-porcelain', '-w', '-M', '-C', '--', relPath]); }
+  try { out = git(root, BLAME_ARGS(relPath)); }
   catch { return null; }
+  return parseBlame(out);
+}
+
+/** Same git call and same result as blame(), without blocking the event loop. */
+export function blameAsync(root, relPath) {
+  return new Promise((resolve) => {
+    execFile('git', BLAME_ARGS(relPath), { cwd: root, encoding: 'utf8', maxBuffer: 1 << 30, stdio: ['ignore', 'pipe', 'pipe'] }, (err, out) => {
+      resolve(err ? null : parseBlame(out));
+    });
+  });
+}
+
+const BLAME_ARGS = (relPath) => ['blame', '--line-porcelain', '-w', '-M', '-C', '--', relPath];
+
+function parseBlame(out) {
   const lines = [];
   let cur = null;
   for (const l of out.split('\n')) {
@@ -62,6 +78,50 @@ export function blame(root, relPath) {
     else if (l.startsWith('filename ')) cur.origPath = unquoteC(l.slice(9));
   }
   return lines;
+}
+
+/** Git processes that run at once: enough to hide spawn latency, never all the cores. */
+export function blameConcurrency() {
+  return Math.max(1, Math.min(4, cpus().length - 1));
+}
+
+/**
+ * Yields fn(item, index) for each item, in order, with at most `concurrency` calls running and
+ * at most `window` calls started but not yet yielded. The window bounds the results held in
+ * memory; a consumer that is slower than the workers just waits.
+ */
+export async function* mapOrdered(items, fn, { concurrency = 1, window = 16 } = {}) {
+  let active = 0;
+  const waiting = [];
+  const run = async (item, i) => {
+    if (active >= concurrency) await new Promise((r) => waiting.push(r));
+    else active++;
+    try { return await fn(item, i); }
+    finally {
+      const next = waiting.shift();
+      if (next) next(); // hand the slot to the next waiter
+      else active--;
+    }
+  };
+  const pending = [];
+  let started = 0;
+  let consumed = 0;
+  const fill = () => {
+    while (started < items.length && started - consumed < window) {
+      const i = started++;
+      const p = run(items[i], i);
+      p.catch(() => {}); // reported when awaited below, not as an unhandled rejection
+      pending[i] = p;
+    }
+  };
+  fill();
+  for (let i = 0; i < items.length; i++) {
+    const value = await pending[i];
+    pending[i] = undefined;
+    consumed = i + 1;
+    fill();
+    yield value;
+  }
 }
 
 const C_ESCAPES = { a: 7, b: 8, t: 9, n: 10, v: 11, f: 12, r: 13, '"': 34, '\\': 92 };

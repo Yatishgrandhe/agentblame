@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { attributeFile, buildContext, relPathFor, summarize } from '../src/attribute.js';
+import { attributeFile, buildContext, fuzzyMatch, relPathFor, summarize } from '../src/attribute.js';
+import { normalizeLine, similarity } from '../src/normalize.js';
 
 const T0 = Date.parse('2026-01-10T10:00:00Z');
 const HOUR = 60 * 60 * 1000;
@@ -209,4 +210,82 @@ test('summarize computes the agent share over attributable lines', () => {
   const s = summarize([{ kind: 'agent' }, { kind: 'modified' }, { kind: 'human' }, { kind: 'trivial' }, { kind: 'unknown' }]);
   assert.equal(s.attributable, 3);
   assert.ok(Math.abs(s.agentShare - 2 / 3) < 1e-9);
+});
+
+// The index behind fuzzyMatch must pick exactly what a plain scan with similarity() picks.
+function scanFuzzy(ctx, paths, line, b, valid) {
+  if (normalizeLine(line).length < 12) return null;
+  let best = null;
+  for (const path of paths) {
+    for (const entry of ctx.byPath.get(path) || []) {
+      if (!valid(entry, b) || entry.text == null) continue;
+      const s = similarity(line, entry.text);
+      if (s >= 0.72 && (!best || s > best.sim || (s === best.sim && entry.ev.ts > best.entry.ev.ts))) best = { sim: s, entry };
+    }
+  }
+  return best;
+}
+
+function seeded(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+test('fuzzyMatch agrees with a plain similarity() scan on random pools, queries and timestamps', () => {
+  const rnd = seeded(20261228);
+  const pick = (xs) => xs[Math.floor(rnd() * xs.length)];
+  const words = ['const', 'let', 'return', 'compute', 'total', 'items', 'tax', 'user', 'name', 'value', 'result',
+    'fetchAll', '(', ')', '{', '}', '=', '+', ';', '"text"', "'quoted'", '[i]', '=>', '.map', 'null', '0'];
+  const line = (n) => Array.from({ length: n }, () => pick(words)).join(' ');
+  const mutate = (s) => {
+    const i = Math.floor(rnd() * s.length);
+    switch (Math.floor(rnd() * 5)) {
+      case 0: return s.slice(0, i) + pick(words) + s.slice(i);      // inserted token
+      case 1: return s.slice(0, i) + s.slice(i + 1);                 // deleted character
+      case 2: return s.slice(0, i) + pick(['x', '1', '"', ' ']) + s.slice(i + 1); // changed character
+      case 3: return s + ' ' + pick(words);                          // appended token
+      default: return '    ' + s.toUpperCase();                      // reindented, different case
+    }
+  };
+  const paths = ['src/a.js', 'src/b.js', 'src/c.js'];
+  let matches = 0;
+  let ties = 0;
+  for (let round = 0; round < 300; round++) {
+    const events = [];
+    const pool = [];
+    for (let k = 0; k < 4 + Math.floor(rnd() * 6); k++) {
+      const rel = pick(paths);
+      const texts = Array.from({ length: 1 + Math.floor(rnd() * 8) }, () => {
+        const base = rnd() < 0.3 && pool.length ? pick(pool) : line(1 + Math.floor(rnd() * 12));
+        pool.push(base);
+        return rnd() < 0.4 ? mutate(base) : base;
+      });
+      // Few distinct timestamps, so equal-similarity ties on ts are common.
+      events.push({ source: 'claude', sessionId: 's', ts: T0 + Math.floor(rnd() * 4) * 1000, file: '/repo/' + rel, rel, tool: 'Edit', verified: true,
+        added: texts.map((text, i) => ({ text, block: 0, pos: i })) });
+    }
+    const ctx = buildContext('/repo', events);
+    for (let q = 0; q < 25; q++) {
+      const query = rnd() < 0.6 ? mutate(pick(pool)) : line(1 + Math.floor(rnd() * 10));
+      const scanned = paths.filter(() => rnd() < 0.8).sort(() => rnd() - 0.5);
+      if (rnd() < 0.2) scanned.push('src/missing.js');
+      const cutoff = T0 + Math.floor(rnd() * 5) * 1000;
+      const valid = rnd() < 0.3 ? () => true : (entry) => entry.ev.ts <= cutoff;
+      const got = fuzzyMatch(ctx, scanned, query, null, valid);
+      const want = scanFuzzy(ctx, scanned, query, null, valid);
+      assert.equal(got?.entry ?? null, want?.entry ?? null, `entry for ${JSON.stringify(query)}`);
+      assert.equal(got?.sim ?? null, want?.sim ?? null, `similarity for ${JSON.stringify(query)}`);
+      if (want) matches++;
+      if (want && scanned.some((p) => (ctx.byPath.get(p) || []).some((e) => e !== want.entry && e.text != null && valid(e, null) && similarity(query, e.text) === want.sim && e.ev.ts === want.entry.ev.ts))) ties++;
+    }
+  }
+  // The random data must actually exercise matches and ties, or the agreement proves little.
+  assert.ok(matches > 500, `only ${matches} matches`);
+  assert.ok(ties > 20, `only ${ties} ties`);
 });
