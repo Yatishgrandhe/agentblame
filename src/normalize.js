@@ -16,6 +16,23 @@ export function normalizeLine(line) {
     .replace(/\s*([(){}\[\]:=<>+\-*/,.])\s*/g, '$1');
 }
 
+/**
+ * For matching a statement that a formatter wrapped or joined. Works from the raw line, not
+ * normalizeLine: that drops a trailing comma, and a joined statement needs its argument
+ * separators. Commas stay, quotes are unified, and whitespace and semicolons go.
+ */
+export function compact(text) {
+  return String(text).replace(/\r/g, '').replace(/['`]/g, '"').replace(/[\s;]+/g, '');
+}
+
+/**
+ * The comma a formatter adds after the last argument is not part of the statement, so a
+ * joined line and the one-line original compare equal once those commas are dropped.
+ */
+export function canonical(joined) {
+  return joined.replace(/,(?=[)\]}])/g, '');
+}
+
 export function hash(s) {
   return createHash('sha1').update(s).digest('hex').slice(0, 16);
 }

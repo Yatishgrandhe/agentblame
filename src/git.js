@@ -37,40 +37,77 @@ export function trackedFiles(root) {
  * `git blame --line-porcelain` on the working tree. We pass -w (ignore
  * whitespace) and -M/-C (follow moved/copied lines) so formatter runs and
  * refactors don't reset a line's origin commit.
- * Returns one entry per line: { commit, authorTime, committerTime, author, uncommitted }.
+ * Returns one entry per line: { commit, authorTime, committerTime, author, uncommitted, origPath }.
+ * origPath is the path the line had in the commit that introduced it (`filename` in --line-porcelain).
+ * It is per line, not per commit: one commit can bring lines in from several files.
  */
 export function blame(root, relPath) {
   let out;
   try { out = git(root, ['blame', '--line-porcelain', '-w', '-M', '-C', '--', relPath]); }
   catch { return null; }
   const lines = [];
-  const commits = new Map();
   let cur = null;
   for (const l of out.split('\n')) {
     if (l.startsWith('\t')) { lines.push(cur); cur = null; continue; }
     const head = l.match(/^([0-9a-f]{40}) \d+ (\d+)/);
     if (head) {
-      const sha = head[1];
-      cur = commits.get(sha) || { commit: sha, uncommitted: /^0+$/.test(sha) };
-      commits.set(sha, cur);
+      // --line-porcelain repeats every header for every line, so each line gets its own object.
+      cur = { commit: head[1], uncommitted: /^0+$/.test(head[1]), origPath: null };
       continue;
     }
     if (!cur) continue;
     if (l.startsWith('author ')) cur.author = l.slice(7);
     else if (l.startsWith('author-time ')) cur.authorTime = Number(l.slice(12)) * 1000;
     else if (l.startsWith('committer-time ')) cur.committerTime = Number(l.slice(15)) * 1000;
+    else if (l.startsWith('filename ')) cur.origPath = unquoteC(l.slice(9));
   }
   return lines;
+}
+
+const C_ESCAPES = { a: 7, b: 8, t: 9, n: 10, v: 11, f: 12, r: 13, '"': 34, '\\': 92 };
+
+/** git quotes a path with C escapes when it has unusual characters: "a\tb", "\303\244" (octal bytes). */
+function unquoteC(s) {
+  if (s.length < 2 || s[0] !== '"' || s[s.length - 1] !== '"') return s;
+  const cs = Array.from(s.slice(1, -1));
+  const bytes = [];
+  for (let i = 0; i < cs.length; i++) {
+    if (cs[i] !== '\\') { bytes.push(...Buffer.from(cs[i], 'utf8')); continue; }
+    const d = cs[++i];
+    if (d in C_ESCAPES) bytes.push(C_ESCAPES[d]);
+    else if (/[0-7]/.test(d)) {
+      const oct = cs.slice(i, i + 3).join('').match(/^[0-7]{1,3}/)[0];
+      bytes.push(parseInt(oct, 8));
+      i += oct.length - 1;
+    } else bytes.push(...Buffer.from(d, 'utf8'));
+  }
+  return Buffer.from(bytes).toString('utf8');
 }
 
 export function readNotes(root, ref = 'agentblame') {
   const out = new Map();
   let list;
   try { list = git(root, ['notes', `--ref=${ref}`, 'list']); } catch { return out; }
+  const pairs = [];
   for (const line of list.split('\n')) {
     const [noteSha, commit] = line.trim().split(/\s+/);
-    if (!noteSha || !commit) continue;
-    try { out.set(commit, JSON.parse(git(root, ['cat-file', '-p', noteSha]))); } catch {}
+    if (noteSha && commit) pairs.push([noteSha, commit]);
+  }
+  if (!pairs.length) return out;
+  // One `cat-file --batch` for all notes. Each reply is "<sha> <type> <size>\n<bytes>\n", or
+  // "<sha> missing\n". Sizes count bytes, so slice the buffer, not a decoded string.
+  let buf;
+  try { buf = execFileSync('git', ['cat-file', '--batch'], { cwd: root, input: pairs.map((p) => p[0]).join('\n') + '\n', maxBuffer: 1 << 30, stdio: ['pipe', 'pipe', 'ignore'] }); }
+  catch { return out; }
+  let pos = 0;
+  for (const [, commit] of pairs) {
+    const nl = buf.indexOf(10, pos);
+    if (nl < 0) break;
+    const head = buf.toString('utf8', pos, nl).split(' ');
+    if (head[1] === 'missing') { pos = nl + 1; continue; }
+    const size = Number(head[2]);
+    pos = nl + 1 + size + 1;
+    try { out.set(commit, JSON.parse(buf.toString('utf8', nl + 1, nl + 1 + size))); } catch {}
   }
   return out;
 }

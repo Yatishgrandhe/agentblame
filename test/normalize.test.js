@@ -1,6 +1,16 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { hash, isTrivial, normalizeLine, similarity, splitLines } from '../src/normalize.js';
+import { canonical, compact, hash, isTrivial, normalizeLine, similarity, splitLines } from '../src/normalize.js';
+
+test('compact keeps argument commas and drops whitespace, semicolons and CR', () => {
+  assert.equal(compact("  flushCart('a', b);\r"), 'flushCart("a",b)');
+});
+
+test('canonical drops only the comma a formatter puts before a closing bracket', () => {
+  assert.equal(canonical(compact("f('a',\n  b,\n)")), 'f("a",b)');
+  assert.equal(canonical('[1,2,]'), '[1,2]');
+  assert.equal(canonical('a,b'), 'a,b');
+});
 
 test('normalizeLine ignores indentation, trailing commas, quote style and spacing', () => {
   assert.equal(normalizeLine("  const a = 'x',"), normalizeLine('const a = "x"'));
