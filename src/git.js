@@ -9,6 +9,26 @@ export function repoRoot(cwd) {
   try { return realpathSync(git(cwd, ['rev-parse', '--show-toplevel']).trim()); } catch { return null; }
 }
 
+/**
+ * Every checkout of the repository that `root` belongs to, from `git worktree list --porcelain`:
+ * the main checkout first, then linked worktrees wherever they live (outside the repo directory too).
+ * A worktree whose directory is gone but which git has not pruned yet is still listed, with its recorded path.
+ * Returns [] when `root` is not in a repository or git is too old to know worktrees.
+ */
+export function worktrees(root) {
+  let out;
+  try { out = git(root, ['worktree', 'list', '--porcelain']); } catch { return []; }
+  const list = [];
+  for (const block of out.split(/\n\n+/)) {
+    const m = block.match(/^worktree (.+)$/m);
+    if (!m || /^bare$/m.test(block)) continue;
+    let path = m[1];
+    try { path = realpathSync(path); } catch { /* removed directory: keep the recorded path */ }
+    list.push({ path, branch: (block.match(/^branch (.+)$/m) || [])[1] || null, prunable: /^prunable/m.test(block) });
+  }
+  return list;
+}
+
 export function trackedFiles(root) {
   return git(root, ['ls-files', '-z']).split('\0').filter(Boolean);
 }

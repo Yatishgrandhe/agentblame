@@ -1,7 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { parseCodexRollout, parsePatch } from '../src/sources/codex.js';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import * as zlib from 'node:zlib';
+import { loadCodexEvents, parseCodexRollout, parsePatch } from '../src/sources/codex.js';
 
 const fixture = (name) => readFileSync(new URL(`./fixtures/codex/${name}`, import.meta.url), 'utf8');
 const texts = (f) => f.added.map((a) => a.text);
@@ -62,7 +65,7 @@ test('add-file fixture: one apply_patch adds one file with its lines', () => {
   assert.equal(ev.file, '/Users/dev/demo/src/greet.js');
   assert.equal(ev.tool, 'apply_patch');
   assert.equal(ev.toolUseId, 'call_add_01');
-  assert.equal(ev.verified, false);
+  assert.equal(ev.verified, true, 'patch_apply_end carries the changes that landed');
   assert.equal(ev.userModified, false);
   assert.equal(ev.subagent, false);
   assert.deepEqual(texts(ev), [
@@ -186,3 +189,295 @@ test('a rollout with no patch and no heredoc yields no events', () => {
   ].join('\n');
   assert.deepEqual(parseCodexRollout(text, 'x.jsonl'), []);
 });
+
+// ---------------------------------------------------------------------------------------------
+// Logs written by the real codex-cli 0.180.0 (see test/fixtures/codex/README.md).
+// ---------------------------------------------------------------------------------------------
+
+const real = (name) => parseCodexRollout(fixture(name), name);
+const byId = (events, id) => events.filter((e) => e.toolUseId === id);
+
+test('real 0.180.0 edits: patches that landed are read from the harness FileChange record, verified', () => {
+  const events = real('real-edits-resume.jsonl');
+  assert.deepEqual(events.map((e) => [e.toolUseId, e.file.replace('/work/demo/', ''), e.verified]), [
+    ['call_add', 'src/greet.js', true],
+    ['call_add2', 'src/second.js', true],
+    ['call_move', 'src/lib/util.js', true],
+    ['call_sh_ok', 'docs/usage.md', false],
+    ['call_sh_apply', 'src/viashell.js', true],
+    ['call_resume_add', 'src/resume.js', true],
+  ]);
+  assert.deepEqual(texts(byId(events, 'call_add')[0]), ['export function greet(name) {', '  return `hello ${name}`;', '}']);
+  assert.equal(byId(events, 'call_add')[0].tool, 'apply_patch');
+});
+
+test('real 0.180.0 edits: a move is recorded under the new path, with the diff lines', () => {
+  const [mv] = byId(real('real-edits-resume.jsonl'), 'call_move');
+  assert.equal(mv.file, '/work/demo/src/lib/util.js');
+  assert.deepEqual(texts(mv), ['export const trim = (s) => s.trim().toLowerCase();']);
+  assert.equal(mv.added[0].pos, 1);
+});
+
+test('real 0.180.0 edits: failed, rejected, denied and non-zero-exit calls are dropped', () => {
+  const ids = new Set(real('real-edits-resume.jsonl').map((e) => e.toolUseId));
+  assert.equal(ids.has('call_upd'), false, 'apply_patch verification failed');
+  assert.equal(ids.has('call_bad'), false, 'apply_patch verification failed');
+  assert.equal(ids.has('call_del'), false, 'a delete adds no lines');
+  assert.equal(ids.has('call_sh_exit'), false, 'heredoc written, then the command exited 3');
+  assert.equal(ids.has('call_sh_denied'), false, 'sandbox denied the write');
+  assert.equal(ids.has('call_sh_py'), false, 'a python heredoc names no file');
+});
+
+test('real 0.180.0 edits: a resume appends to the same file, and its events carry the new prompt', () => {
+  const events = real('real-edits-resume.jsonl');
+  const first = byId(events, 'call_add')[0];
+  const resumed = byId(events, 'call_resume_add')[0];
+  assert.equal(first.prompt, 'Create the greeter and notes');
+  assert.equal(resumed.prompt, 'Now add the resume file');
+  assert.equal(resumed.sessionId, first.sessionId);
+  assert.ok(resumed.promptTs > first.promptTs);
+  assert.equal(new Set(events.map((e) => e.toolUseId)).size, events.length, 'no event twice');
+});
+
+test('real 0.180.0 edits: a workdir that is relative to the session cwd is resolved', () => {
+  const lines = fixture('real-edits-resume.jsonl').split('\n');
+  const text = lines.filter((l) => !l.includes('"call_sh_ok"') || l.includes('"type":"function_call"') || l.includes('"function_call_output"') || l.includes('CommandExecution')).join('\n');
+  const patched = text.replace(
+    /"arguments":"\{\\"cmd\\":\\"mkdir -p docs && cat > docs\/usage.md/,
+    '"arguments":"{\\"workdir\\":\\"docs\\",\\"cmd\\":\\"cat > usage-2.md',
+  );
+  const [ev] = byId(parseCodexRollout(patched, 'x'), 'call_sh_ok');
+  assert.equal(ev.file, '/work/demo/docs/usage-2.md');
+});
+
+test('real 0.180.0 fork: the file holds only the new turn, which keeps its own prompt', () => {
+  const events = real('real-fork.jsonl');
+  assert.deepEqual(events.map((e) => e.toolUseId), ['call_fork_add']);
+  assert.equal(events[0].prompt, 'Fork: add the fork file');
+  assert.equal(events[0].verified, true);
+  assert.notEqual(events[0].sessionId, real('real-edits-resume.jsonl')[0].sessionId);
+});
+
+test('real 0.180.0 subagent: the child rollout is flagged and its prompt is the delegated task', () => {
+  const [child] = real('real-subagent-child.jsonl');
+  assert.equal(child.subagent, true);
+  assert.equal(child.file, '/work/demo/src/child.js');
+  assert.equal(child.prompt, 'CHILD_TASK_MARKER: create src/child.js');
+  const [parent] = real('real-subagent-parent.jsonl');
+  assert.equal(parent.subagent, false);
+  assert.notEqual(parent.sessionId, child.sessionId);
+});
+
+test('real 0.180.0 subagent: a <subagent_notification> user message is not a prompt', () => {
+  const text = fixture('real-subagent-parent.jsonl');
+  assert.ok(text.includes('<subagent_notification>'), 'the fixture has the notification');
+  const line = (o) => JSON.stringify(o);
+  const extra = [
+    line({ timestamp: '2026-12-28T05:40:00.000Z', type: 'response_item', payload: { type: 'custom_tool_call', call_id: 'late', name: 'apply_patch', input: '*** Begin Patch\n*** Add File: late.js\n+x\n*** End Patch' } }),
+    line({ timestamp: '2026-12-28T05:40:01.000Z', type: 'response_item', payload: { type: 'custom_tool_call_output', call_id: 'late', output: 'Success. Updated the following files:\nA late.js\n' } }),
+  ].join('\n');
+  const [, late] = parseCodexRollout(`${text}\n${extra}`, 'x');
+  assert.equal(late.toolUseId, 'late');
+  assert.equal(late.prompt, 'PARENT_PROMPT_MARKER spawn a helper and wait');
+  assert.equal(late.file, '/work/demo/late.js');
+});
+
+test('real 0.180.0 subagent interrupted by the parent finishing: "aborted by user" is dropped', () => {
+  assert.deepEqual(real('real-subagent-aborted.jsonl'), []);
+});
+
+test('real 0.180.0 compaction: a compacted line neither adds events nor changes the prompt', () => {
+  const text = fixture('real-compaction.jsonl');
+  assert.ok(text.includes('"type":"compacted"'));
+  const events = parseCodexRollout(text, 'x');
+  assert.deepEqual(events.map((e) => e.toolUseId), ['call_c1', 'call_c3']);
+  for (const e of events) assert.equal(e.prompt, 'COMPACT_PROMPT write c1 then c3');
+});
+
+test('real 0.180.0 compaction: a summary that appears as a user message is not a prompt', () => {
+  const summary = JSON.stringify({ timestamp: '2026-12-28T05:41:00.000Z', type: 'response_item', payload: { type: 'message', role: 'user', content: [{ type: 'input_text', text: 'Another language model started to solve this problem and produced a summary of its thinking process.\nSUMMARY' }] } });
+  const patch = JSON.stringify({ timestamp: '2026-12-28T05:41:01.000Z', type: 'response_item', payload: { type: 'custom_tool_call', call_id: 'after', name: 'apply_patch', input: '*** Begin Patch\n*** Add File: a.js\n+x\n*** End Patch' } });
+  const out = JSON.stringify({ timestamp: '2026-12-28T05:41:02.000Z', type: 'response_item', payload: { type: 'custom_tool_call_output', call_id: 'after', output: 'Success. Updated the following files:\nA a.js\n' } });
+  const after = parseCodexRollout(`${fixture('real-compaction.jsonl')}\n${summary}\n${patch}\n${out}`, 'x').at(-1);
+  assert.equal(after.toolUseId, 'after');
+  assert.equal(after.prompt, 'COMPACT_PROMPT write c1 then c3');
+});
+
+test('real 0.180.0 slow command: the exit code arrives after the call returned, and it was 2', () => {
+  const text = fixture('real-slow-exec.jsonl');
+  assert.ok(text.includes('Process running with session ID'));
+  assert.deepEqual(parseCodexRollout(text, 'x'), []);
+});
+
+test('a still-running command is judged by the write_stdin poll that sees it exit, without CommandExecution', () => {
+  const noItem = fixture('real-slow-exec.jsonl').split('\n').filter((l) => !l.includes('CommandExecution')).join('\n');
+  assert.deepEqual(parseCodexRollout(noItem, 'x'), [], 'the poll says "Process exited with code 2"');
+  const ok = noItem.replace('Process exited with code 2', 'Process exited with code 0');
+  assert.equal(parseCodexRollout(ok, 'x').length, 1, 'exit 0 keeps the write');
+});
+
+test('real 0.180.0: a shell_command call that answers "unsupported call" wrote nothing', () => {
+  const text = fixture('real-unsupported-shell.jsonl');
+  assert.ok(text.includes('unsupported call: shell_command'));
+  assert.ok(text.includes('patch rejected: writing outside of the project'));
+  assert.deepEqual(parseCodexRollout(text, 'x'), []);
+});
+
+test('real 0.180.0 AGENTS.md: the message holding AGENTS.md and the environment is not the prompt', () => {
+  const [ev] = real('real-agents-md.jsonl');
+  assert.equal(ev.prompt, 'Add an agents file');
+  assert.equal(ev.file, '/work/agents-demo/src/agents.js');
+});
+
+test('real 0.180.0 worktree: the path is the one under the managed worktree, as written', () => {
+  const [ev] = real('real-worktree.jsonl');
+  assert.equal(ev.file, '/home/dev/.codex/worktrees/a1b2/repo/src/wtflag.js');
+  assert.equal(ev.verified, true);
+});
+
+test('a rollout rewritten by `codex migrate-rollouts` has no turn_context, so no model, but still reads', () => {
+  const text = fixture('real-migrated.jsonl');
+  assert.equal(text.includes('"turn_context"'), false);
+  const [ev] = parseCodexRollout(text, 'x');
+  assert.equal(ev.model, null);
+  assert.equal(ev.verified, true);
+  assert.equal(ev.file, '/Users/dev/demo/src/greet.js');
+  assert.equal(ev.prompt, 'Add a greet helper in src/greet.js');
+});
+
+test('a result that wraps "Success." in "Exit code: 0 / Wall time / Output:" counts as success', () => {
+  const patch = '*** Begin Patch\n*** Add File: a.txt\n+hi\n*** End Patch\n';
+  const text = [
+    JSON.stringify({ timestamp: '2026-12-28T05:00:00.000Z', type: 'response_item', payload: { type: 'custom_tool_call', name: 'apply_patch', call_id: 'p1', input: patch } }),
+    JSON.stringify({ timestamp: '2026-12-28T05:00:01.000Z', type: 'response_item', payload: { type: 'custom_tool_call_output', call_id: 'p1', output: 'Exit code: 0\nWall time: 0 seconds\nOutput:\nSuccess. Updated the following files:\nA a.txt\n' } }),
+  ].join('\n');
+  const events = parseCodexRollout(text, 'x');
+  assert.equal(events.length, 1);
+  assert.equal(events[0].verified, false, 'no harness record of the changes, so the patch text is used');
+});
+
+test('item_completed FileChange: update hunks give the lines that landed, with new-file positions and hunk numbers', () => {
+  const diff = '@@ -1,3 +1,3 @@\n a\n-b\n+B\n c\n@@ -10,2 +10,4 @@\n j\n+k\n+l\n m\n';
+  const item = { type: 'FileChange', id: 'u1', status: 'completed', changes: { '/r/f.js': { type: 'update', unified_diff: diff, move_path: null } } };
+  const text = [
+    JSON.stringify({ timestamp: '2026-12-28T05:00:00.000Z', type: 'response_item', payload: { type: 'custom_tool_call', name: 'apply_patch', call_id: 'u1', input: '*** Begin Patch\n*** Update File: f.js\n@@\n-b\n+B\n*** End Patch' } }),
+    JSON.stringify({ timestamp: '2026-12-28T05:00:01.000Z', type: 'event_msg', payload: { type: 'item_completed', item } }),
+  ].join('\n');
+  const [ev] = parseCodexRollout(text, 'x');
+  assert.equal(ev.verified, true);
+  assert.equal(ev.file, '/r/f.js');
+  assert.deepEqual(ev.added.map((a) => [a.text, a.block, a.pos]), [['B', 0, 2], ['k', 1, 11], ['l', 1, 12]]);
+});
+
+test('item_completed FileChange with a failed or declined status is dropped even if the output text is a success', () => {
+  const mk = (status) => [
+    JSON.stringify({ timestamp: '2026-12-28T05:00:00.000Z', type: 'response_item', payload: { type: 'custom_tool_call', name: 'apply_patch', call_id: 'f1', input: '*** Begin Patch\n*** Add File: a.txt\n+hi\n*** End Patch' } }),
+    JSON.stringify({ timestamp: '2026-12-28T05:00:01.000Z', type: 'event_msg', payload: { type: 'item_completed', item: { type: 'FileChange', id: 'f1', status, changes: { '/r/a.txt': { type: 'add', content: 'hi\n' } } } } }),
+    JSON.stringify({ timestamp: '2026-12-28T05:00:02.000Z', type: 'response_item', payload: { type: 'custom_tool_call_output', call_id: 'f1', output: 'Success. Updated the following files:\nA a.txt\n' } }),
+  ].join('\n');
+  assert.equal(parseCodexRollout(mk('completed'), 'x').length, 1);
+  assert.deepEqual(parseCodexRollout(mk('failed'), 'x'), []);
+  assert.deepEqual(parseCodexRollout(mk('declined'), 'x'), []);
+});
+
+test('apply_patch typed into a shell tool is read as a patch when only the call and its result exist', () => {
+  const cmd = "cd sub && apply_patch <<'EOF'\n*** Begin Patch\n*** Add File: n.js\n+one\n*** End Patch\nEOF";
+  const text = [
+    JSON.stringify({ timestamp: '2026-12-28T05:00:00.000Z', type: 'session_meta', payload: { id: 's', cwd: '/r' } }),
+    JSON.stringify({ timestamp: '2026-12-28T05:00:01.000Z', type: 'response_item', payload: { type: 'function_call', name: 'exec_command', call_id: 'sp', arguments: JSON.stringify({ cmd }) } }),
+    JSON.stringify({ timestamp: '2026-12-28T05:00:02.000Z', type: 'response_item', payload: { type: 'function_call_output', call_id: 'sp', output: 'Wall time: 0.0000 seconds\nOutput:\nExit code: 0\nWall time: 0 seconds\nOutput:\nSuccess. Updated the following files:\nA n.js\n' } }),
+  ].join('\n');
+  const [ev] = parseCodexRollout(text, 'x');
+  assert.equal(ev.file, '/r/sub/n.js');
+  assert.deepEqual(texts(ev), ['one']);
+  assert.equal(ev.verified, false);
+});
+
+test('a heredoc whose result shows no exit status at all is dropped; exit 0 and "running" are kept', () => {
+  const run = (output) => parseCodexRollout([
+    JSON.stringify({ timestamp: '2026-12-28T05:00:00.000Z', type: 'session_meta', payload: { id: 's', cwd: '/r' } }),
+    JSON.stringify({ timestamp: '2026-12-28T05:00:01.000Z', type: 'response_item', payload: { type: 'function_call', name: 'exec_command', call_id: 'h', arguments: JSON.stringify({ cmd: "cat > o.txt <<'EOF'\nx\nEOF" }) } }),
+    JSON.stringify({ timestamp: '2026-12-28T05:00:02.000Z', type: 'response_item', payload: { type: 'function_call_output', call_id: 'h', output } }),
+  ].join('\n'), 'x').length;
+  assert.equal(run('unsupported call: exec_command'), 0);
+  assert.equal(run('aborted by user after 0.1s'), 0);
+  assert.equal(run('Chunk ID: a1\nWall time: 0.0 seconds\nProcess exited with code 0\nOriginal token count: 0\nOutput:\n'), 1);
+  assert.equal(run('Exit code: 0\nWall time: 0.0 seconds\nOutput:\n'), 1);
+  assert.equal(run('Chunk ID: a1\nWall time: 1.0 seconds\nProcess running with session ID 5\nOriginal token count: 0\nOutput:\n'), 1);
+  assert.equal(run('Chunk ID: a1\nWall time: 0.0 seconds\nProcess exited with code 0\nOriginal token count: 4\nOutput:\nProcess exited with code 9\n'), 1, 'only the header counts');
+  assert.equal(run('Exit code: 2\nWall time: 0.0 seconds\nOutput:\n'), 0);
+});
+
+// ---- loading from a Codex home --------------------------------------------------------------
+
+const withHome = (fn) => {
+  const home = mkdtempSync(join(tmpdir(), 'agentblame-codex-'));
+  try { return fn(home); } finally { rmSync(home, { recursive: true, force: true }); }
+};
+const rolloutName = (n) => `rollout-2026-12-28T00-0${n}-00-0197a00${n}-5b2c-7d4e-8f10-00000000000${n}.jsonl`;
+const put = (path, text) => { mkdirSync(join(path, '..'), { recursive: true }); writeFileSync(path, text); };
+
+test('loadCodexEvents reads sessions/ and the sibling archived_sessions/', () => withHome((home) => {
+  put(join(home, 'sessions/2026/12/28', rolloutName(1)), fixture('real-fork.jsonl'));
+  put(join(home, 'archived_sessions', rolloutName(2)), fixture('real-agents-md.jsonl'));
+  const events = loadCodexEvents(join(home, 'sessions'), { cache: false });
+  assert.deepEqual(events.map((e) => e.toolUseId).sort(), ['call_agents_add', 'call_fork_add']);
+}));
+
+test('loadCodexEvents on a directory not named sessions does not wander into a sibling', () => withHome((home) => {
+  put(join(home, 'archived_sessions', rolloutName(2)), fixture('real-fork.jsonl'));
+  put(join(home, 'custom', rolloutName(1)), fixture('real-agents-md.jsonl'));
+  assert.deepEqual(loadCodexEvents(join(home, 'custom'), { cache: false }).map((e) => e.toolUseId), ['call_agents_add']);
+}));
+
+test('loadCodexEvents ignores files that are not rollouts', () => withHome((home) => {
+  put(join(home, 'sessions', 'notes.jsonl'), fixture('real-fork.jsonl'));
+  put(join(home, 'sessions', 'rollout-x.json'), fixture('real-fork.jsonl'));
+  assert.deepEqual(loadCodexEvents(join(home, 'sessions'), { cache: false }), []);
+}));
+
+test('a legacy fork that copies its parent history does not produce the same event twice', () => withHome((home) => {
+  const parent = fixture('add-file.jsonl');
+  // The fork starts with its own session_meta, then replays the parent's lines.
+  const own = JSON.stringify({ timestamp: '2026-05-01T11:00:00.000Z', type: 'session_meta', payload: { id: '0196f0a1-ffff-7b3a-9d1e-2f4a5b6c7d8e', cwd: '/Users/dev/demo', forked_from_id: '0196f0a1-7c2e-7b3a-9d1e-2f4a5b6c7d8e' } });
+  put(join(home, 'sessions/2026/05/01', 'rollout-2026-05-01T10-00-00-0196f0a1-7c2e-7b3a-9d1e-2f4a5b6c7d8e.jsonl'), parent);
+  put(join(home, 'sessions/2026/05/01', 'rollout-2026-05-01T11-00-00-0196f0a1-ffff-7b3a-9d1e-2f4a5b6c7d8e.jsonl'), `${own}\n${parent}`);
+  const events = loadCodexEvents(join(home, 'sessions'), { cache: false });
+  assert.equal(events.length, 1);
+  assert.equal(events[0].sessionId, '0196f0a1-7c2e-7b3a-9d1e-2f4a5b6c7d8e', 'the original file wins');
+}));
+
+test('a copied history keeps the original session id: only the first session_meta of a file is its own', () => {
+  const own = JSON.stringify({ timestamp: '2026-05-01T11:00:00.000Z', type: 'session_meta', payload: { id: 'fork-id', cwd: '/Users/dev/demo' } });
+  const [ev] = parseCodexRollout(`${own}\n${fixture('add-file.jsonl')}`, 'x');
+  assert.equal(ev.sessionId, 'fork-id');
+});
+
+const haveZstd = typeof zlib.zstdCompressSync === 'function';
+
+test('loadCodexEvents reads a .jsonl.zst rollout, and prefers the plain file while both exist', { skip: !haveZstd }, () => withHome((home) => {
+  const dir = join(home, 'sessions/2026/12/28');
+  put(join(dir, `${rolloutName(1)}.zst`), zlib.zstdCompressSync(Buffer.from(fixture('real-fork.jsonl'))));
+  assert.deepEqual(loadCodexEvents(join(home, 'sessions'), { cache: false }).map((e) => e.toolUseId), ['call_fork_add']);
+  put(join(dir, rolloutName(1)), fixture('real-fork.jsonl'));
+  assert.equal(loadCodexEvents(join(home, 'sessions'), { cache: false }).length, 1);
+}));
+
+test('a corrupt .jsonl.zst yields nothing instead of throwing', { skip: !haveZstd }, () => withHome((home) => {
+  put(join(home, 'sessions', `${rolloutName(1)}.zst`), 'not zstd');
+  assert.deepEqual(loadCodexEvents(join(home, 'sessions'), { cache: false }), []);
+}));
+
+test('without zstd support, compressed rollouts are skipped with exactly one stderr warning', () => withHome((home) => {
+  put(join(home, 'sessions', `${rolloutName(1)}.zst`), 'xx');
+  put(join(home, 'sessions', `${rolloutName(2)}.zst`), 'xx');
+  put(join(home, 'sessions', rolloutName(3)), fixture('real-fork.jsonl'));
+  const writes = [];
+  const orig = process.stderr.write;
+  process.stderr.write = (chunk) => { writes.push(String(chunk)); return true; };
+  let events;
+  try { events = loadCodexEvents(join(home, 'sessions'), { cache: false, zstd: false }); } finally { process.stderr.write = orig; }
+  assert.equal(events.length, 1, 'the plain rollout still loads');
+  assert.equal(writes.length, 1);
+  assert.match(writes[0], /2 compressed Codex rollout/);
+}));

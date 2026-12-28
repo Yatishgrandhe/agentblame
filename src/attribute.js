@@ -3,7 +3,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { loadClaudeEvents } from './sources/claude.js';
 import { loadCodexEvents } from './sources/codex.js';
-import { blame, readNotes } from './git.js';
+import { blame, readNotes, worktrees } from './git.js';
 import { hash, isTrivial, normalizeLine, similarity, splitLines } from './normalize.js';
 import { progressReporter } from './progress.js';
 
@@ -12,11 +12,21 @@ const SLACK_MS = 5 * 60 * 1000; // clock skew between transcript timestamps and 
 // tried and rejected on held-out seeds (see docs/BENCHMARK.md, S5).
 const FUZZY_THRESHOLD = 0.72;
 
-/** Map an absolute path an agent wrote to a repo-relative path (handles git worktrees). */
-export function relPathFor(file, root) {
+/**
+ * Map an absolute path an agent wrote to a repo-relative path. `others` are the repo's other
+ * checkouts (git worktrees, wherever they live); a file in one of them maps to the same path
+ * in `root`. The most specific checkout that contains the file decides, so a worktree nested
+ * inside `root` is not mistaken for a directory of it.
+ */
+export function relPathFor(file, root, others = []) {
   const strip = (p) => p.replace(/^\/private(?=\/)/, '');
-  const f = strip(file), r = strip(root);
-  if (!f.startsWith(r + '/')) return null;
+  const f = strip(file);
+  let r = null;
+  for (const c of [root, ...others]) {
+    const s = strip(c);
+    if (f.startsWith(s + '/') && (r === null || s.length > r.length)) r = s;
+  }
+  if (r === null) return null;
   let rel = f.slice(r.length + 1);
   const wt = rel.match(/^\.(?:claude|codex)\/worktrees\/[^/]+\/(.+)$/) || rel.match(/^\.worktrees\/[^/]+\/(.+)$/);
   if (wt) rel = wt[1];
@@ -25,22 +35,25 @@ export function relPathFor(file, root) {
 
 export function loadContext(root, opts = {}) {
   const claudeDir = opts.claudeDir || process.env.AGENTBLAME_CLAUDE_DIR || join(homedir(), '.claude', 'projects');
-  const codexDir = opts.codexDir || process.env.AGENTBLAME_CODEX_DIR || join(homedir(), '.codex', 'sessions');
+  const codexDir = opts.codexDir || process.env.AGENTBLAME_CODEX_DIR || join(process.env.CODEX_HOME || join(homedir(), '.codex'), 'sessions');
   const cache = opts.cache !== false;
   const progress = progressReporter({ enabled: !opts.json && !!process.stderr.isTTY });
+  // Other checkouts of this repo: edits made there belong to it, and so do the sessions started there.
+  const strip = (p) => p.replace(/^\/private(?=\/)/, '');
+  const others = (opts.worktrees ?? worktrees(root).map((w) => w.path)).filter((p) => strip(p) !== strip(root));
   const events = [];
-  if (opts.claude !== false) events.push(...loadClaudeEvents(claudeDir, { root, deep: !!opts.deep, cache, progress }));
+  if (opts.claude !== false) events.push(...loadClaudeEvents(claudeDir, { root, extraRoots: others, deep: !!opts.deep, cache, progress }));
   if (opts.codex !== false) events.push(...loadCodexEvents(codexDir, { cache, progress }));
   progress.finish();
   events.push(...(opts.extraEvents || []));
   if (opts.notes !== false) events.push(...notesToEvents(readNotes(root)));
-  return buildContext(root, events);
+  return buildContext(root, events, { worktrees: others });
 }
 
-export function buildContext(root, rawEvents) {
+export function buildContext(root, rawEvents, { worktrees: others = [] } = {}) {
   const events = [];
   for (const ev of rawEvents) {
-    const rel = ev.rel || relPathFor(ev.file, root);
+    const rel = ev.rel || relPathFor(ev.file, root, others);
     if (!rel || !ev.ts) continue;
     events.push({ ...ev, rel, idx: events.length });
   }

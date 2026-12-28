@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { heredocWrites } from '../src/sources/shell.js';
+import { bringsInForeignContent, heredocWrites, scanShell } from '../src/sources/shell.js';
 
 const CWD = '/repo';
 const HOME = '/home/u';
@@ -103,7 +103,110 @@ test('a leading ~ expands to the home directory', () => {
 test('paths containing $ or a backtick are unresolvable and produce nothing', () => {
   assert.deepEqual(w("cat > $DEST/a.js <<'EOF'\nx\nEOF"), []);
   assert.deepEqual(w("cat > /repo/`date`.js <<'EOF'\nx\nEOF"), []);
-  assert.deepEqual(w("cd $HOME && cat > a.js <<'EOF'\nx\nEOF"), []);
+  assert.deepEqual(w("cd $(pwd)/sub && cat > a.js <<'EOF'\nx\nEOF"), []);
+  assert.deepEqual(w("cat > \"$(pwd)/a.js\" <<'EOF'\nx\nEOF"), []);
+});
+
+test('$HOME and $PWD are known; any other variable only after it was assigned a literal', () => {
+  assert.deepEqual(w("cat > $HOME/n.md <<'EOF'\nh\nEOF"), [{ file: '/home/u/n.md', body: ['h'] }]);
+  assert.deepEqual(w("cd $HOME && cat > a.js <<'EOF'\nx\nEOF"), [{ file: '/home/u/a.js', body: ['x'] }]);
+  assert.deepEqual(w("cat > ${PWD}/p.js <<'EOF'\nx\nEOF", '/work'), [{ file: '/work/p.js', body: ['x'] }]);
+  assert.deepEqual(w("cat > $DEST/a.js <<'EOF'\nx\nEOF"), []);
+});
+
+test('a variable assigned a literal path earlier in the command is expanded', () => {
+  assert.deepEqual(w("D=/repo/src\ncat > $D/a.js <<'EOF'\nx\nEOF"), [{ file: '/repo/src/a.js', body: ['x'] }]);
+  assert.deepEqual(w("D=/repo/src; cat > \"$D/b.js\" <<'EOF'\ny\nEOF"), [{ file: '/repo/src/b.js', body: ['y'] }]);
+  assert.deepEqual(w("export OUT=/repo/out && cat > ${OUT}/c.js <<'EOF'\nz\nEOF"), [{ file: '/repo/out/c.js', body: ['z'] }]);
+  assert.deepEqual(w("A=/repo B=$A/lib; cat > $B/d.js <<'EOF'\nq\nEOF"), [{ file: '/repo/lib/d.js', body: ['q'] }]); // assignments expand left to right
+  assert.deepEqual(w("A=/repo; B=$A/lib; cat > $B/d.js <<'EOF'\nq\nEOF"), [{ file: '/repo/lib/d.js', body: ['q'] }]);
+  assert.deepEqual(w("D=lib; cd /repo && cat > $D/e.js <<'EOF'\nr\nEOF"), [{ file: '/repo/lib/e.js', body: ['r'] }]);
+});
+
+test('a variable that is not a plain literal stays unknown', () => {
+  assert.deepEqual(w("D=$(git rev-parse --show-toplevel); cat > $D/a.js <<'EOF'\nx\nEOF"), []);
+  assert.deepEqual(w("D=`pwd`; cat > $D/a.js <<'EOF'\nx\nEOF"), []);
+  assert.deepEqual(w("D='/a b'; cat > $D/a.js <<'EOF'\nx\nEOF"), []); // would split into two words
+  assert.deepEqual(w("D=/repo/*; cat > $D/a.js <<'EOF'\nx\nEOF"), []);
+  assert.deepEqual(w("D=/repo; unset D; cat > $D/a.js <<'EOF'\nx\nEOF"), []);
+  assert.deepEqual(w("D=/repo cat > $D/a.js <<'EOF'\nx\nEOF"), []); // a prefix assignment is not visible to its own command line
+});
+
+test('a single-quoted $VAR is the literal text, not a reference', () => {
+  assert.deepEqual(w("D=/repo; cat > '$D/a.js' <<'EOF'\nx\nEOF"), []);
+});
+
+test('writes the shell may not run are dropped: inside if/for/while, after ||, after a test, in $( )', () => {
+  assert.deepEqual(w("if [ ! -f /repo/a.js ]; then\n  cat > /repo/a.js <<'EOF'\nx\nEOF\nfi"), []);
+  assert.deepEqual(w("for f in a b; do cat > /repo/$f.js <<'EOF'\nx\nEOF\ndone"), []);
+  assert.deepEqual(w("test -f /repo/a.js || cat > /repo/a.js <<'EOF'\nx\nEOF"), []);
+  assert.deepEqual(w("[ -f /repo/a.js ] && cat > /repo/a.js <<'EOF'\nx\nEOF"), []);
+  assert.deepEqual(w("X=$(cat > /repo/a.js <<'EOF'\nx\nEOF\n)"), []);
+  // the condition ends at the next ; or newline, and the heredoc body is still consumed correctly
+  assert.deepEqual(w("true || echo no; cat > /repo/b.js <<'EOF'\ny\nEOF"), [{ file: '/repo/b.js', body: ['y'] }]);
+  assert.deepEqual(w("if true; then echo hi; fi\ncat > /repo/c.js <<'EOF'\nz\nEOF"), [{ file: '/repo/c.js', body: ['z'] }]);
+});
+
+test('a function body is not a write until called, so it is dropped', () => {
+  assert.deepEqual(w("mk() {\n  cat > /repo/a.js <<'EOF'\nx\nEOF\n}\nmk"), []);
+});
+
+test('a cd or assignment inside ( ... ) ends with the subshell', () => {
+  const cmd = "(cd /other && cat > a.js <<'EOF'\nx\nEOF\n)\ncat > b.js <<'EOF'\ny\nEOF";
+  assert.deepEqual(w(cmd, '/repo'), [
+    { file: '/other/a.js', body: ['x'] },
+    { file: '/repo/b.js', body: ['y'] },
+  ]);
+  assert.deepEqual(w("(D=/x); cat > $D/a.js <<'EOF'\nq\nEOF"), []);
+});
+
+test('pushd and popd make the directory unknown', () => {
+  assert.deepEqual(w("pushd sub >/dev/null && cat > a.js <<'EOF'\nx\nEOF"), []);
+  assert.deepEqual(w("pushd sub >/dev/null && cat > /abs/a.js <<'EOF'\nx\nEOF"), [{ file: '/abs/a.js', body: ['x'] }]);
+});
+
+test('an unquoted delimiter expands $, backticks and backslashes, so those body lines are marked unsure', () => {
+  const [e] = scanShell("cat > /repo/s.sh <<EOF\nplain\necho $HOME\n`date`\nit\\'s\nEOF", CWD, HOME).writes;
+  assert.deepEqual(e.body, ['plain', 'echo $HOME', '`date`', "it\\'s"]);
+  assert.deepEqual(e.unsure, [1, 2, 3]);
+  const [q] = scanShell("cat > /repo/s.sh <<'EOF'\necho $HOME\nEOF", CWD, HOME).writes;
+  assert.deepEqual(q.unsure, []);
+  const [dq] = scanShell('cat > /repo/s.sh <<"EOF"\necho $HOME\nEOF', CWD, HOME).writes;
+  assert.deepEqual(dq.unsure, []);
+});
+
+test('appending keeps unsure indexes aligned with the joined body', () => {
+  const cmd = "cat > /repo/a <<EOF\none\nEOF\ncat >> /repo/a <<EOF\n$two\nEOF";
+  const [e] = scanShell(cmd, CWD, HOME).writes;
+  assert.deepEqual(e.body, ['one', '$two']);
+  assert.deepEqual(e.unsure, [1]);
+});
+
+test('a later rm, mv, truncate or in-place sed of the file means the body is not what stayed on disk', () => {
+  for (const after of ['rm /repo/a.js', 'mv /repo/a.js /repo/b.js', 'sed -i s/x/y/ /repo/a.js', 'git checkout -- /repo/a.js', 'rm a.js']) {
+    assert.deepEqual(w(`cat > /repo/a.js <<'EOF'\nx\nEOF\n${after}`), [], after);
+  }
+  // reading it, or touching another file, does not
+  assert.equal(w("cat > /repo/a.js <<'EOF'\nx\nEOF\nsed -n 1p /repo/a.js").length, 1);
+  assert.equal(w("cat > /repo/a.js <<'EOF'\nx\nEOF\nrm /repo/other.txt").length, 1);
+  assert.equal(w("cat > /repo/a.js <<'EOF'\nx\nEOF\nchmod +x /repo/a.js").length, 1);
+});
+
+test('lead is true only when nothing before the write could have failed or been skipped', () => {
+  assert.equal(scanShell("cat > /repo/a <<'EOF'\nx\nEOF", CWD, HOME).writes[0].lead, true);
+  assert.equal(scanShell("A=/repo; cat > $A/a <<'EOF'\nx\nEOF", CWD, HOME).writes[0].lead, true);
+  assert.equal(scanShell("cd /repo && cat > a <<'EOF'\nx\nEOF", CWD, HOME).writes[0].lead, false);
+  assert.equal(scanShell("make build && cat > /repo/a <<'EOF'\nx\nEOF", CWD, HOME).writes[0].lead, false);
+  assert.equal(scanShell("cat > /repo/a <<'EOF'\nx\nEOF\ncat > /repo/b <<'EOF'\ny\nEOF", CWD, HOME).writes[1].lead, false);
+});
+
+test('bringsInForeignContent: git commands that write text somebody else authored', () => {
+  for (const c of ['git checkout main', 'git pull --rebase', 'git -C /x merge feature', 'git stash pop', 'git reset --hard HEAD~1', 'git restore src/a.js', 'git cherry-pick abc', 'git apply fix.patch', 'git clone u d', 'cd x && git rebase main && npm test', 'git -c core.x=1 checkout -b n']) {
+    assert.equal(bringsInForeignContent(c), true, c);
+  }
+  for (const c of ['git status', 'git add -A && git commit -m "git pull later"', 'git log --oneline', 'git diff', 'echo "git checkout"', 'sed -i s/a/b/ f.js', "cat > a <<'EOF'\ngit checkout x\nEOF"]) {
+    assert.equal(bringsInForeignContent(c), false, c);
+  }
 });
 
 test('writing to /dev/null produces nothing', () => {
