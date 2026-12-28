@@ -20,6 +20,8 @@ const dev = read('bench/results.json');
 const heldout = read('bench/results.heldout.json');
 const real = read('bench/real/results.json');
 
+const OVERALL_KEYS = ['lines', 'precision', 'precisionCI', 'recall', 'recallCI', 'kindAccuracy', 'kindAccuracyCI', 'humanAsAI', 'humanAsAICI', 'unknownShare'];
+
 function splitData(src) {
   return {
     generated: src.generated,
@@ -42,7 +44,8 @@ function splitData(src) {
       humanAsAICI: s.humanAsAICI,
       unknownShare: s.unknownShare,
     })),
-    overall: src.overall,
+    // Only the fields BenchSplit declares: results.json also holds session counts the page does not show.
+    overall: Object.fromEntries(OVERALL_KEYS.map((k) => [k, src.overall[k]])),
   };
 }
 

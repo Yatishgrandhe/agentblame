@@ -993,14 +993,7 @@ export const benchDev: BenchDev = {
       0.0117,
       0.0145
     ],
-    "unknownShare": 0,
-    "sessionChecked": 28123,
-    "sessionWrong": 1,
-    "sessionAccuracy": 1,
-    "sessionAccuracyCI": [
-      0.9999,
-      1
-    ]
+    "unknownShare": 0
   },
   "sensitivity": {
     "scenarios": [
@@ -2154,14 +2147,7 @@ export const benchHeldout: BenchSplit = {
       0.0115,
       0.0145
     ],
-    "unknownShare": 0,
-    "sessionChecked": 28469,
-    "sessionWrong": 2,
-    "sessionAccuracy": 0.9999,
-    "sessionAccuracyCI": [
-      0.9998,
-      1
-    ]
+    "unknownShare": 0
   }
 };
 
